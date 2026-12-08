@@ -1,0 +1,36 @@
+; (let ((a!1 (ite (= input.rst #b1)
+;                 #x0000
+;                 (bvadd (bvmul state.as_ (bvmul state.xs state.xs) state.xs)
+;                        (bvmul state.bs (bvmul state.xs state.xs))
+;                        (bvmul state.cs state.xs)
+;                        state.ds)))
+;       (a!2 (bvadd (bvmul (bvadd (bvmul state.as_ state.xs) state.bs) state.xs)
+;                   state.cs)))
+;   (distinct a!1
+;             (ite (= input.rst #b1) #x0000 (bvsub (bvmul a!2 state.xs) state.ds))))
+(set-logic QF_BV)
+(set-option :timeout 5000)
+(declare-fun k!98 () Bool)
+(declare-fun input.rst () (_ BitVec 1))
+(declare-fun state.xs () (_ BitVec 16))
+(declare-fun state.as_ () (_ BitVec 16))
+(declare-fun state.bs () (_ BitVec 16))
+(declare-fun state.cs () (_ BitVec 16))
+(declare-fun state.ds () (_ BitVec 16))
+(assert (let ((a!1 (= (ite (= input.rst #b1)
+                   #x0000
+                   (bvadd state.ds
+                          (bvmul state.cs state.xs)
+                          (bvmul state.bs state.xs state.xs)
+                          (bvmul state.as_ state.xs state.xs state.xs)))
+              (ite (= input.rst #b1)
+                   #x0000
+                   (bvadd (bvmul #xffff state.ds)
+                          (bvmul state.cs state.xs)
+                          (bvmul state.bs state.xs state.xs)
+                          (bvmul state.as_ state.xs state.xs state.xs))))))
+  (not a!1)))
+(model-del k!98)
+(model-add input.rst () (_ BitVec 1) (ite k!98 #b1 (bvnot #b1)))
+
+(check-sat)

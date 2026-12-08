@@ -1,0 +1,21 @@
+{
+  "negative": "even_stride",
+  "pass": true,
+  "cause": "raw witness to modular zero product: sat",
+  "steps": [
+    {
+      "id": 0,
+      "name": "raw witness to modular zero product",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b0)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b0)))))\n      (a!2 (ite (= (bvmul (concat input.stride_hi #b1)\n                          (bvsub input.src_index input.dst_index))\n                   #x0000)\n                #b1\n                #b0)))\n  (= (ite a!1 #b1 #b0) a!2))",
+      "query": "000.smt2",
+      "query_sha256": "5601995bc9c3330190ee142a390fe437847dd2b051ddc1df9997ffabe5cec56f",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "status": "sat",
+      "seconds": 0.015511292032897472,
+      "baseline": false,
+      "abstraction": []
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "host": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "cap": 12.0,
+  "depth": 5,
+  "tools": {
+    "yosys": "/opt/homebrew/bin/yosys",
+    "yosys-smtbmc": "/opt/homebrew/bin/yosys-smtbmc",
+    "z3": "/opt/homebrew/bin/z3"
+  },
+  "version": {
+    "z3": "Z3 version 5.1.0 - 64 bit",
+    "yosys": "Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)"
+  },
+  "base_commit": "11698f2fe9fbf766a186a5306a3a09890f3e6710",
+  "sha256": {
+    "rtl/datapaths.sv": "9b72d48b5a68b8c5b45a71162b30d8ec92bb70aa8ca5839a6dfbd69abb34bdc2",
+    "formal/properties.sv": "04f22c67577153b705150c2e08d4d786832171654abdcf1b6f47af4e8d1555ac",
+    "run_probe.py": "eee2dd6274f217732057ebe8ae3f64e2cc2ac63c40d9c800456ee27961846362"
+  },
+  "cases": [
+    "fir",
+    "mcm",
+    "poly",
+    "satmac",
+    "alias"
+  ],
+  "widths": [
+    16,
+    24,
+    32
+  ],
+  "arms": [
+    "raw",
+    "yosys_word",
+    "yosys_abc",
+    "manual",
+    "global_ec"
+  ],
+  "recipes": {
+    "yosys_word": "flatten; opt -full; wreduce; share -aggressive; opt -full; alumacc; maccmap; opt -full; dffunmap",
+    "yosys_abc": "flatten; opt -full; wreduce; share -aggressive; opt -full; alumacc; maccmap; opt -full; techmap; opt -fast; abc -g AND; opt_clean; dffunmap"
+  },
+  "mode": "screen"
+}

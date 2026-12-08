@@ -1,0 +1,133 @@
+{
+  "case": "dualgain",
+  "width": 24,
+  "status": "PASS",
+  "error": null,
+  "seconds": 0.07216229103505611,
+  "proof_counts": {
+    "unsat": 6
+  },
+  "direct_som_all_state_endpoints": true,
+  "direct_som_state_seconds": 0.009907208383083344,
+  "source_sha256": "6766d497dfbeefa6e4a1cd7e8d3639ea4a671f5a5d8f5d43c9aa8a594b2196d0",
+  "checker_sha256": "331e53ca5e86eaa9ee4b4934e00e3c2f2f8bd966af5e6fea16c474b01ba7b94f",
+  "witness_sha256": "16ebbecd901a285a389bf1d7093dc4aa9e35824604484751297e359c82c34183",
+  "elaboration_sha256": {
+    "manual.json": "022b364956949e4496eb2babef162187375dd41b1b617b4a7279f0ab823e4745",
+    "raw.json": "1e15ab7bc5fe319a691b9559167d490eea82faa6ad90f6f036c1e897c3b18390"
+  },
+  "steps": [
+    {
+      "id": 0,
+      "name": "raw reset error",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b0000000000000000000000000000000000000000000000000\n                (bvsub (bvmul ((_ zero_extend 25) input.x)\n                              ((_ zero_extend 25) input.gain))\n                       (bvmul ((_ zero_extend 25) input.y)\n                              ((_ zero_extend 25) input.gain))))))\n  (=> (= input.rst #b1)\n      (= #b0000000000000000000000000000000000000000000000000 a!1)))",
+      "query": "000.smt2",
+      "query_sha256": "b8047a90aa34766a631d2abcd724d8fc1f61cb74dfa182224201556920b192fa",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005234542302787304,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 1,
+      "name": "manual reset error",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b0000000000000000000000000000000000000000000000000\n                (bvmul (bvsub ((_ zero_extend 25) input.x)\n                              ((_ zero_extend 25) input.y))\n                       ((_ zero_extend 25) input.gain)))))\n  (=> (= input.rst #b1)\n      (= #b0000000000000000000000000000000000000000000000000 a!1)))",
+      "query": "001.smt2",
+      "query_sha256": "4db6cb94734075a94f97d34159342d905866d5c7888797ec6a57f1df8a7718f7",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005425457842648029,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 2,
+      "name": "next state error: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b0000000000000000000000000000000000000000000000000\n                (bvsub (bvmul ((_ zero_extend 25) input.x)\n                              ((_ zero_extend 25) input.gain))\n                       (bvmul ((_ zero_extend 25) input.y)\n                              ((_ zero_extend 25) input.gain)))))\n      (a!2 (ite (= input.rst #b1)\n                #b0000000000000000000000000000000000000000000000000\n                (bvmul (bvsub ((_ zero_extend 25) input.x)\n                              ((_ zero_extend 25) input.y))\n                       ((_ zero_extend 25) input.gain)))))\n  (= a!1 a!2))",
+      "query": "002.smt2",
+      "query_sha256": "82336507cfe829a9a2d8540ca7ab5a1a4e864aaf3fa814a9f547be5bbf042e3e",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unsat",
+      "seconds": 0.005007583647966385,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 3,
+      "name": "raw reset valid_o",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 input.valid)))",
+      "query": "003.smt2",
+      "query_sha256": "79014b763f79d4179d5e43a7f33f957f6c2580fbec45297bce4b0b5149283003",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005005208775401115,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 4,
+      "name": "manual reset valid_o",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 input.valid)))",
+      "query": "004.smt2",
+      "query_sha256": "79014b763f79d4179d5e43a7f33f957f6c2580fbec45297bce4b0b5149283003",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.004889749921858311,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 5,
+      "name": "next state valid_o: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= (ite (= input.rst #b1) #b0 input.valid)\n   (ite (= input.rst #b1) #b0 input.valid))",
+      "query": "005.smt2",
+      "query_sha256": "06bbebd2aed2d26108dd446c4437a4e599cf9fc708436496b1dce2856ef50d59",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unsat",
+      "seconds": 0.004899624735116959,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 6,
+      "name": "observable output valid_o",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= state.valid_o state.valid_o)",
+      "query": "006.smt2",
+      "query_sha256": "bb0438fd626524ca79ef4b0a94f575b39cc18fa185b115754db2cac9fca44f4a",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0051508331671357155,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 7,
+      "name": "observable output error",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= state.error state.error)",
+      "query": "007.smt2",
+      "query_sha256": "342e17fe355dcdff874d9d99012ab548010b0c8fc3555f2bfa48c38c4c7917eb",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.004968209192156792,
+      "baseline": false,
+      "abstraction": []
+    }
+  ]
+}

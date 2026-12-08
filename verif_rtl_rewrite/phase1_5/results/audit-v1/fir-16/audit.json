@@ -1,0 +1,503 @@
+{
+  "case": "fir",
+  "width": 16,
+  "status": "PASS",
+  "error": null,
+  "seconds": 0.3051115423440933,
+  "proof_counts": {
+    "unsat": 22
+  },
+  "direct_som_all_state_endpoints": false,
+  "direct_som_state_seconds": 0.02822900004684925,
+  "source_sha256": "9b72d48b5a68b8c5b45a71162b30d8ec92bb70aa8ca5839a6dfbd69abb34bdc2",
+  "checker_sha256": "331e53ca5e86eaa9ee4b4934e00e3c2f2f8bd966af5e6fea16c474b01ba7b94f",
+  "witness_sha256": "16ebbecd901a285a389bf1d7093dc4aa9e35824604484751297e359c82c34183",
+  "elaboration_sha256": {
+    "manual.json": "c4aa00345587ed35a61f64d1fb27761c33da1ae0a43c36ef1035595b2eec2188",
+    "raw.json": "fb427498ab3ae314db49f75c7870cdc9113f151be881e9eed43f4a36db83b592"
+  },
+  "steps": [
+    {
+      "id": 0,
+      "name": "raw reset s0",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x0)\n                              ((_ sign_extend 17) input.c0))\n                       (bvmul ((_ sign_extend 17) input.x3)\n                              ((_ sign_extend 17) input.c0))))))\n  (=> (= input.rst #b1) (= #b000000000000000000000000000000000 a!1)))",
+      "query": "000.smt2",
+      "query_sha256": "1a8a827fa37494334db065a6a0089c6212b92bcc752bd9e0ef734a18d78461f9",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.006608041934669018,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 1,
+      "name": "manual reset s0",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 17) input.c0))))\n  (=> (= input.rst #b1)\n      (= #b000000000000000000000000000000000\n         (ite (= input.rst #b1) #b000000000000000000000000000000000 a!1))))",
+      "query": "001.smt2",
+      "query_sha256": "0242662ddf1f1b23e76784813a796481f7662af3207b41e66bff3a87d559f6f1",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0060373330488801,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 2,
+      "name": "next state s0: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x0)\n                              ((_ sign_extend 17) input.c0))\n                       (bvmul ((_ sign_extend 17) input.x3)\n                              ((_ sign_extend 17) input.c0)))))\n      (a!2 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 17) input.c0))))\n  (= a!1 (ite (= input.rst #b1) #b000000000000000000000000000000000 a!2)))",
+      "query": "002.smt2",
+      "query_sha256": "2c671a3080fb7778197e8ad1fd01b975da551c37f742bc0dd01e1aa075c9a7cc",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unknown",
+      "seconds": 0.006494041532278061,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 3,
+      "name": "next state s0: matched child: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 17) input.c0))))\n  (= (bvadd (bvmul ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.c0))\n            (bvmul ((_ sign_extend 17) input.x3) ((_ sign_extend 17) input.c0)))\n     a!1))",
+      "query": "003.smt2",
+      "query_sha256": "71d6d8885d1a4ffe98ac3c658f49688d5f2672366dc63f45a5b44f65b6365d11",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unknown",
+      "seconds": 0.0051038749516010284,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 4,
+      "name": "lift: exact carry-preserving extension",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= ((_ sign_extend 16)\n     (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x3)))\n   (bvadd ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.x3)))",
+      "query": "004.smt2",
+      "query_sha256": "3084abac89998f34c349071a4343aef3a9407d4ba1b546593da453667258f420",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0071569159626960754,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 5,
+      "name": "lift: checked surrounding operator",
+      "kind": "cli",
+      "deps": [
+        4
+      ],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 17) input.c0))))\n  (= a!1\n     (bvmul (bvadd ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.x3))\n            ((_ sign_extend 17) input.c0))))",
+      "query": "005.smt2",
+      "query_sha256": "65ec1e2b7f3d65388461f398e1cd79e8c09a94c04ae979bfbf5a21a03257d81e",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.00527254119515419,
+      "baseline": false,
+      "abstraction": [
+        [
+          "((_ sign_extend 16)\n  (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x3)))",
+          "phase15_cut_0"
+        ],
+        [
+          "(bvadd ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.x3))",
+          "phase15_cut_1"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "name": "next state s0: matched child: local arithmetic identity",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= (bvadd (bvmul ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.c0))\n          (bvmul ((_ sign_extend 17) input.x3) ((_ sign_extend 17) input.c0)))\n   (bvmul (bvadd ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.x3))\n          ((_ sign_extend 17) input.c0)))",
+      "query": "006.smt2",
+      "query_sha256": "bd7bba9fcc04f4c7f4c163faada938857acb0275a09434f1a2e24c778af6d03c",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "status": "unsat",
+      "seconds": 0.005457375198602676,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 7,
+      "name": "next state s0: matched child: checked endpoints",
+      "kind": "cli",
+      "deps": [
+        6,
+        5
+      ],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 17) input.c0))))\n  (= (bvadd (bvmul ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.c0))\n            (bvmul ((_ sign_extend 17) input.x3) ((_ sign_extend 17) input.c0)))\n     a!1))",
+      "query": "007.smt2",
+      "query_sha256": "d59e9e30d10155bc14a9266642ca778370c40f402a18c46c8725c58e35752dcb",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.00520275067538023,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvadd (bvmul ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.c0))\n       (bvmul ((_ sign_extend 17) input.x3) ((_ sign_extend 17) input.c0)))",
+          "phase15_cut_2"
+        ],
+        [
+          "(bvmul (bvadd ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.x3))\n       ((_ sign_extend 17) input.c0))",
+          "phase15_cut_3"
+        ],
+        [
+          "(bvmul ((_ sign_extend 16)\n         (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x3)))\n       ((_ sign_extend 17) input.c0))",
+          "phase15_cut_4"
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "name": "next state s0: context",
+      "kind": "cli",
+      "deps": [
+        7
+      ],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x0)\n                              ((_ sign_extend 17) input.c0))\n                       (bvmul ((_ sign_extend 17) input.x3)\n                              ((_ sign_extend 17) input.c0)))))\n      (a!2 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 17) input.c0))))\n  (= a!1 (ite (= input.rst #b1) #b000000000000000000000000000000000 a!2)))",
+      "query": "008.smt2",
+      "query_sha256": "afa8e13a6c01d652933194d303e4e3556aa203a63bb6dfde19b8809be4a4abe3",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005421708337962627,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvadd (bvmul ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.c0))\n       (bvmul ((_ sign_extend 17) input.x3) ((_ sign_extend 17) input.c0)))",
+          "phase15_cut_5"
+        ],
+        [
+          "(bvmul ((_ sign_extend 16)\n         (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x3)))\n       ((_ sign_extend 17) input.c0))",
+          "phase15_cut_6"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "name": "raw reset s1",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x1)\n                              ((_ sign_extend 17) input.c1))\n                       (bvmul ((_ sign_extend 17) input.x2)\n                              ((_ sign_extend 17) input.c1))))))\n  (=> (= input.rst #b1) (= #b000000000000000000000000000000000 a!1)))",
+      "query": "009.smt2",
+      "query_sha256": "2991c47526e2b05046a0c2a7856675169961131931706aff737fee9156a006aa",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005522875115275383,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 10,
+      "name": "manual reset s1",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x1)\n                           ((_ sign_extend 1) input.x2)))\n                  ((_ sign_extend 17) input.c1))))\n  (=> (= input.rst #b1)\n      (= #b000000000000000000000000000000000\n         (ite (= input.rst #b1) #b000000000000000000000000000000000 a!1))))",
+      "query": "010.smt2",
+      "query_sha256": "366bd5bfe7d33089e90f57c1c922c2cf53a9a96c7ab97a6259e466466208f75a",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005397542379796505,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 11,
+      "name": "next state s1: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x1)\n                              ((_ sign_extend 17) input.c1))\n                       (bvmul ((_ sign_extend 17) input.x2)\n                              ((_ sign_extend 17) input.c1)))))\n      (a!2 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x1)\n                           ((_ sign_extend 1) input.x2)))\n                  ((_ sign_extend 17) input.c1))))\n  (= a!1 (ite (= input.rst #b1) #b000000000000000000000000000000000 a!2)))",
+      "query": "011.smt2",
+      "query_sha256": "073333d9da8c4451083e0c6a2b3c05700ec3d3ef48e8267cbcc9b49a425159af",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unknown",
+      "seconds": 0.005961207672953606,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 12,
+      "name": "next state s1: matched child: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x1)\n                           ((_ sign_extend 1) input.x2)))\n                  ((_ sign_extend 17) input.c1))))\n  (= (bvadd (bvmul ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.c1))\n            (bvmul ((_ sign_extend 17) input.x2) ((_ sign_extend 17) input.c1)))\n     a!1))",
+      "query": "012.smt2",
+      "query_sha256": "705e552a052753c9bb9ac4347cc56455e16590651d329f3e8d43024b15ab4763",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unknown",
+      "seconds": 0.006081832572817802,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 13,
+      "name": "lift: exact carry-preserving extension",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= ((_ sign_extend 16)\n     (bvadd ((_ sign_extend 1) input.x1) ((_ sign_extend 1) input.x2)))\n   (bvadd ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.x2)))",
+      "query": "013.smt2",
+      "query_sha256": "91489884bb5074c2434c029c6d6a7805e05ad90dd09f13b21e1ae725818b3d67",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.008663250133395195,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 14,
+      "name": "lift: checked surrounding operator",
+      "kind": "cli",
+      "deps": [
+        13
+      ],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x1)\n                           ((_ sign_extend 1) input.x2)))\n                  ((_ sign_extend 17) input.c1))))\n  (= a!1\n     (bvmul (bvadd ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.x2))\n            ((_ sign_extend 17) input.c1))))",
+      "query": "014.smt2",
+      "query_sha256": "b001cb6690ab504d25b2a15e24781b25f5da592f435cce77affd3b2d4b81526b",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005866833031177521,
+      "baseline": false,
+      "abstraction": [
+        [
+          "((_ sign_extend 16)\n  (bvadd ((_ sign_extend 1) input.x1) ((_ sign_extend 1) input.x2)))",
+          "phase15_cut_7"
+        ],
+        [
+          "(bvadd ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.x2))",
+          "phase15_cut_8"
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "name": "next state s1: matched child: local arithmetic identity",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= (bvadd (bvmul ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.c1))\n          (bvmul ((_ sign_extend 17) input.x2) ((_ sign_extend 17) input.c1)))\n   (bvmul (bvadd ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.x2))\n          ((_ sign_extend 17) input.c1)))",
+      "query": "015.smt2",
+      "query_sha256": "f21c7c6291e9acfa52b362863b8a73bd5f78053d7364913e0f7516e060cd832c",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "status": "unsat",
+      "seconds": 0.006679542362689972,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 16,
+      "name": "next state s1: matched child: checked endpoints",
+      "kind": "cli",
+      "deps": [
+        15,
+        14
+      ],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x1)\n                           ((_ sign_extend 1) input.x2)))\n                  ((_ sign_extend 17) input.c1))))\n  (= (bvadd (bvmul ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.c1))\n            (bvmul ((_ sign_extend 17) input.x2) ((_ sign_extend 17) input.c1)))\n     a!1))",
+      "query": "016.smt2",
+      "query_sha256": "ba9e18de9831af69f568f0d4f9a915a05cd43039759999e86c2085f2c5a6f128",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005668499507009983,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvadd (bvmul ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.c1))\n       (bvmul ((_ sign_extend 17) input.x2) ((_ sign_extend 17) input.c1)))",
+          "phase15_cut_9"
+        ],
+        [
+          "(bvmul (bvadd ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.x2))\n       ((_ sign_extend 17) input.c1))",
+          "phase15_cut_10"
+        ],
+        [
+          "(bvmul ((_ sign_extend 16)\n         (bvadd ((_ sign_extend 1) input.x1) ((_ sign_extend 1) input.x2)))\n       ((_ sign_extend 17) input.c1))",
+          "phase15_cut_11"
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "name": "next state s1: context",
+      "kind": "cli",
+      "deps": [
+        16
+      ],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x1)\n                              ((_ sign_extend 17) input.c1))\n                       (bvmul ((_ sign_extend 17) input.x2)\n                              ((_ sign_extend 17) input.c1)))))\n      (a!2 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x1)\n                           ((_ sign_extend 1) input.x2)))\n                  ((_ sign_extend 17) input.c1))))\n  (= a!1 (ite (= input.rst #b1) #b000000000000000000000000000000000 a!2)))",
+      "query": "017.smt2",
+      "query_sha256": "55bbb7a361e7eaea82e3d202329d4708c7eddcbd1af23d79ec9d6900c10b1a83",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005673374980688095,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvadd (bvmul ((_ sign_extend 17) input.x1) ((_ sign_extend 17) input.c1))\n       (bvmul ((_ sign_extend 17) input.x2) ((_ sign_extend 17) input.c1)))",
+          "phase15_cut_12"
+        ],
+        [
+          "(bvmul ((_ sign_extend 16)\n         (bvadd ((_ sign_extend 1) input.x1) ((_ sign_extend 1) input.x2)))\n       ((_ sign_extend 17) input.c1))",
+          "phase15_cut_13"
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "name": "raw reset valid_o",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 state.valid_s)))",
+      "query": "018.smt2",
+      "query_sha256": "4318de99f5353a22363648e0a81af217b97cd638bc0ac07ae10955ddc6095c42",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005791415460407734,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 19,
+      "name": "manual reset valid_o",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 state.valid_s)))",
+      "query": "019.smt2",
+      "query_sha256": "4318de99f5353a22363648e0a81af217b97cd638bc0ac07ae10955ddc6095c42",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.00551650021225214,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 20,
+      "name": "next state valid_o: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= (ite (= input.rst #b1) #b0 state.valid_s)\n   (ite (= input.rst #b1) #b0 state.valid_s))",
+      "query": "020.smt2",
+      "query_sha256": "35a6f002ce7a9159133a3109d6a71a4e24c312791e9a67f667d0e89170301148",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unsat",
+      "seconds": 0.005156249739229679,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 21,
+      "name": "raw reset valid_s",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 input.valid)))",
+      "query": "021.smt2",
+      "query_sha256": "79014b763f79d4179d5e43a7f33f957f6c2580fbec45297bce4b0b5149283003",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.004978000186383724,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 22,
+      "name": "manual reset valid_s",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 input.valid)))",
+      "query": "022.smt2",
+      "query_sha256": "79014b763f79d4179d5e43a7f33f957f6c2580fbec45297bce4b0b5149283003",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005223874934017658,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 23,
+      "name": "next state valid_s: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= (ite (= input.rst #b1) #b0 input.valid)\n   (ite (= input.rst #b1) #b0 input.valid))",
+      "query": "023.smt2",
+      "query_sha256": "06bbebd2aed2d26108dd446c4437a4e599cf9fc708436496b1dce2856ef50d59",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unsat",
+      "seconds": 0.005396292544901371,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 24,
+      "name": "raw reset y",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= #b0000000000000000000000000000000000\n              (ite (= input.rst #b1)\n                   #b0000000000000000000000000000000000\n                   (bvadd ((_ sign_extend 1) state.s0)\n                          ((_ sign_extend 1) state.s1))))))\n  (=> (= input.rst #b1) a!1))",
+      "query": "024.smt2",
+      "query_sha256": "2acda19cb4415ae597c1e5648f410bcb942be3882b69991ce50f7108702e2ff6",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.006307624280452728,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 25,
+      "name": "manual reset y",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= #b0000000000000000000000000000000000\n              (ite (= input.rst #b1)\n                   #b0000000000000000000000000000000000\n                   (bvadd ((_ sign_extend 1) state.s0)\n                          ((_ sign_extend 1) state.s1))))))\n  (=> (= input.rst #b1) a!1))",
+      "query": "025.smt2",
+      "query_sha256": "2acda19cb4415ae597c1e5648f410bcb942be3882b69991ce50f7108702e2ff6",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005487624555826187,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 26,
+      "name": "next state y: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b0000000000000000000000000000000000\n                (bvadd ((_ sign_extend 1) state.s0)\n                       ((_ sign_extend 1) state.s1)))))\n  (= a!1 a!1))",
+      "query": "026.smt2",
+      "query_sha256": "f93fd55e220a59b7c7e6bb20d2ff2564552c57170b4212ab0243a63c587ef0ae",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unsat",
+      "seconds": 0.005221208557486534,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 27,
+      "name": "observable output valid_o",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= state.valid_o state.valid_o)",
+      "query": "027.smt2",
+      "query_sha256": "bb0438fd626524ca79ef4b0a94f575b39cc18fa185b115754db2cac9fca44f4a",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005436916835606098,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 28,
+      "name": "observable output y",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= state.y state.y)",
+      "query": "028.smt2",
+      "query_sha256": "3f16657dc23e8c0c3a97ff8655e6f23ebfffcc147b24b5b56f7e11118ddea7f8",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0057017505168914795,
+      "baseline": false,
+      "abstraction": []
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+
+-- Executing script file `model.ys' --
+
+1. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv' to AST representation.
+Generating RTLIL representation for module `\fir_datapath'.
+Generating RTLIL representation for module `\mcm_datapath'.
+Generating RTLIL representation for module `\poly_datapath'.
+Generating RTLIL representation for module `\satmac_datapath'.
+Generating RTLIL representation for module `\alias_datapath'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv' to AST representation.
+Generating RTLIL representation for module `\compare_outputs'.
+Generating RTLIL representation for module `\fir_formal'.
+Generating RTLIL representation for module `\mcm_formal'.
+Generating RTLIL representation for module `\poly_formal'.
+Generating RTLIL representation for module `\satmac_formal'.
+Generating RTLIL representation for module `\alias_formal'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \W = 32
+Parameter \VIEW = 2
+Parameter \MUTATE = 0
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\satmac_formal'.
+Parameter \W = 32
+Parameter \VIEW = 2
+Parameter \MUTATE = 0
+Generating RTLIL representation for module `$paramod$fbd4b12a898d8b24db3b11821f26418e53841f77\satmac_formal'.
+
+4.1. Analyzing design hierarchy..
+Top module:  \satmac_formal
+Used module:     \satmac_datapath
+Used module:     \compare_outputs
+Parameter 1 (\W) = 32
+Parameter 2 (\REWRITE) = 1'0
+
+4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\satmac_datapath'.
+Parameter 1 (\W) = 32
+Parameter 2 (\REWRITE) = 1'0
+Generating RTLIL representation for module `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0'.
+Parameter 1 (\N) = 34
+Parameter 2 (\MUTATE) = 0
+
+4.3. Executing AST frontend in derive mode using pre-parsed AST for module `\compare_outputs'.
+Parameter 1 (\N) = 34
+Parameter 2 (\MUTATE) = 0
+Generating RTLIL representation for module `$paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs'.
+Parameter 1 (\W) = 32
+Parameter 2 (\REWRITE) = 1
+
+4.4. Executing AST frontend in derive mode using pre-parsed AST for module `\satmac_datapath'.
+Parameter 1 (\W) = 32
+Parameter 2 (\REWRITE) = 1
+Generating RTLIL representation for module `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath'.
+
+4.5. Analyzing design hierarchy..
+Top module:  \satmac_formal
+Used module:     $paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0
+Used module:     $paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs
+Used module:     $paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath
+
+4.6. Analyzing design hierarchy..
+Top module:  \satmac_formal
+Used module:     $paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0
+Used module:     $paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs
+Used module:     $paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath
+Removing unused module `\alias_formal'.
+Removing unused module `$paramod$fbd4b12a898d8b24db3b11821f26418e53841f77\satmac_formal'.
+Removing unused module `\poly_formal'.
+Removing unused module `\mcm_formal'.
+Removing unused module `\fir_formal'.
+Removing unused module `\compare_outputs'.
+Removing unused module `\alias_datapath'.
+Removing unused module `\satmac_datapath'.
+Removing unused module `\poly_datapath'.
+Removing unused module `\mcm_datapath'.
+Removing unused module `\fir_datapath'.
+Removed 11 unused modules.
+Module satmac_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+Module $paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell satmac_formal.dut ($paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0).
+Mapping positional arguments of cell satmac_formal.check_outputs ($paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs).
+Mapping positional arguments of cell satmac_formal.genblk1.peer ($paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath).
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$124 in module $paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.
+Marked 1 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:7$116 in module $paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs.
+Marked 1 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$107 in module $paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 6 redundant assignments.
+Promoted 0 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$124'.
+     1/3: $0\valid_o[0:0]
+     2/3: $0\overflow[0:0]
+     3/3: $0\y[31:0]
+Creating decoders for process `$paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:7$116'.
+     1/3: $cover$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:12$121_EN
+     2/3: $assert$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:11$118_EN
+     3/3: $assume$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:9$117_EN
+Creating decoders for process `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$107'.
+     1/3: $0\valid_o[0:0]
+     2/3: $0\overflow[0:0]
+     3/3: $0\y[31:0]
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.\y' using process `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$124'.
+  created $dff cell `$procdff$158' with positive edge clock.
+Creating register for signal `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.\valid_o' using process `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$124'.
+  created $dff cell `$procdff$159' with positive edge clock.
+Creating register for signal `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.\overflow' using process `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$124'.
+  created $dff cell `$procdff$160' with positive edge clock.
+Creating register for signal `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.\y' using process `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$107'.
+  created $dff cell `$procdff$161' with positive edge clock.
+Creating register for signal `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.\valid_o' using process `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$107'.
+  created $dff cell `$procdff$162' with positive edge clock.
+Creating register for signal `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.\overflow' using process `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$107'.
+  created $dff cell `$procdff$163' with positive edge clock.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$124'.
+Removing empty process `$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$124'.
+Found and cleaned up 1 empty switch in `$paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:7$116'.
+Removing empty process `$paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:7$116'.
+Found and cleaned up 1 empty switch in `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$107'.
+Removing empty process `$paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:98$107'.
+Cleaned up 3 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module satmac_formal.
+Optimizing module $paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.
+Optimizing module $paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \satmac_formal..
+Finding unused cells or wires in module $paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath..
+Finding unused cells or wires in module $paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs..
+Finding unused cells or wires in module $paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0..
+Removed 0 unused cells and 22 unused wires.
+<suppressed ~3 debug messages>
+
+7. Executing CHECK pass (checking for obvious problems).
+Checking module satmac_formal...
+Checking module $paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath...
+Checking module $paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs...
+Checking module $paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\satmac_formal": {
+         "num_wires":         14,
+         "num_wire_bits":     200,
+         "num_pub_wires":     13,
+         "num_pub_wire_bits": 199,
+         "num_ports":         7,
+         "num_port_bits":     131,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1,
+         "num_submodules":       3,
+         "num_cells_by_type": {
+            "$logic_and": 1,
+            "$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\\satmac_datapath": 1,
+            "$paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\\compare_outputs": 1,
+            "$paramod\\satmac_datapath\\W=s32'00000000000000000000000000100000\\REWRITE=1'0": 1
+         }
+      },
+      "$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\\satmac_datapath": {
+         "num_wires":         19,
+         "num_wire_bits":     396,
+         "num_pub_wires":     12,
+         "num_pub_wire_bits": 263,
+         "num_ports":         10,
+         "num_port_bits":     165,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         12,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$add": 2,
+            "$dff": 3,
+            "$mul": 1,
+            "$mux": 4,
+            "$reduce_or": 2
+         }
+      },
+      "$paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\\compare_outputs": {
+         "num_wires":         17,
+         "num_wire_bits":     83,
+         "num_pub_wires":     5,
+         "num_pub_wire_bits": 71,
+         "num_ports":         5,
+         "num_port_bits":     71,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         15,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$and": 3,
+            "$assert": 1,
+            "$assume": 1,
+            "$cover": 1,
+            "$eq": 1,
+            "$initstate": 1,
+            "$logic_and": 1,
+            "$logic_not": 1,
+            "$mux": 3,
+            "$not": 2
+         }
+      },
+      "$paramod\\satmac_datapath\\W=s32'00000000000000000000000000100000\\REWRITE=1'0": {
+         "num_wires":         20,
+         "num_wire_bits":     493,
+         "num_pub_wires":     11,
+         "num_pub_wire_bits": 230,
+         "num_ports":         10,
+         "num_port_bits":     165,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         13,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$add": 2,
+            "$dff": 3,
+            "$mul": 2,
+            "$mux": 4,
+            "$reduce_or": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         70,
+         "num_wire_bits":     1172,
+         "num_pub_wires":     41,
+         "num_pub_wire_bits": 763,
+         "num_ports":         32,
+         "num_port_bits":     532,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         41,
+         "num_submodules":       3,
+         "num_cells_by_type": {
+            "$add": 4,
+            "$and": 3,
+            "$assert": 1,
+            "$assume": 1,
+            "$cover": 1,
+            "$dff": 6,
+            "$eq": 1,
+            "$initstate": 1,
+            "$logic_and": 2,
+            "$logic_not": 1,
+            "$mul": 3,
+            "$mux": 11,
+            "$not": 2,
+            "$reduce_or": 4,
+            "$paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\\satmac_datapath": 1,
+            "$paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\\compare_outputs": 1,
+            "$paramod\\satmac_datapath\\W=s32'00000000000000000000000000100000\\REWRITE=1'0": 1
+         }
+      }
+}
+
+8. Executing SMT2 backend.
+
+8.1. Executing BMUXMAP pass.
+
+8.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module $paramod\satmac_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.
+Creating SMT-LIBv2 representation of module $paramod$ee61066e3908acdef56504f2ae63acfad57a6d91\compare_outputs.
+Creating SMT-LIBv2 representation of module $paramod$24fd3c3d7bf42491d5510a9e268f24a86bc8d206\satmac_datapath.
+Creating SMT-LIBv2 representation of module satmac_formal.

@@ -1,0 +1,384 @@
+
+-- Executing script file `model.ys' --
+
+1. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv' to AST representation.
+Generating RTLIL representation for module `\fir_datapath'.
+Generating RTLIL representation for module `\mcm_datapath'.
+Generating RTLIL representation for module `\poly_datapath'.
+Generating RTLIL representation for module `\satmac_datapath'.
+Generating RTLIL representation for module `\alias_datapath'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv' to AST representation.
+Generating RTLIL representation for module `\compare_outputs'.
+Generating RTLIL representation for module `\fir_formal'.
+Generating RTLIL representation for module `\mcm_formal'.
+Generating RTLIL representation for module `\poly_formal'.
+Generating RTLIL representation for module `\satmac_formal'.
+Generating RTLIL representation for module `\alias_formal'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \W = 24
+Parameter \VIEW = 0
+Parameter \MUTATE = 0
+
+4. Executing AST frontend in derive mode using pre-parsed AST for module `\fir_formal'.
+Parameter \W = 24
+Parameter \VIEW = 0
+Parameter \MUTATE = 0
+Generating RTLIL representation for module `$paramod$c1cacb74856b721f55ef532f6868fed4383a7aef\fir_formal'.
+
+4.1. Analyzing design hierarchy..
+Top module:  \fir_formal
+Used module:     \fir_datapath
+Used module:     \compare_outputs
+Parameter 1 (\W) = 24
+Parameter 2 (\REWRITE) = 1'0
+
+4.2. Executing AST frontend in derive mode using pre-parsed AST for module `\fir_datapath'.
+Parameter 1 (\W) = 24
+Parameter 2 (\REWRITE) = 1'0
+Generating RTLIL representation for module `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0'.
+Parameter 1 (\N) = 51
+Parameter 2 (\MUTATE) = 0
+
+4.3. Executing AST frontend in derive mode using pre-parsed AST for module `\compare_outputs'.
+Parameter 1 (\N) = 51
+Parameter 2 (\MUTATE) = 0
+Generating RTLIL representation for module `$paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs'.
+
+4.4. Analyzing design hierarchy..
+Top module:  \fir_formal
+Used module:     $paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0
+Used module:     $paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs
+
+4.5. Analyzing design hierarchy..
+Top module:  \fir_formal
+Used module:     $paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0
+Used module:     $paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs
+Removing unused module `\alias_formal'.
+Removing unused module `\satmac_formal'.
+Removing unused module `\poly_formal'.
+Removing unused module `\mcm_formal'.
+Removing unused module `$paramod$c1cacb74856b721f55ef532f6868fed4383a7aef\fir_formal'.
+Removing unused module `\compare_outputs'.
+Removing unused module `\alias_datapath'.
+Removing unused module `\satmac_datapath'.
+Removing unused module `\poly_datapath'.
+Removing unused module `\mcm_datapath'.
+Removing unused module `\fir_datapath'.
+Removed 11 unused modules.
+Module fir_formal directly or indirectly contains formal properties -> setting "keep" attribute.
+Module $paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell fir_formal.dut ($paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0).
+Mapping positional arguments of cell fir_formal.check_outputs ($paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs).
+
+5. Executing PROC pass (convert processes to netlists).
+
+5.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+5.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:7$127 in module $paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs.
+Marked 1 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118 in module $paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.
+Removed a total of 0 dead cases.
+
+5.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 5 redundant assignments.
+Promoted 4 assignments to connections.
+
+5.4. Executing PROC_INIT pass (extract init attributes).
+
+5.5. Executing PROC_ARST pass (detect async resets in processes).
+
+5.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+5.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\fir_formal.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:35$110'.
+Creating decoders for process `$paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:7$127'.
+     1/3: $cover$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:12$132_EN
+     2/3: $assert$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:11$129_EN
+     3/3: $assume$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:9$128_EN
+Creating decoders for process `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118'.
+     1/5: $0\valid_o[0:0]
+     2/5: $0\valid_s[0:0]
+     3/5: $0\y[49:0]
+     4/5: $0\s1[48:0]
+     5/5: $0\s0[48:0]
+
+5.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+5.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\fir_formal.\genblk1.data_q' using process `\fir_formal.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:35$110'.
+  created $dff cell `$procdff$159' with positive edge clock.
+Creating register for signal `\fir_formal.\genblk1.data_qq' using process `\fir_formal.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:35$110'.
+  created $dff cell `$procdff$160' with positive edge clock.
+Creating register for signal `\fir_formal.\genblk1.vq' using process `\fir_formal.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:35$110'.
+  created $dff cell `$procdff$161' with positive edge clock.
+Creating register for signal `\fir_formal.\genblk1.vqq' using process `\fir_formal.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:35$110'.
+  created $dff cell `$procdff$162' with positive edge clock.
+Creating register for signal `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.\y' using process `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118'.
+  created $dff cell `$procdff$163' with positive edge clock.
+Creating register for signal `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.\valid_o' using process `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118'.
+  created $dff cell `$procdff$164' with positive edge clock.
+Creating register for signal `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.\s0' using process `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118'.
+  created $dff cell `$procdff$165' with positive edge clock.
+Creating register for signal `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.\s1' using process `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118'.
+  created $dff cell `$procdff$166' with positive edge clock.
+Creating register for signal `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.\valid_s' using process `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118'.
+  created $dff cell `$procdff$167' with positive edge clock.
+
+5.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+5.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `fir_formal.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:35$110'.
+Found and cleaned up 1 empty switch in `$paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:7$127'.
+Removing empty process `$paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:7$127'.
+Found and cleaned up 1 empty switch in `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118'.
+Removing empty process `$paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:20$118'.
+Cleaned up 2 empty switches.
+
+5.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_formal.
+Optimizing module $paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs.
+<suppressed ~1 debug messages>
+Optimizing module $paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.
+
+6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_formal..
+Finding unused cells or wires in module $paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs..
+Finding unused cells or wires in module $paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0..
+Removed 0 unused cells and 27 unused wires.
+<suppressed ~3 debug messages>
+
+7. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$bc6af84f848e1fff4c74c7819106497bc33c36f7\compare_outputs.
+Deleting now unused module $paramod\fir_datapath\W=s32'00000000000000000000000000011000\REWRITE=1'0.
+<suppressed ~2 debug messages>
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_formal.
+<suppressed ~3 debug messages>
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_formal'.
+Computing hashes of 48 cells of `\fir_formal'.
+Finding duplicate cells in `\fir_formal'.
+Computing hashes of 45 cells of `\fir_formal'.
+Finding duplicate cells in `\fir_formal'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_formal..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~14 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_formal.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_formal'.
+Computing hashes of 45 cells of `\fir_formal'.
+Finding duplicate cells in `\fir_formal'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_SHARE pass.
+
+8.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$159 ($dff) from module fir_formal (D = $add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:36$111_Y, Q = \genblk1.data_q, rval = 50'00000000000000000000000000000000000000000000000000).
+Adding SRST signal on $procdff$160 ($dff) from module fir_formal (D = \genblk1.data_q, Q = \genblk1.data_qq, rval = 50'00000000000000000000000000000000000000000000000000).
+Adding SRST signal on $flatten\dut.$procdff$167 ($dff) from module fir_formal (D = \dut.valid, Q = \dut.valid_s, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$166 ($dff) from module fir_formal (D = \dut.pair1, Q = \dut.s1, rval = 49'0000000000000000000000000000000000000000000000000).
+Adding SRST signal on $flatten\dut.$procdff$165 ($dff) from module fir_formal (D = \dut.pair0, Q = \dut.s0, rval = 49'0000000000000000000000000000000000000000000000000).
+Adding SRST signal on $flatten\dut.$procdff$164 ($dff) from module fir_formal (D = \dut.valid_s, Q = \dut.valid_o, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$163 ($dff) from module fir_formal (D = $flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:25$119_Y, Q = \dut.y, rval = 50'00000000000000000000000000000000000000000000000000).
+
+8.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_formal..
+Removed 12 unused cells and 16 unused wires.
+<suppressed ~13 debug messages>
+
+8.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_formal.
+
+8.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_formal..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+8.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_formal.
+Performed a total of 0 changes.
+
+8.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_formal'.
+Computing hashes of 33 cells of `\fir_formal'.
+Finding duplicate cells in `\fir_formal'.
+Removed a total of 0 cells.
+
+8.14. Executing OPT_SHARE pass.
+
+8.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_formal..
+
+8.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_formal.
+
+8.18. Finished fast OPT passes. (There is nothing left to do.)
+
+9. Executing WREDUCE pass (reducing word size of cells).
+Converting cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:25$119 ($add) from unsigned to signed.
+Removed top 1 bits (of 50) from port A of cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:25$119 ($add).
+Removed top 1 bits (of 50) from port B of cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:25$119 ($add).
+Removed top 1 bits (of 49) from port Y of cell fir_formal.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:17$120 ($mul).
+Removed top 1 bits (of 49) from port Y of cell fir_formal.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:17$121 ($mul).
+Converting cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:17$122 ($add) from unsigned to signed.
+Removed top 1 bits (of 49) from port A of cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:17$122 ($add).
+Removed top 1 bits (of 49) from port B of cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:17$122 ($add).
+Removed top 1 bits (of 49) from port Y of cell fir_formal.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:18$123 ($mul).
+Removed top 1 bits (of 49) from port Y of cell fir_formal.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:18$124 ($mul).
+Converting cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:18$125 ($add) from unsigned to signed.
+Removed top 1 bits (of 49) from port A of cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:18$125 ($add).
+Removed top 1 bits (of 49) from port B of cell fir_formal.$flatten\dut.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:18$125 ($add).
+Converting cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:31$106 ($add) from unsigned to signed.
+Removed top 1 bits (of 25) from port A of cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:31$106 ($add).
+Removed top 1 bits (of 25) from port B of cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:31$106 ($add).
+Converting cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:32$107 ($add) from unsigned to signed.
+Removed top 1 bits (of 25) from port A of cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:32$107 ($add).
+Removed top 1 bits (of 25) from port B of cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:32$107 ($add).
+Converting cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:36$111 ($add) from unsigned to signed.
+Removed top 1 bits (of 50) from port A of cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:36$111 ($add).
+Removed top 1 bits (of 50) from port B of cell fir_formal.$add$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv:36$111 ($add).
+
+10. Executing SHARE pass (SAT-based resource sharing).
+
+11. Executing OPT pass (performing simple optimizations).
+
+11.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_formal.
+
+11.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_formal'.
+Computing hashes of 33 cells of `\fir_formal'.
+Finding duplicate cells in `\fir_formal'.
+Removed a total of 0 cells.
+
+11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \fir_formal..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \fir_formal.
+Performed a total of 0 changes.
+
+11.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\fir_formal'.
+Computing hashes of 33 cells of `\fir_formal'.
+Finding duplicate cells in `\fir_formal'.
+Removed a total of 0 cells.
+
+11.6. Executing OPT_SHARE pass.
+
+11.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+11.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \fir_formal..
+
+11.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module fir_formal.
+
+11.10. Finished fast OPT passes. (There is nothing left to do.)
+
+12. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+13. Executing CHECK pass (checking for obvious problems).
+Checking module fir_formal...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\fir_formal": {
+         "num_wires":         62,
+         "num_wire_bits":     1552,
+         "num_pub_wires":     42,
+         "num_pub_wire_bits": 999,
+         "num_ports":         9,
+         "num_port_bits":     147,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         40,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$add": 6,
+            "$assert": 1,
+            "$assume": 1,
+            "$cover": 1,
+            "$dff": 9,
+            "$eq": 1,
+            "$initstate": 1,
+            "$logic_and": 3,
+            "$logic_not": 1,
+            "$mul": 6,
+            "$mux": 7,
+            "$not": 1,
+            "$scopeinfo": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         62,
+         "num_wire_bits":     1552,
+         "num_pub_wires":     42,
+         "num_pub_wire_bits": 999,
+         "num_ports":         9,
+         "num_port_bits":     147,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         40,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$add": 6,
+            "$assert": 1,
+            "$assume": 1,
+            "$cover": 1,
+            "$dff": 9,
+            "$eq": 1,
+            "$initstate": 1,
+            "$logic_and": 3,
+            "$logic_not": 1,
+            "$mul": 6,
+            "$mux": 7,
+            "$not": 1,
+            "$scopeinfo": 2
+         }
+      }
+}
+
+14. Executing SMT2 backend.
+
+14.1. Executing BMUXMAP pass.
+
+14.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module fir_formal.

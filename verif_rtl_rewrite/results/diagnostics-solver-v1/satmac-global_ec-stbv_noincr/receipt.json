@@ -1,0 +1,45 @@
+{
+  "case": "satmac",
+  "view": "global_ec",
+  "width": 32,
+  "encoding": "stbv_noincr",
+  "status": "PASS",
+  "build": {
+    "status": "EXIT",
+    "seconds": 0.04448754247277975,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys",
+      "-Q",
+      "-T",
+      "-s",
+      "model.ys"
+    ],
+    "started": true,
+    "log": "yosys.log"
+  },
+  "solve": {
+    "status": "EXIT",
+    "seconds": 0.42370904237031937,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "5",
+      "--noprogress",
+      "--noincr",
+      "--logic",
+      "QF_BV",
+      "model.smt2"
+    ],
+    "started": true,
+    "log": "smtbmc.log"
+  },
+  "seconds": 0.4681965848430991,
+  "model_sha256": "9604489759232889a02dd75a802070588de9a389f2e498dde1a42bd59696f093",
+  "original_model_sha256": "04d0ff768545041abcf14aa699c2f2144988e42f9956c244457631b2de214dd9",
+  "original_status": "TIMEOUT",
+  "original_seconds": 12.003287749364972
+}

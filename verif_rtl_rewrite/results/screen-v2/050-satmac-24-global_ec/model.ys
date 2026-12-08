@@ -1,0 +1,10 @@
+read_verilog -sv -formal "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv" "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/formal/properties.sv";
+hierarchy -check -top satmac_formal -chparam W 24 -chparam VIEW 2 -chparam MUTATE 0;
+proc;
+opt_clean; chformal -lower;
+select -assert-count 1 t:$assert;
+select -assert-count 1 t:$assume;
+select -assert-count 1 t:$cover;
+check -assert;
+tee -o cells.json stat -json;
+write_smt2 model.smt2

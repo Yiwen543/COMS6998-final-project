@@ -1,0 +1,15 @@
+read_verilog -sv -formal "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv" "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv" "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv";
+hierarchy -check -top energy_phase15 -chparam W 16 -chparam VIEW 1 -chparam MUTATE 0;
+proc;
+opt_clean;
+chformal -lower;
+select -assert-count 1 t:$assert;
+select -assert-count 1 t:$assume;
+select -assert-count 4 t:$cover;
+setattr -set keep 1 t:$assert t:$assume t:$cover;
+select -assert-count 1 t:$assert;
+select -assert-count 1 t:$assume;
+select -assert-count 4 t:$cover;
+check -assert;
+tee -o cells.json stat -json;
+write_smt2 model.smt2

@@ -1,0 +1,35 @@
+{
+  "negative": "reset_value",
+  "pass": true,
+  "cause": "manual reset s0: sat",
+  "steps": [
+    {
+      "id": 0,
+      "name": "raw reset s0",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x0)\n                              ((_ sign_extend 17) input.c0))\n                       (bvmul ((_ sign_extend 17) input.x3)\n                              ((_ sign_extend 17) input.c0))))))\n  (=> (= input.rst #b1) (= #b000000000000000000000000000000000 a!1)))",
+      "query": "000.smt2",
+      "query_sha256": "1a8a827fa37494334db065a6a0089c6212b92bcc752bd9e0ef734a18d78461f9",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005213582888245583,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 1,
+      "name": "manual reset s0",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvmul ((_ sign_extend 16)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 17) input.c0))))\n  (=> (= input.rst #b1)\n      (= #b000000000000000000000000000000000\n         (ite (= input.rst #b1) ((_ zero_extend 32) #b1) a!1))))",
+      "query": "001.smt2",
+      "query_sha256": "e8a018853e194e7c648d6b50a4b81a9113d27dfc7de66a83ef49bbee83a96af7",
+      "sentence": "(check-sat)",
+      "status": "sat",
+      "seconds": 0.004938958212733269,
+      "baseline": false,
+      "abstraction": []
+    }
+  ]
+}

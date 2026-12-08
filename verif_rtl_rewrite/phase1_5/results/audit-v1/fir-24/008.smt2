@@ -1,0 +1,40 @@
+; Original instantiated premises and negated claim
+; (declare-fun input.c0 () (_ BitVec 24))
+; (declare-fun input.x3 () (_ BitVec 24))
+; (declare-fun input.x0 () (_ BitVec 24))
+; (declare-fun input.rst () (_ BitVec 1))
+; (assert (let ((a!1 (bvmul ((_ sign_extend 24)
+;                     (bvadd ((_ sign_extend 1) input.x0)
+;                            ((_ sign_extend 1) input.x3)))
+;                   ((_ sign_extend 25) input.c0))))
+;   (= (bvadd (bvmul ((_ sign_extend 25) input.x0) ((_ sign_extend 25) input.c0))
+;             (bvmul ((_ sign_extend 25) input.x3) ((_ sign_extend 25) input.c0)))
+;      a!1)))
+; (assert (let ((a!1 (ite (= input.rst #b1)
+;                 #b0000000000000000000000000000000000000000000000000
+;                 (bvadd (bvmul ((_ sign_extend 25) input.x0)
+;                               ((_ sign_extend 25) input.c0))
+;                        (bvmul ((_ sign_extend 25) input.x3)
+;                               ((_ sign_extend 25) input.c0)))))
+;       (a!2 (bvmul ((_ sign_extend 24)
+;                     (bvadd ((_ sign_extend 1) input.x0)
+;                            ((_ sign_extend 1) input.x3)))
+;                   ((_ sign_extend 25) input.c0))))
+;   (not (= a!1
+;           (ite (= input.rst #b1)
+;                #b0000000000000000000000000000000000000000000000000
+;                a!2)))))
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun phase15_cut_6 () (_ BitVec 49))
+(declare-fun phase15_cut_5 () (_ BitVec 49))
+(declare-fun input.rst () (_ BitVec 1))
+(assert (= phase15_cut_5 phase15_cut_6))
+(assert (not (= (ite (= input.rst #b1)
+             #b0000000000000000000000000000000000000000000000000
+             phase15_cut_5)
+        (ite (= input.rst #b1)
+             #b0000000000000000000000000000000000000000000000000
+             phase15_cut_6))))
+
+(check-sat)

@@ -1,0 +1,87 @@
+
+-- Running command `read_verilog -sv "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv"; hierarchy -check -top alias_datapath -chparam W 32 -chparam REWRITE 0; proc; opt_clean; check -assert; write_json raw.json' --
+
+1. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv
+Parsing SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv' to AST representation.
+Generating RTLIL representation for module `\fir_datapath'.
+Generating RTLIL representation for module `\mcm_datapath'.
+Generating RTLIL representation for module `\poly_datapath'.
+Generating RTLIL representation for module `\satmac_datapath'.
+Generating RTLIL representation for module `\alias_datapath'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \W = 32
+Parameter \REWRITE = 0
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\alias_datapath'.
+Parameter \W = 32
+Parameter \REWRITE = 0
+Generating RTLIL representation for module `$paramod$26a797a01243eefd25b57e5f17fdb140e1bf3f60\alias_datapath'.
+
+3.1. Analyzing design hierarchy..
+Top module:  \alias_datapath
+
+3.2. Analyzing design hierarchy..
+Top module:  \alias_datapath
+Removing unused module `$paramod$26a797a01243eefd25b57e5f17fdb140e1bf3f60\alias_datapath'.
+Removing unused module `\satmac_datapath'.
+Removing unused module `\poly_datapath'.
+Removing unused module `\mcm_datapath'.
+Removing unused module `\fir_datapath'.
+Removed 5 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$38 in module alias_datapath.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\alias_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$38'.
+     1/2: $0\collision[0:0]
+     2/2: $0\fault[0:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\alias_datapath.\collision' using process `\alias_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$38'.
+  created $dff cell `$procdff$57' with positive edge clock.
+Creating register for signal `\alias_datapath.\fault' using process `\alias_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$38'.
+  created $dff cell `$procdff$58' with positive edge clock.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\alias_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$38'.
+Removing empty process `alias_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$38'.
+Cleaned up 3 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module alias_datapath.
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \alias_datapath..
+Removed 0 unused cells and 9 unused wires.
+<suppressed ~1 debug messages>
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module alias_datapath...
+Found and reported 0 problems.
+
+7. Executing JSON backend.

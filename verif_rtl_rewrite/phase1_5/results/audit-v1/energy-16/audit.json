@@ -1,0 +1,133 @@
+{
+  "case": "energy",
+  "width": 16,
+  "status": "PASS",
+  "error": null,
+  "seconds": 0.07669095788151026,
+  "proof_counts": {
+    "unsat": 6
+  },
+  "direct_som_all_state_endpoints": true,
+  "direct_som_state_seconds": 0.010972793214023113,
+  "source_sha256": "6766d497dfbeefa6e4a1cd7e8d3639ea4a671f5a5d8f5d43c9aa8a594b2196d0",
+  "checker_sha256": "331e53ca5e86eaa9ee4b4934e00e3c2f2f8bd966af5e6fea16c474b01ba7b94f",
+  "witness_sha256": "16ebbecd901a285a389bf1d7093dc4aa9e35824604484751297e359c82c34183",
+  "elaboration_sha256": {
+    "manual.json": "589084c5380a863093e65f3b5113f0daa262702ad835109e14836386c3a2ca29",
+    "raw.json": "21295b344857026788090ebf54efd739125255c87f4341fbe7682a2e099ea74d"
+  },
+  "steps": [
+    {
+      "id": 0,
+      "name": "raw reset alarm",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvslt #b0000000000000000000000000000000000\n                  (bvsub (bvmul ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_a))\n                         (bvmul ((_ zero_extend 18) input.sample_b)\n                                ((_ zero_extend 18) input.sample_b))))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0)))\n  (=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 a!2)))))",
+      "query": "000.smt2",
+      "query_sha256": "ad1c4ca0feff1967d5255acdb1aaa14aacc486019c638c9c852ce880f19883b4",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005267666652798653,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 1,
+      "name": "manual reset alarm",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvslt #b0000000000000000000000000000000000\n                  (bvmul (bvadd ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_b))\n                         (bvsub ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_b))))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0)))\n  (=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 a!2)))))",
+      "query": "001.smt2",
+      "query_sha256": "7fefe7055282ca8079a8ca42876a870bbb3a241c691f88e4b61d4fd1f65aa530",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0053488751873373985,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 2,
+      "name": "next state alarm: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvslt #b0000000000000000000000000000000000\n                  (bvsub (bvmul ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_a))\n                         (bvmul ((_ zero_extend 18) input.sample_b)\n                                ((_ zero_extend 18) input.sample_b)))))\n      (a!3 (bvslt #b0000000000000000000000000000000000\n                  (bvmul (bvadd ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_b))\n                         (bvsub ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_b))))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0))\n      (a!4 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!3 #b1 #b0) #b0))\n                #b1\n                #b0)))\n  (= (ite (= input.rst #b1) #b0 a!2) (ite (= input.rst #b1) #b0 a!4))))",
+      "query": "002.smt2",
+      "query_sha256": "ffb3f66856636ef03d5a39a05e36f7cc12b8ab1b12a97c6f85dc5659f3888840",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unsat",
+      "seconds": 0.005529209040105343,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 3,
+      "name": "raw reset fault",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvslt #b0000000000000000000000000000000000\n                  (bvsub (bvmul ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_a))\n                         (bvmul ((_ zero_extend 18) input.sample_b)\n                                ((_ zero_extend 18) input.sample_b))))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0)))\n(let ((a!3 (ite (= input.rst #b1)\n                #b0\n                (ite (= input.clear #b1) #b0 (ite (= a!2 #b1) #b1 state.fault)))))\n  (=> (= input.rst #b1) (= #b0 a!3)))))",
+      "query": "003.smt2",
+      "query_sha256": "f9abfc31ec4968fbc2a13e6037bc2c535cd4e6b67ff4aeb677b754ddec2dfb3c",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005385332740843296,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 4,
+      "name": "manual reset fault",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvslt #b0000000000000000000000000000000000\n                  (bvmul (bvadd ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_b))\n                         (bvsub ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_b))))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0)))\n(let ((a!3 (ite (= input.rst #b1)\n                #b0\n                (ite (= input.clear #b1) #b0 (ite (= a!2 #b1) #b1 state.fault)))))\n  (=> (= input.rst #b1) (= #b0 a!3)))))",
+      "query": "004.smt2",
+      "query_sha256": "05c97fbb2856aa9145f4ef169ba71312ccad57ce2f45b482b841114c3deb098f",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005276625044643879,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 5,
+      "name": "next state fault: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (bvslt #b0000000000000000000000000000000000\n                  (bvsub (bvmul ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_a))\n                         (bvmul ((_ zero_extend 18) input.sample_b)\n                                ((_ zero_extend 18) input.sample_b)))))\n      (a!4 (bvslt #b0000000000000000000000000000000000\n                  (bvmul (bvadd ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_b))\n                         (bvsub ((_ zero_extend 18) input.sample_a)\n                                ((_ zero_extend 18) input.sample_b))))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0))\n      (a!5 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!4 #b1 #b0) #b0))\n                #b1\n                #b0)))\n(let ((a!3 (ite (= input.rst #b1)\n                #b0\n                (ite (= input.clear #b1) #b0 (ite (= a!2 #b1) #b1 state.fault))))\n      (a!6 (ite (= input.rst #b1)\n                #b0\n                (ite (= input.clear #b1) #b0 (ite (= a!5 #b1) #b1 state.fault)))))\n  (= a!3 a!6))))",
+      "query": "005.smt2",
+      "query_sha256": "2f8b97077c9669b5b9382cb4a6218f8f5ba43d18c9abfcfb2b8f01b7d077a398",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unsat",
+      "seconds": 0.00544358417391777,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 6,
+      "name": "observable output alarm",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= state.alarm state.alarm)",
+      "query": "006.smt2",
+      "query_sha256": "ced3bbbbab85c696d88f12848aa5522bc298ab427466cc3649e67bfd69e19106",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005443749949336052,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 7,
+      "name": "observable output fault",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= state.fault state.fault)",
+      "query": "007.smt2",
+      "query_sha256": "00d0ee97874c6179fd706c0231d62dc1ed0a373bd3020496c9fb115567b7fa28",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005538041703402996,
+      "baseline": false,
+      "abstraction": []
+    }
+  ]
+}

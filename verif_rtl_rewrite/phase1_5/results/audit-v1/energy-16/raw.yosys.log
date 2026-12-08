@@ -1,0 +1,83 @@
+
+-- Running command `read_verilog -sv "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv"; hierarchy -check -top energy_datapath -chparam W 16 -chparam REWRITE 0; proc; opt_clean; check -assert; write_json raw.json' --
+
+1. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv
+Parsing SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv' to AST representation.
+Generating RTLIL representation for module `\energy_datapath'.
+Generating RTLIL representation for module `\complex_datapath'.
+Generating RTLIL representation for module `\dualgain_datapath'.
+Successfully finished Verilog frontend.
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \W = 16
+Parameter \REWRITE = 0
+
+3. Executing AST frontend in derive mode using pre-parsed AST for module `\energy_datapath'.
+Parameter \W = 16
+Parameter \REWRITE = 0
+Generating RTLIL representation for module `$paramod$abce29fb167658b77d3ba484008974b97461dc25\energy_datapath'.
+
+3.1. Analyzing design hierarchy..
+Top module:  \energy_datapath
+
+3.2. Analyzing design hierarchy..
+Top module:  \energy_datapath
+Removing unused module `\dualgain_datapath'.
+Removing unused module `\complex_datapath'.
+Removing unused module `$paramod$abce29fb167658b77d3ba484008974b97461dc25\energy_datapath'.
+Removed 3 unused modules.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$20 in module energy_datapath.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 0 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\energy_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$20'.
+     1/2: $0\alarm[0:0]
+     2/2: $0\fault[0:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\energy_datapath.\alarm' using process `\energy_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$20'.
+  created $dff cell `$procdff$37' with positive edge clock.
+Creating register for signal `\energy_datapath.\fault' using process `\energy_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$20'.
+  created $dff cell `$procdff$38' with positive edge clock.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 3 empty switches in `\energy_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$20'.
+Removing empty process `energy_datapath.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$20'.
+Cleaned up 3 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module energy_datapath.
+
+5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \energy_datapath..
+Removed 0 unused cells and 8 unused wires.
+<suppressed ~1 debug messages>
+
+6. Executing CHECK pass (checking for obvious problems).
+Checking module energy_datapath...
+Found and reported 0 problems.
+
+7. Executing JSON backend.

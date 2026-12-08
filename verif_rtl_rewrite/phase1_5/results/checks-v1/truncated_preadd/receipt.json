@@ -1,0 +1,77 @@
+{
+  "negative": "truncated_preadd",
+  "pass": true,
+  "cause": "next state s0: matched child: local arithmetic identity: sat",
+  "steps": [
+    {
+      "id": 0,
+      "name": "raw reset s0",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x0)\n                              ((_ sign_extend 17) input.c0))\n                       (bvmul ((_ sign_extend 17) input.x3)\n                              ((_ sign_extend 17) input.c0))))))\n  (=> (= input.rst #b1) (= #b000000000000000000000000000000000 a!1)))",
+      "query": "000.smt2",
+      "query_sha256": "1a8a827fa37494334db065a6a0089c6212b92bcc752bd9e0ef734a18d78461f9",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.008740667253732681,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 1,
+      "name": "manual reset s0",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 ((_ sign_extend 17)\n             ((_ extract 15 0)\n               (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x3))))))\n(let ((a!2 (= #b000000000000000000000000000000000\n              (ite (= input.rst #b1)\n                   #b000000000000000000000000000000000\n                   (bvmul a!1 ((_ sign_extend 17) input.c0))))))\n  (=> (= input.rst #b1) a!2)))",
+      "query": "001.smt2",
+      "query_sha256": "297de828b6818058680e70bf4556335d98117ab687611d1739eebd649db9cf95",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005362957715988159,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 2,
+      "name": "next state s0: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (ite (= input.rst #b1)\n                #b000000000000000000000000000000000\n                (bvadd (bvmul ((_ sign_extend 17) input.x0)\n                              ((_ sign_extend 17) input.c0))\n                       (bvmul ((_ sign_extend 17) input.x3)\n                              ((_ sign_extend 17) input.c0)))))\n      (a!2 ((_ sign_extend 17)\n             ((_ extract 15 0)\n               (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x3))))))\n  (= a!1\n     (ite (= input.rst #b1)\n          #b000000000000000000000000000000000\n          (bvmul a!2 ((_ sign_extend 17) input.c0)))))",
+      "query": "002.smt2",
+      "query_sha256": "5e0fc7360ee84db86e2375c1d894538e6fe101e5c4fb8f1721a93b2d9d25eff2",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unknown",
+      "seconds": 0.008317000232636929,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 3,
+      "name": "next state s0: matched child: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 ((_ sign_extend 17)\n             ((_ extract 15 0)\n               (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x3))))))\n  (= (bvadd (bvmul ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.c0))\n            (bvmul ((_ sign_extend 17) input.x3) ((_ sign_extend 17) input.c0)))\n     (bvmul a!1 ((_ sign_extend 17) input.c0))))",
+      "query": "003.smt2",
+      "query_sha256": "74c72a7c0135367689914b5f3b2ac2fa87fe387fc4822bb95c6a9a6e9cba7139",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unknown",
+      "seconds": 0.00561691727489233,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 4,
+      "name": "next state s0: matched child: local arithmetic identity",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 ((_ sign_extend 17)\n             ((_ extract 15 0)\n               (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x3))))))\n  (= (bvadd (bvmul ((_ sign_extend 17) input.x0) ((_ sign_extend 17) input.c0))\n            (bvmul ((_ sign_extend 17) input.x3) ((_ sign_extend 17) input.c0)))\n     (bvmul a!1 ((_ sign_extend 17) input.c0))))",
+      "query": "004.smt2",
+      "query_sha256": "04b7c87c5f8a6841a4ad4d299a107792151640a331a6e40966d2805686962852",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "status": "sat",
+      "seconds": 0.03083679173141718,
+      "baseline": false,
+      "abstraction": []
+    }
+  ]
+}

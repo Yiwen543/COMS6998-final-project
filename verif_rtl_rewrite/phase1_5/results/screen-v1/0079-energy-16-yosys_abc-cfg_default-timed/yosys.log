@@ -1,0 +1,649 @@
+
+-- Executing script file `model.ys' --
+
+1. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv' to AST representation.
+Generating RTLIL representation for module `\fir_datapath'.
+Generating RTLIL representation for module `\mcm_datapath'.
+Generating RTLIL representation for module `\poly_datapath'.
+Generating RTLIL representation for module `\satmac_datapath'.
+Generating RTLIL representation for module `\alias_datapath'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv' to AST representation.
+Generating RTLIL representation for module `\energy_datapath'.
+Generating RTLIL representation for module `\complex_datapath'.
+Generating RTLIL representation for module `\dualgain_datapath'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv' to AST representation.
+Generating RTLIL representation for module `\phase15_check'.
+Generating RTLIL representation for module `\phase15_miter'.
+Generating RTLIL representation for module `\fir_phase15'.
+Generating RTLIL representation for module `\alias_phase15'.
+Generating RTLIL representation for module `\energy_phase15'.
+Generating RTLIL representation for module `\complex_phase15'.
+Generating RTLIL representation for module `\dualgain_phase15'.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \W = 16
+Parameter \VIEW = 0
+Parameter \MUTATE = 0
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\energy_phase15'.
+Parameter \W = 16
+Parameter \VIEW = 0
+Parameter \MUTATE = 0
+Generating RTLIL representation for module `$paramod$2ea00075c6dd0b215fabce402d56a5fe6a7b978e\energy_phase15'.
+
+5.1. Analyzing design hierarchy..
+Top module:  \energy_phase15
+Used module:     \energy_datapath
+Used module:     \phase15_check
+Parameter 1 (\W) = 16
+Parameter 2 (\REWRITE) = 1'0
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\energy_datapath'.
+Parameter 1 (\W) = 16
+Parameter 2 (\REWRITE) = 1'0
+Generating RTLIL representation for module `$paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0'.
+Parameter 1 (\N) = 4
+Parameter 2 (\MUTATE) = 0
+
+5.3. Executing AST frontend in derive mode using pre-parsed AST for module `\phase15_check'.
+Parameter 1 (\N) = 4
+Parameter 2 (\MUTATE) = 0
+Generating RTLIL representation for module `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check'.
+
+5.4. Analyzing design hierarchy..
+Top module:  \energy_phase15
+Used module:     $paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0
+Used module:     $paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check
+
+5.5. Analyzing design hierarchy..
+Top module:  \energy_phase15
+Used module:     $paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0
+Used module:     $paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check
+Removing unused module `\dualgain_phase15'.
+Removing unused module `\complex_phase15'.
+Removing unused module `$paramod$2ea00075c6dd0b215fabce402d56a5fe6a7b978e\energy_phase15'.
+Removing unused module `\alias_phase15'.
+Removing unused module `\fir_phase15'.
+Removing unused module `\phase15_miter'.
+Removing unused module `\phase15_check'.
+Removing unused module `\dualgain_datapath'.
+Removing unused module `\complex_datapath'.
+Removing unused module `\energy_datapath'.
+Removing unused module `\alias_datapath'.
+Removing unused module `\satmac_datapath'.
+Removing unused module `\poly_datapath'.
+Removing unused module `\mcm_datapath'.
+Removing unused module `\fir_datapath'.
+Removed 15 unused modules.
+Module $paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check directly or indirectly contains formal properties -> setting "keep" attribute.
+Module energy_phase15 directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell energy_phase15.dut ($paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0).
+Mapping positional arguments of cell energy_phase15.genblk1.check_p ($paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check).
+
+6. Executing PROC pass (convert processes to netlists).
+
+6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:7$235 in module $paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.
+Marked 2 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$223 in module $paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.
+Removed a total of 0 dead cases.
+
+6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 4 assignments to connections.
+
+6.4. Executing PROC_INIT pass (extract init attributes).
+
+6.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~8 debug messages>
+
+6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$248'.
+     1/1: $cover$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$250_EN
+Creating decoders for process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$245'.
+     1/1: $cover$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$247_EN
+Creating decoders for process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$242'.
+     1/1: $cover$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$244_EN
+Creating decoders for process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$239'.
+     1/1: $cover$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$241_EN
+Creating decoders for process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:7$235'.
+     1/2: $assert$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:9$237_EN
+     2/2: $assume$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:8$236_EN
+Creating decoders for process `$paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$223'.
+     1/2: $0\alarm[0:0]
+     2/2: $0\fault[0:0]
+Creating decoders for process `\energy_phase15.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:93$197'.
+
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.\fault' using process `$paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$223'.
+  created $dff cell `$procdff$276' with positive edge clock.
+Creating register for signal `$paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.\alarm' using process `$paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$223'.
+  created $dff cell `$procdff$277' with positive edge clock.
+Creating register for signal `\energy_phase15.\genblk1.cleared' using process `\energy_phase15.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:93$197'.
+  created $dff cell `$procdff$278' with positive edge clock.
+Creating register for signal `\energy_phase15.\genblk1.matched' using process `\energy_phase15.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:93$197'.
+  created $dff cell `$procdff$279' with positive edge clock.
+Creating register for signal `\energy_phase15.\genblk1.silent' using process `\energy_phase15.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:93$197'.
+  created $dff cell `$procdff$280' with positive edge clock.
+Creating register for signal `\energy_phase15.\genblk1.hold_fault' using process `\energy_phase15.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:93$197'.
+  created $dff cell `$procdff$281' with positive edge clock.
+
+6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$248'.
+Removing empty process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$248'.
+Found and cleaned up 1 empty switch in `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$245'.
+Removing empty process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$245'.
+Found and cleaned up 1 empty switch in `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$242'.
+Removing empty process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$242'.
+Found and cleaned up 1 empty switch in `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$239'.
+Removing empty process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:12$239'.
+Found and cleaned up 1 empty switch in `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:7$235'.
+Removing empty process `$paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:7$235'.
+Found and cleaned up 3 empty switches in `$paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$223'.
+Removing empty process `$paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:17$223'.
+Removing empty process `energy_phase15.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv:93$197'.
+Cleaned up 8 empty switches.
+
+6.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.
+<suppressed ~5 debug messages>
+Optimizing module $paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.
+Optimizing module energy_phase15.
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check..
+Finding unused cells or wires in module $paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0..
+Finding unused cells or wires in module \energy_phase15..
+Removed 4 unused cells and 29 unused wires.
+<suppressed ~7 debug messages>
+
+8. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$2c2acf3fdc77dc8d14abf8952f1ba403ad138e49\phase15_check.
+Deleting now unused module $paramod\energy_datapath\W=s32'00000000000000000000000000010000\REWRITE=1'0.
+<suppressed ~2 debug messages>
+
+9. Executing OPT pass (performing simple optimizations).
+
+9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module energy_phase15.
+<suppressed ~7 debug messages>
+
+9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\energy_phase15'.
+Computing hashes of 67 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Computing hashes of 58 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Computing hashes of 54 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \energy_phase15..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~5 debug messages>
+
+9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \energy_phase15.
+Performed a total of 0 changes.
+
+9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\energy_phase15'.
+Computing hashes of 54 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Removed a total of 0 cells.
+
+9.6. Executing OPT_SHARE pass.
+
+9.7. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $flatten\dut.$procdff$277 ($dff) from module energy_phase15 (D = $flatten\dut.$logic_and$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:20$224_Y, Q = \dut.alarm, rval = 1'0).
+Adding SRST signal on $flatten\dut.$procdff$276 ($dff) from module energy_phase15 (D = $flatten\dut.$procmux$268_Y, Q = \dut.fault, rval = 1'0).
+
+9.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \energy_phase15..
+Removed 11 unused cells and 29 unused wires.
+<suppressed ~12 debug messages>
+
+9.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module energy_phase15.
+
+9.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \energy_phase15..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \energy_phase15.
+Performed a total of 0 changes.
+
+9.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\energy_phase15'.
+Computing hashes of 44 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Removed a total of 0 cells.
+
+9.14. Executing OPT_SHARE pass.
+
+9.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \energy_phase15..
+
+9.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module energy_phase15.
+
+9.18. Finished fast OPT passes. (There is nothing left to do.)
+
+10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 33 bits (of 34) from port B of cell energy_phase15.$flatten\dut.$gt$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:16$222 ($gt).
+Removed top 17 bits (of 34) from port A of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226 ($mul).
+Removed top 17 bits (of 34) from port B of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226 ($mul).
+Converting cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226 ($mul) from signed to unsigned.
+Removed top 1 bits (of 17) from port A of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226 ($mul).
+Removed top 1 bits (of 17) from port B of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226 ($mul).
+Removed top 2 bits (of 34) from port Y of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226 ($mul).
+Removed top 17 bits (of 34) from port A of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227 ($mul).
+Removed top 17 bits (of 34) from port B of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227 ($mul).
+Converting cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227 ($mul) from signed to unsigned.
+Removed top 1 bits (of 17) from port A of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227 ($mul).
+Removed top 1 bits (of 17) from port B of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227 ($mul).
+Removed top 2 bits (of 34) from port Y of cell energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227 ($mul).
+Removed top 1 bits (of 34) from port A of cell energy_phase15.$flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228 ($sub).
+Removed top 1 bits (of 34) from port B of cell energy_phase15.$flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228 ($sub).
+Converting cell energy_phase15.$flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228 ($sub) from signed to unsigned.
+Removed top 1 bits (of 33) from port A of cell energy_phase15.$flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228 ($sub).
+Removed top 1 bits (of 33) from port B of cell energy_phase15.$flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228 ($sub).
+Removed top 1 bits (of 34) from port Y of cell energy_phase15.$flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228 ($sub).
+Removed top 2 bits (of 34) from wire energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227_Y.
+Removed top 2 bits (of 34) from wire energy_phase15.$flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226_Y.
+
+11. Executing SHARE pass (SAT-based resource sharing).
+
+12. Executing OPT pass (performing simple optimizations).
+
+12.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module energy_phase15.
+
+12.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\energy_phase15'.
+Computing hashes of 44 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Removed a total of 0 cells.
+
+12.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \energy_phase15..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+12.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \energy_phase15.
+Performed a total of 0 changes.
+
+12.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\energy_phase15'.
+Computing hashes of 44 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Removed a total of 0 cells.
+
+12.6. Executing OPT_SHARE pass.
+
+12.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \energy_phase15..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+12.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module energy_phase15.
+
+12.10. Rerunning OPT passes. (Maybe there is more to do..)
+
+12.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \energy_phase15..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+12.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \energy_phase15.
+Performed a total of 0 changes.
+
+12.13. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\energy_phase15'.
+Computing hashes of 44 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Removed a total of 0 cells.
+
+12.14. Executing OPT_SHARE pass.
+
+12.15. Executing OPT_DFF pass (perform DFF optimizations).
+
+12.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \energy_phase15..
+
+12.17. Executing OPT_EXPR pass (perform const folding).
+Optimizing module energy_phase15.
+
+12.18. Finished fast OPT passes. (There is nothing left to do.)
+
+13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module energy_phase15:
+  creating $macc model for $flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226 ($mul).
+  creating $macc model for $flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228 ($sub).
+  creating $macc model for $flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227 ($mul).
+  merging $macc model for $flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$226 into $flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228.
+  merging $macc model for $flatten\dut.$mul$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$227 into $flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228.
+  creating $macc cell for $flatten\dut.$sub$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:14$228: $auto$alumacc.cc:427:replace_macc$312
+  creating $alu model for $flatten\dut.$gt$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:16$222 ($gt): new $alu
+  creating $alu cell for $flatten\dut.$gt$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/new_datapaths.sv:16$222: $auto$alumacc.cc:578:replace_alu$314
+  created 1 $alu and 1 $macc cells.
+
+14. Executing MACCMAP pass (map $macc cells).
+Mapping energy_phase15.$auto$alumacc.cc:427:replace_macc$312 ($macc_v2).
+  add \sample_a * \sample_a (16x16 bits, unsigned)
+  sub \sample_b * \sample_b (16x16 bits, unsigned)
+  packed 16 (1) bits / 1 words into adder tree
+
+15. Executing TECHMAP pass (map to technology primitives).
+
+15.1. Executing Verilog-2005 frontend: /opt/homebrew/Cellar/yosys/0.70/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/Cellar/yosys/0.70/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+15.2. Continuing TECHMAP pass.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100001 for cells of type $fa.
+Using template $paramod$cc6a978c1b57cdb49efcec348c88d8e28bf1a01f\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod$f13acf36b961a9b99fedd5da3f5d1bfbe7bcba94\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $logic_and.
+Running "alumacc" on wrapper $extern:wrap:$mul:Y_WIDTH=32:B_WIDTH=16:A_WIDTH=16:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using template $extern:wrap:$mul:Y_WIDTH=32:B_WIDTH=16:A_WIDTH=16:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47 for cells of type $extern:wrap:$mul:Y_WIDTH=32:B_WIDTH=16:A_WIDTH=16:B_SIGNED=0:A_SIGNED=0:394426c56d1a028ba8fdd5469b163e04011def47.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $dff.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100001 for cells of type $lcu.
+Using extmapper simplemap for cells of type $pos.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100010 for cells of type $lcu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \sample_a * \sample_a (16x16 bits, unsigned)
+  add \sample_b * \sample_b (16x16 bits, unsigned)
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000100000 for cells of type $fa.
+Using template $paramod$fbc7873bff55778c0b3173955b7e4bce1d9d6834\_90_alu for cells of type $alu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000100000 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1619 debug messages>
+
+16. Executing OPT pass (performing simple optimizations).
+
+16.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module energy_phase15.
+<suppressed ~6663 debug messages>
+
+16.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\energy_phase15'.
+Computing hashes of 7324 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Computing hashes of 6575 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Computing hashes of 6344 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Computing hashes of 6315 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+Computing hashes of 6314 cells of `\energy_phase15'.
+Finding duplicate cells in `\energy_phase15'.
+<suppressed ~3030 debug messages>
+Removed a total of 1010 cells.
+
+16.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+16.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \energy_phase15..
+Removed 2770 unused cells and 1418 unused wires.
+<suppressed ~2771 debug messages>
+
+16.5. Finished fast OPT passes.
+
+17. Executing ABC pass (technology mapping using ABC).
+
+17.1. Summary of detected clock domains:
+  2 cells in clk={ }, en={ }, arst={ }, srst={ }
+  59 cells in clk=\clk, en={ }, arst={ }, srst={ }
+  9 cells in clk=\clk, en={ }, arst={ }, srst=$auto$simple.cc:234:combine_resets$308
+  3474 cells in clk=\clk, en={ }, arst={ }, srst=\rst
+
+17.2. Extracting gate netlist of module `\energy_phase15' to `<abc-temp-dir>/input.blif'..
+No matching clock domain found. Not extracting any FF cells.
+
+17.3. Extracting gate netlist of module `\energy_phase15' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk
+
+17.3.1. Executed ABC.
+Extracted 0 gates and 0 wires to a netlist network with 0 inputs and 0 outputs.
+Don't call ABC as there is nothing to map.
+Removing temp directory.
+
+17.4. Extracting gate netlist of module `\energy_phase15' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by $auto$simple.cc:234:combine_resets$308
+
+17.5. Extracting gate netlist of module `\energy_phase15' to `<abc-temp-dir>/input.blif'..
+Found matching posedge clock domain: \clk, synchronously reset by \rst
+
+17.5.1. Executed ABC.
+Extracted 48 gates and 91 wires to a netlist network with 43 inputs and 11 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+17.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       70
+ABC RESULTS:               NOT cells:       78
+ABC RESULTS:        internal signals:       37
+ABC RESULTS:           input signals:       43
+ABC RESULTS:          output signals:       11
+Removing temp directory.
+
+17.5.1. Executed ABC.
+Extracted 8 gates and 14 wires to a netlist network with 6 inputs and 3 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+17.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:        5
+ABC RESULTS:               NOT cells:        8
+ABC RESULTS:        internal signals:        5
+ABC RESULTS:           input signals:        6
+ABC RESULTS:          output signals:        3
+Removing temp directory.
+
+17.5.1. Executed ABC.
+Extracted 3473 gates and 3510 wires to a netlist network with 37 inputs and 2 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+17.5.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:     3618
+ABC RESULTS:               NOT cells:     3539
+ABC RESULTS:        internal signals:     3471
+ABC RESULTS:           input signals:       37
+ABC RESULTS:          output signals:        2
+Removing temp directory.
+Removing global temp directory.
+
+18. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \energy_phase15..
+Removed 0 unused cells and 492 unused wires.
+<suppressed ~4 debug messages>
+
+19. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+20. Executing CHECK pass (checking for obvious problems).
+Checking module energy_phase15...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)",
+   "invocation": "stat -json ",
+   "modules": {
+      "\\energy_phase15": {
+         "num_wires":         7346,
+         "num_wire_bits":     7511,
+         "num_pub_wires":     26,
+         "num_pub_wire_bits": 191,
+         "num_ports":         6,
+         "num_port_bits":     36,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         7335,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 3693,
+            "$_DFF_P_": 6,
+            "$_MUX_": 2,
+            "$_NOT_": 3625,
+            "$assert": 1,
+            "$assume": 1,
+            "$cover": 4,
+            "$initstate": 1,
+            "$scopeinfo": 2
+         }
+      }
+   },
+      "design": {
+         "num_wires":         7346,
+         "num_wire_bits":     7511,
+         "num_pub_wires":     26,
+         "num_pub_wire_bits": 191,
+         "num_ports":         6,
+         "num_port_bits":     36,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         7335,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_AND_": 3693,
+            "$_DFF_P_": 6,
+            "$_MUX_": 2,
+            "$_NOT_": 3625,
+            "$assert": 1,
+            "$assume": 1,
+            "$cover": 4,
+            "$initstate": 1,
+            "$scopeinfo": 2
+         }
+      }
+}
+
+21. Executing SMT2 backend.
+
+21.1. Executing BMUXMAP pass.
+
+21.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module energy_phase15.

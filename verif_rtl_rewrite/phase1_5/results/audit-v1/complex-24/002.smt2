@@ -1,0 +1,27 @@
+(set-logic QF_BV)
+(set-option :timeout 1000)
+(declare-fun input.bi () (_ BitVec 24))
+(declare-fun input.ai () (_ BitVec 24))
+(declare-fun input.br () (_ BitVec 24))
+(declare-fun input.ar () (_ BitVec 24))
+(declare-fun input.rst () (_ BitVec 1))
+(assert (let ((a!1 (ite (= input.rst #b1)
+                #b00000000000000000000000000000000000000000000000000
+                (bvadd (bvmul ((_ sign_extend 26) input.ar)
+                              ((_ sign_extend 26) input.bi))
+                       (bvmul ((_ sign_extend 26) input.ai)
+                              ((_ sign_extend 26) input.br)))))
+      (a!2 (bvsub (bvmul (bvadd ((_ sign_extend 26) input.ar)
+                                ((_ sign_extend 26) input.ai))
+                         (bvadd ((_ sign_extend 26) input.br)
+                                ((_ sign_extend 26) input.bi)))
+                  (bvmul ((_ sign_extend 26) input.ar)
+                         ((_ sign_extend 26) input.br)))))
+(let ((a!3 (ite (= input.rst #b1)
+                #b00000000000000000000000000000000000000000000000000
+                (bvsub a!2
+                       (bvmul ((_ sign_extend 26) input.ai)
+                              ((_ sign_extend 26) input.bi))))))
+  (not (= a!1 a!3)))))
+
+(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))

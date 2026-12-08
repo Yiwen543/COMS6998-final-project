@@ -1,0 +1,648 @@
+{
+  "case": "alias",
+  "width": 16,
+  "status": "PASS",
+  "error": null,
+  "seconds": 0.28280862513929605,
+  "proof_counts": {
+    "unsat": 32
+  },
+  "direct_som_all_state_endpoints": false,
+  "direct_som_state_seconds": 0.010184832848608494,
+  "source_sha256": "9b72d48b5a68b8c5b45a71162b30d8ec92bb70aa8ca5839a6dfbd69abb34bdc2",
+  "checker_sha256": "331e53ca5e86eaa9ee4b4934e00e3c2f2f8bd966af5e6fea16c474b01ba7b94f",
+  "witness_sha256": "16ebbecd901a285a389bf1d7093dc4aa9e35824604484751297e359c82c34183",
+  "elaboration_sha256": {
+    "manual.json": "1642c355396ada8458818ae9c208130f1bd9a26e9772aa51bc5c771b8432af82",
+    "raw.json": "86f70dd3691c642d5a42d028a2c43908398af2c01dc869a6dcbd153ed3b6e74d"
+  },
+  "steps": [
+    {
+      "id": 0,
+      "name": "raw witness to modular zero product",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1)))))\n      (a!2 (ite (= (bvmul (concat input.stride_hi #b1)\n                          (bvsub input.src_index input.dst_index))\n                   #x0000)\n                #b1\n                #b0)))\n  (= (ite a!1 #b1 #b0) a!2))",
+      "query": "000.smt2",
+      "query_sha256": "97eea7139e9aedaa4c829572115d731175ef946a6d4186aff22c2d78c7e53439",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "status": "unsat",
+      "seconds": 0.0055613331496715546,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 1,
+      "name": "manual witness to zero delta",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= (ite (= (bvsub input.src_index input.dst_index) #x0000) #b1 #b0)\n   (ite (= input.src_index input.dst_index) #b1 #b0))",
+      "query": "001.smt2",
+      "query_sha256": "40a1cc6dd506ca391be2e9fb398b1d3e5c16f3b4d1baf10bb6177601025a65dd",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "status": "unsat",
+      "seconds": 0.005600917153060436,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 2,
+      "name": "odd stride from port construction",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)",
+      "query": "002.smt2",
+      "query_sha256": "fb28fa7523f1380c7e621149798fa9ac0f1be4cea6b4012e526fe825cf15f1ac",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005436040461063385,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 3,
+      "name": "odd product preserves first one at bit 0",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b1\n                   ((_ extract 0 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 0 0)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "003.smt2",
+      "query_sha256": "a3ec48cb3fdb49afe5ca52027692b57b23d91f77633741f8a13a6ef9738b8c18",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005281541496515274,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_0"
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "odd product preserves first one at bit 1",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b10\n                   ((_ extract 1 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 1 1)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "004.smt2",
+      "query_sha256": "310bddd721796be4f69d56df45df830b6ed6273c8edf3293d1535eb64f8b3528",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005647833459079266,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_1"
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "odd product preserves first one at bit 2",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b100\n                   ((_ extract 2 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 2 2)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "005.smt2",
+      "query_sha256": "a4fd048610c8648eba9d3d2785fe4c449de96142f1e1c2810aac9172aceeefbb",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005726084113121033,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_2"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "name": "odd product preserves first one at bit 3",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #x8\n                   ((_ extract 3 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 3 3)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "006.smt2",
+      "query_sha256": "e7d001cba3e181062680c4fd88a1eeb20ab4167c19ecf30388544cbf55acf474",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005945583805441856,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_3"
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "name": "odd product preserves first one at bit 4",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b10000\n                   ((_ extract 4 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 4 4)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "007.smt2",
+      "query_sha256": "9c173a3886fbe550ac6f29fe8d4383ac6f6aa46e53614db81c327ca6cb224ca0",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0056753745302557945,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_4"
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "name": "odd product preserves first one at bit 5",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b100000\n                   ((_ extract 5 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 5 5)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "008.smt2",
+      "query_sha256": "5d0ac247960d0ee0a575db37860ab41b3c4b6bb09416825c0ae6331b80393f18",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005703458562493324,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_5"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "name": "odd product preserves first one at bit 6",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b1000000\n                   ((_ extract 6 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 6 6)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "009.smt2",
+      "query_sha256": "4f39ba5fab4eb28dcefabe2492dd5876ffb3042e8ca5d5f00ff11fdbba395735",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005537000484764576,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_6"
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "name": "odd product preserves first one at bit 7",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #x80\n                   ((_ extract 7 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 7 7)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "010.smt2",
+      "query_sha256": "727ffce29830ccc876345dd8aa317bd0736f67c74c67e2fa9d6d50be1fd1c88b",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005796374753117561,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_7"
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "name": "odd product preserves first one at bit 8",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b100000000\n                   ((_ extract 8 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 8 8)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "011.smt2",
+      "query_sha256": "ff5bd436210f7b76d969efd4c27523fd6f1a4088cd673a6b497c663367599ab0",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005762333050370216,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_8"
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "name": "odd product preserves first one at bit 9",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b1000000000\n                   ((_ extract 9 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 9 9)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "012.smt2",
+      "query_sha256": "0f2d84af6b0c33ed66a152693a7bf32b4e616c6abc788ed6c95efb49f11f9aa2",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0058559998869895935,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_9"
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "name": "odd product preserves first one at bit 10",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b10000000000\n                   ((_ extract 10 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 10 10)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "013.smt2",
+      "query_sha256": "a05038a187214cbcb6cb554f9dee6f1502b4e2be3ff0f639bc9f4c43dc851e02",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005673875100910664,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_10"
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "name": "odd product preserves first one at bit 11",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #x800\n                   ((_ extract 11 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 11 11)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "014.smt2",
+      "query_sha256": "4c0d248fa634667fa7a1320af3df9166517406e887151ca59dc39ff0e8569741",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005986582487821579,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_11"
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "name": "odd product preserves first one at bit 12",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b1000000000000\n                   ((_ extract 12 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 12 12)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "015.smt2",
+      "query_sha256": "3c1597aa93d6331e974bc2da591adcb1dabf046870a12c5097ed03fcc66330ff",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.006650959141552448,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_12"
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "name": "odd product preserves first one at bit 13",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b10000000000000\n                   ((_ extract 13 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 13 13)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "016.smt2",
+      "query_sha256": "aaa4751dad75cd62e10ae51d6c2a16bb10c1af8a36b9c02fc193bdf2c7a7fd0c",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0064551252871751785,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_13"
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "name": "odd product preserves first one at bit 14",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #b100000000000000\n                   ((_ extract 14 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 14 14)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "017.smt2",
+      "query_sha256": "207b17107ce7dfb61bf760d6108c09f94efa0ad67052a294077cba33ee6cfe5f",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.006443333812057972,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_14"
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "name": "odd product preserves first one at bit 15",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= #x8000\n                   ((_ extract 15 0) (bvsub input.src_index input.dst_index)))))\n      (a!2 (= ((_ extract 15 15)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "query": "018.smt2",
+      "query_sha256": "381e723298835efeca5a1cdc2bb6d6c1d325c6ce5a7d5a697710523b4ca8e308",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005634208209812641,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_15"
+        ]
+      ]
+    },
+    {
+      "id": 19,
+      "name": "nonzero delta has a least one bit",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (or (= #b1 ((_ extract 0 0) (bvsub input.src_index input.dst_index)))\n               (= #b10\n                  ((_ extract 1 0) (bvsub input.src_index input.dst_index)))\n               (= #b100\n                  ((_ extract 2 0) (bvsub input.src_index input.dst_index)))\n               (= #x8 ((_ extract 3 0) (bvsub input.src_index input.dst_index)))\n               (= #b10000\n                  ((_ extract 4 0) (bvsub input.src_index input.dst_index)))\n               (= #b100000\n                  ((_ extract 5 0) (bvsub input.src_index input.dst_index)))\n               (= #b1000000\n                  ((_ extract 6 0) (bvsub input.src_index input.dst_index)))\n               (= #x80\n                  ((_ extract 7 0) (bvsub input.src_index input.dst_index)))\n               (= #b100000000\n                  ((_ extract 8 0) (bvsub input.src_index input.dst_index)))\n               (= #b1000000000\n                  ((_ extract 9 0) (bvsub input.src_index input.dst_index)))\n               (= #b10000000000\n                  ((_ extract 10 0) (bvsub input.src_index input.dst_index)))\n               (= #x800\n                  ((_ extract 11 0) (bvsub input.src_index input.dst_index)))\n               (= #b1000000000000\n                  ((_ extract 12 0) (bvsub input.src_index input.dst_index)))\n               (= #b10000000000000\n                  ((_ extract 13 0) (bvsub input.src_index input.dst_index)))\n               (= #b100000000000000\n                  ((_ extract 14 0) (bvsub input.src_index input.dst_index)))\n               (= #x8000\n                  ((_ extract 15 0) (bvsub input.src_index input.dst_index))))))\n  (= (distinct (bvsub input.src_index input.dst_index) #x0000) a!1))",
+      "query": "019.smt2",
+      "query_sha256": "72ffda0b0d8cf3f0f82056949f48e82e9243cf5bbbe8defc3c7e488ace298318",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.00601520761847496,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_16"
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "name": "zero delta produces zero product",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(=> (= (bvsub input.src_index input.dst_index) #x0000)\n    (= (bvmul (concat input.stride_hi #b1)\n              (bvsub input.src_index input.dst_index))\n       #x0000))",
+      "query": "020.smt2",
+      "query_sha256": "d09a9deddef88e49b7abfd5e3ee0046e6155e919681f9b542cb7251478040afe",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005076708272099495,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_17"
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "name": "zero product has no set bit",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= ((_ extract 0 0)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!2 (= ((_ extract 1 1)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!3 (= ((_ extract 2 2)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!4 (= ((_ extract 3 3)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!5 (= ((_ extract 4 4)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!6 (= ((_ extract 5 5)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!7 (= ((_ extract 6 6)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!8 (= ((_ extract 7 7)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!9 (= ((_ extract 8 8)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!10 (= ((_ extract 9 9)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!11 (= ((_ extract 10 10)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!12 (= ((_ extract 11 11)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!13 (= ((_ extract 12 12)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!14 (= ((_ extract 13 13)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!15 (= ((_ extract 14 14)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!16 (= ((_ extract 15 15)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1)))\n  (=> (= (bvmul (concat input.stride_hi #b1)\n                (bvsub input.src_index input.dst_index))\n         #x0000)\n      (and (not a!1)\n           (not a!2)\n           (not a!3)\n           (not a!4)\n           (not a!5)\n           (not a!6)\n           (not a!7)\n           (not a!8)\n           (not a!9)\n           (not a!10)\n           (not a!11)\n           (not a!12)\n           (not a!13)\n           (not a!14)\n           (not a!15)\n           (not a!16))))",
+      "query": "021.smt2",
+      "query_sha256": "7f0a132983568770e0651986679f22e7643c44fc39b8be3aefbf6c1811ccb8b5",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005024624988436699,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvmul (concat input.stride_hi #b1) (bvsub input.src_index input.dst_index))",
+          "phase15_cut_18"
+        ]
+      ]
+    },
+    {
+      "id": 22,
+      "name": "closed odd-stride cancellation",
+      "kind": "cli",
+      "deps": [
+        2,
+        19,
+        20,
+        21,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "claim": "(= (= (bvmul (concat input.stride_hi #b1)\n             (bvsub input.src_index input.dst_index))\n      #x0000)\n   (= (bvsub input.src_index input.dst_index) #x0000))",
+      "query": "022.smt2",
+      "query_sha256": "a22af95cc69b5764b44d9840db64e823f503d5d279cc40c7ec508817f5a809b5",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0062972912564873695,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(bvmul (concat input.stride_hi #b1) (bvsub input.src_index input.dst_index))",
+          "phase15_cut_19"
+        ],
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_20"
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "name": "actual predicate endpoints close",
+      "kind": "cli",
+      "deps": [
+        0,
+        1,
+        22
+      ],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1))))))\n  (= (ite a!1 #b1 #b0) (ite (= input.src_index input.dst_index) #b1 #b0)))",
+      "query": "023.smt2",
+      "query_sha256": "5bc91258760f9e15ceb13bb25484ba095cd2417045f0d30bf6a32bfd2227419b",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "status": "unsat",
+      "seconds": 0.006372000090777874,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 24,
+      "name": "raw reset collision",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1))))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0)))\n  (=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 a!2)))))",
+      "query": "024.smt2",
+      "query_sha256": "1c88dad106e8cf0315f4a8527a46ad388ceb427953a0f510560f53d29d382386",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005048999562859535,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 25,
+      "name": "manual reset collision",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (distinct input.valid #b0)\n                (distinct (ite (= input.src_index input.dst_index) #b1 #b0) #b0))))\n  (=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 (ite a!1 #b1 #b0)))))",
+      "query": "025.smt2",
+      "query_sha256": "b3ffa1962590bb786ecfd031177257f5d33c26942a9722f0dca5a39d4ada47a2",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005145915783941746,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 26,
+      "name": "next state collision: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1)))))\n      (a!3 (and (distinct input.valid #b0)\n                (distinct (ite (= input.src_index input.dst_index) #b1 #b0) #b0))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0)))\n  (= (ite (= input.rst #b1) #b0 a!2)\n     (ite (= input.rst #b1) #b0 (ite a!3 #b1 #b0)))))",
+      "query": "026.smt2",
+      "query_sha256": "14fb33b770b263ecab33590966ab5d3e4413834f26d84f8bb7abce18fa416696",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unknown",
+      "seconds": 0.0050884997472167015,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 27,
+      "name": "next state collision: alias context",
+      "kind": "cli",
+      "deps": [
+        23
+      ],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1)))))\n      (a!3 (and (distinct input.valid #b0)\n                (distinct (ite (= input.src_index input.dst_index) #b1 #b0) #b0))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0)))\n  (= (ite (= input.rst #b1) #b0 a!2)\n     (ite (= input.rst #b1) #b0 (ite a!3 #b1 #b0)))))",
+      "query": "027.smt2",
+      "query_sha256": "c24b7ca88aed725fbf21044154bd46c15823a195447a21850b7663f68bc6ddb1",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005608042702078819,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1))))))\n  (ite a!1 #b1 #b0))",
+          "phase15_cut_21"
+        ],
+        [
+          "(ite (= input.src_index input.dst_index) #b1 #b0)",
+          "phase15_cut_22"
+        ]
+      ]
+    },
+    {
+      "id": 28,
+      "name": "raw reset fault",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1))))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0)))\n(let ((a!3 (ite (= input.rst #b1)\n                #b0\n                (ite (= input.clear #b1) #b0 (ite (= a!2 #b1) #b1 state.fault)))))\n  (=> (= input.rst #b1) (= #b0 a!3)))))",
+      "query": "028.smt2",
+      "query_sha256": "fb85c015038112b541c9ff03d4e8ee3aabf4814b0f504f65e8f55004f8960a69",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005248291417956352,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 29,
+      "name": "manual reset fault",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (and (distinct input.valid #b0)\n                (distinct (ite (= input.src_index input.dst_index) #b1 #b0) #b0))))\n(let ((a!2 (ite (= input.clear #b1)\n                #b0\n                (ite (= (ite a!1 #b1 #b0) #b1) #b1 state.fault))))\n  (=> (= input.rst #b1) (= #b0 (ite (= input.rst #b1) #b0 a!2)))))",
+      "query": "029.smt2",
+      "query_sha256": "9a523dcee6f2c211c01dcaabe984b44fc06206dc402a3a2a1bcbd3707db40a8d",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005453707650303841,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 30,
+      "name": "next state fault: direct SOM normalization baseline",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1)))))\n      (a!4 (and (distinct input.valid #b0)\n                (distinct (ite (= input.src_index input.dst_index) #b1 #b0) #b0))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0))\n      (a!5 (ite (= input.clear #b1)\n                #b0\n                (ite (= (ite a!4 #b1 #b0) #b1) #b1 state.fault))))\n(let ((a!3 (ite (= input.rst #b1)\n                #b0\n                (ite (= input.clear #b1) #b0 (ite (= a!2 #b1) #b1 state.fault)))))\n  (= a!3 (ite (= input.rst #b1) #b0 a!5)))))",
+      "query": "030.smt2",
+      "query_sha256": "cc106c5b21a51eaf2e170cde890882a44e85de8fbfb170796f829aff4689c1a3",
+      "sentence": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) fail-if-undecided))",
+      "status": "unknown",
+      "seconds": 0.005096333101391792,
+      "baseline": true,
+      "abstraction": []
+    },
+    {
+      "id": 31,
+      "name": "next state fault: alias context",
+      "kind": "cli",
+      "deps": [
+        23
+      ],
+      "claim": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1)))))\n      (a!4 (and (distinct input.valid #b0)\n                (distinct (ite (= input.src_index input.dst_index) #b1 #b0) #b0))))\n(let ((a!2 (ite (and (distinct input.valid #b0)\n                     (distinct (ite a!1 #b1 #b0) #b0))\n                #b1\n                #b0))\n      (a!5 (ite (= input.clear #b1)\n                #b0\n                (ite (= (ite a!4 #b1 #b0) #b1) #b1 state.fault))))\n(let ((a!3 (ite (= input.rst #b1)\n                #b0\n                (ite (= input.clear #b1) #b0 (ite (= a!2 #b1) #b1 state.fault)))))\n  (= a!3 (ite (= input.rst #b1) #b0 a!5)))))",
+      "query": "031.smt2",
+      "query_sha256": "f33791b369f082db4fb47548d7a82a0489b0afc6ffaa2094d6ac3bfb081f22b8",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.005492250435054302,
+      "baseline": false,
+      "abstraction": [
+        [
+          "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1))))))\n  (ite a!1 #b1 #b0))",
+          "phase15_cut_23"
+        ],
+        [
+          "(ite (= input.src_index input.dst_index) #b1 #b0)",
+          "phase15_cut_24"
+        ]
+      ]
+    },
+    {
+      "id": 32,
+      "name": "observable output collision",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= state.collision state.collision)",
+      "query": "032.smt2",
+      "query_sha256": "49a891e8270106f10fafca7070c5d85270940eac760ff78930952eb4e12bb4b7",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.0052049169316887856,
+      "baseline": false,
+      "abstraction": []
+    },
+    {
+      "id": 33,
+      "name": "observable output fault",
+      "kind": "cli",
+      "deps": [],
+      "claim": "(= state.fault state.fault)",
+      "query": "033.smt2",
+      "query_sha256": "00d0ee97874c6179fd706c0231d62dc1ed0a373bd3020496c9fb115567b7fa28",
+      "sentence": "(check-sat)",
+      "status": "unsat",
+      "seconds": 0.004942542873322964,
+      "baseline": false,
+      "abstraction": []
+    }
+  ]
+}

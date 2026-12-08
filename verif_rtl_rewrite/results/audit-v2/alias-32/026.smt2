@@ -1,0 +1,13 @@
+; (and (= #b1 ((_ extract 0 0) lemma_stride))
+;      (= #x800000 ((_ extract 23 0) lemma_delta))
+;      (distinct #b1 ((_ extract 23 23) (bvmul lemma_stride lemma_delta))))
+(set-logic QF_BV)
+(set-option :timeout 5000)
+(declare-fun lemma_stride () (_ BitVec 32))
+(declare-fun lemma_delta () (_ BitVec 32))
+(assert (let ((a!1 (not (= ((_ extract 23 23) (bvmul lemma_delta lemma_stride)) #b1))))
+  (and (= ((_ extract 0 0) lemma_stride) #b1)
+       (= ((_ extract 23 0) lemma_delta) #x800000)
+       a!1)))
+
+(check-sat)
