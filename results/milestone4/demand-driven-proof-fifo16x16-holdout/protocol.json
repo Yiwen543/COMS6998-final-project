@@ -1,0 +1,205 @@
+{
+  "arms": [
+    "egg_dependency_triage",
+    "ordinary_dependency_triage",
+    "smt_subscope",
+    "egg_demand_triage",
+    "ordinary_lazy_triage",
+    "smt_xor_only"
+  ],
+  "cases": [
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "cold_seed_16",
+      "expected_relation": "equivalent",
+      "guard": "(eq fill_count 8)",
+      "id": "F01",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ule fill_count 16) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 0
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "cold_seed_20",
+      "expected_relation": "equivalent",
+      "guard": "(eq fill_count 8)",
+      "id": "F02",
+      "left": "(and (ule fill_count 16) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ult fill_count 20) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 0
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "cross_scope_2hop",
+      "expected_relation": "equivalent",
+      "guard": "(eq fill_count 12)",
+      "id": "F03",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ult fill_count 20) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 1
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "exact_capacity_16",
+      "expected_relation": "equivalent",
+      "guard": "(eq fill_count 16)",
+      "id": "F04",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ule fill_count 16) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 2
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "reverse_at_16",
+      "expected_relation": "equivalent",
+      "guard": "(eq fill_count 16)",
+      "id": "F05",
+      "left": "(and (ult fill_count 20) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ule fill_count 16) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 3
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "blocked_but_equivalent",
+      "expected_relation": "equivalent",
+      "guard": "(eq fill_count 17)",
+      "id": "F06",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ult fill_count 20) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 4
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "invalid_17_g16",
+      "expected_relation": "weakened",
+      "guard": "(eq fill_count 17)",
+      "id": "F07",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ule fill_count 16) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 5
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "invalid_20_g20",
+      "expected_relation": "weakened",
+      "guard": "(eq fill_count 20)",
+      "id": "F08",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ult fill_count 20) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 6
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "return_warm_8",
+      "expected_relation": "equivalent",
+      "guard": "(eq fill_count 8)",
+      "id": "F09",
+      "left": "(and (ule fill_count 16) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "round": 7
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "cold_demorgan_guard",
+      "expected_relation": "equivalent",
+      "guard": "(eq stall_cycles 4)",
+      "id": "F10",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (not (not (ugt stall_cycles 0))) (or (ult stall_cycles 2) (not (and (not (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user))))))) (not (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))))))",
+      "round": 8
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "width_boundary_16b_2b",
+      "expected_relation": "equivalent",
+      "guard": "true",
+      "id": "F11",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (and (ule m_data 65535) (ule m_keep 3)) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 9
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "drop_16b_data_check",
+      "expected_relation": "weakened",
+      "guard": "(eq fill_count 8)",
+      "id": "F12",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "round": 10
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "extra_2b_keep_zero",
+      "expected_relation": "strengthened",
+      "guard": "(eq fill_count 8)",
+      "id": "F13",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(or (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))) (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (eq m_keep 0)))",
+      "round": 11
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "swapped_ready_polarity",
+      "expected_relation": "incomparable",
+      "guard": "(eq fill_count 8)",
+      "id": "F14",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid prev_m_ready)))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "round": 12
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "distributive_split_stress",
+      "expected_relation": "equivalent",
+      "guard": "(eq fill_count 8)",
+      "id": "F15",
+      "left": "(and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user))))))",
+      "property": "fifo16x16_split",
+      "right": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (not m_valid)) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (ne m_data prev_m_data)) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (ne m_keep prev_m_keep)) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (xor m_last prev_m_last)) (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (xor m_user prev_m_user))))))",
+      "round": 13
+    },
+    {
+      "cohort": "fifo16x16_holdout",
+      "control": "infeasible_unsigned_guard",
+      "expected_relation": "infeasible",
+      "guard": "(ult fill_count 0)",
+      "id": "F16",
+      "left": "(or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0))))))))))))))",
+      "property": "fifo16x16_stall",
+      "right": "(and (ule fill_count 16) (or (and (and have_prev (and (not prev_rst) (and (not rst) (and prev_m_valid (not prev_m_ready))))) (or (not m_valid) (or (ne m_data prev_m_data) (or (ne m_keep prev_m_keep) (or (xor m_last prev_m_last) (xor m_user prev_m_user)))))) (or (ugt fill_count 16) (or (and full (ult fill_count 16)) (or (and empty (ugt fill_count 0)) (or (and almost_full (ult fill_count 14)) (or (and almost_empty (ugt fill_count 2)) (or (and (eq fill_count 0) (ne wr_ptr rd_ptr)) (or (and (eq fill_count 16) (eq wr_ptr rd_ptr)) (or (and (ugt prev_fill_count 16) (not rst)) (or (and (ugt watermark 16) (uge frame_len 1)) (or (and (ugt stall_cycles 128) (eq s_data prev_s_data)) (and (and s_valid (not s_ready)) (and (ult fill_count 16) (ne s_data 0)))))))))))))))",
+      "round": 14
+    }
+  ],
+  "environment": {
+    "machine": "arm64",
+    "python": "3.15.2",
+    "z3": "5.1.0"
+  },
+  "initial_samples": 64,
+  "legacy_binary_sha256": "fb0c45b3744c06e1310b5d9862000bd3b4c78ab510d7928d6aa3e67336a97eb5",
+  "max_demand_rounds": 4,
+  "planner_binary_sha256": "3fd8c354e77902e8875b2b55606d95748eda4ca5f8c1d37bff591e9212a6fbdf",
+  "protocol_path": "docs/m4_fifo16x16_holdout_protocol.md",
+  "protocol_sha256": "a85779778f930919a296c40f8c52978d83ff43f7f06a62e10cce3734c59d419a",
+  "repeats": 5,
+  "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+  "sample_seed": 1771569156,
+  "schema": 1,
+  "schema_sha256": "e6240ee19835222c43ea02db72bc35de3eb535a913922a463283ccf8cadbaa41",
+  "scope": "fifo16x16-stall-holdout-v1: free two-state consecutive-cycle AXIS FIFO stall snapshots (DEPTH=16, DATA_WIDTH=16, ADDR_WIDTH=4)"
+}

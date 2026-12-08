@@ -1,0 +1,486 @@
+{
+  "archive_sha256": "941424472809d066f70db393e892af7d8202a1145f8ce4e4ad5b75d5dc5f9351",
+  "arms": [
+    "egg_dependency_triage",
+    "ordinary_dependency_triage",
+    "smt_subscope",
+    "egg_demand_triage",
+    "ordinary_lazy_triage",
+    "smt_xor_only"
+  ],
+  "bidirectional_arms": [
+    "egg_dependency_triage",
+    "ordinary_dependency_triage",
+    "smt_subscope",
+    "egg_demand_triage",
+    "ordinary_lazy_triage"
+  ],
+  "environment": {
+    "machine": "arm64",
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python": "3.15.2",
+    "z3": "5.1.0"
+  },
+  "equivalence_only_arms": [
+    "smt_xor_only"
+  ],
+  "initial_samples": 64,
+  "legacy_binary_sha256": "fb0c45b3744c06e1310b5d9862000bd3b4c78ab510d7928d6aa3e67336a97eb5",
+  "live_archive_sha256": "eee3de22f27f64c0d0511adf2b12d92eb1504ba3d7f7a9ffdf068134796972ef",
+  "max_demand_rounds": 4,
+  "native_limits": {
+    "iter_limit": 20,
+    "node_limit": 20000,
+    "subprocess_timeout_s": 30,
+    "time_limit_s": 5
+  },
+  "planner_binary_sha256": "3fd8c354e77902e8875b2b55606d95748eda4ca5f8c1d37bff591e9212a6fbdf",
+  "protocol_path": "docs/m4_demand_driven_proof_protocol.md",
+  "protocol_sha256": "eee16f1b830dae7ec6a4e6acd0289176a7a80efb49aa2a936f89dd07eaeaa4f2",
+  "repeats": 5,
+  "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+  "rules": [
+    {
+      "left": "(and true ?a)",
+      "name": "and-true-left",
+      "right": "?a"
+    },
+    {
+      "left": "(and ?a true)",
+      "name": "and-true-right",
+      "right": "?a"
+    },
+    {
+      "left": "(and false ?a)",
+      "name": "and-false-left",
+      "right": "false"
+    },
+    {
+      "left": "(and ?a false)",
+      "name": "and-false-right",
+      "right": "false"
+    },
+    {
+      "left": "(or false ?a)",
+      "name": "or-false-left",
+      "right": "?a"
+    },
+    {
+      "left": "(or ?a false)",
+      "name": "or-false-right",
+      "right": "?a"
+    },
+    {
+      "left": "(or true ?a)",
+      "name": "or-true-left",
+      "right": "true"
+    },
+    {
+      "left": "(or ?a true)",
+      "name": "or-true-right",
+      "right": "true"
+    },
+    {
+      "left": "(not false)",
+      "name": "not-false",
+      "right": "true"
+    },
+    {
+      "left": "(not true)",
+      "name": "not-true",
+      "right": "false"
+    },
+    {
+      "left": "(not (not ?a))",
+      "name": "double-not",
+      "right": "?a"
+    },
+    {
+      "left": "(and ?a (not ?a))",
+      "name": "and-complement-right",
+      "right": "false"
+    },
+    {
+      "left": "(and (not ?a) ?a)",
+      "name": "and-complement-left",
+      "right": "false"
+    },
+    {
+      "left": "(or ?a (not ?a))",
+      "name": "or-complement-right",
+      "right": "true"
+    },
+    {
+      "left": "(or (not ?a) ?a)",
+      "name": "or-complement-left",
+      "right": "true"
+    },
+    {
+      "left": "(and ?a ?a)",
+      "name": "and-idempotent",
+      "right": "?a"
+    },
+    {
+      "left": "(or ?a ?a)",
+      "name": "or-idempotent",
+      "right": "?a"
+    },
+    {
+      "left": "(not (or ?a ?b))",
+      "name": "de-morgan-or",
+      "right": "(and (not ?a) (not ?b))"
+    },
+    {
+      "left": "(not (and ?a ?b))",
+      "name": "de-morgan-and",
+      "right": "(or (not ?a) (not ?b))"
+    },
+    {
+      "left": "(and (and ?a ?b) ?c)",
+      "name": "and-associate-right",
+      "right": "(and ?a (and ?b ?c))"
+    },
+    {
+      "left": "(or (or ?a ?b) ?c)",
+      "name": "or-associate-right",
+      "right": "(or ?a (or ?b ?c))"
+    },
+    {
+      "left": "(and ?a ?b)",
+      "name": "and-commute",
+      "right": "(and ?b ?a)"
+    },
+    {
+      "left": "(or ?a ?b)",
+      "name": "or-commute",
+      "right": "(or ?b ?a)"
+    }
+  ],
+  "sample_seed": 1771569156,
+  "schema": 1,
+  "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+  "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+  "smt_timeout_ms": 5000,
+  "workloads": {
+    "ladder": [
+      {
+        "cohort": "controlled_ladder",
+        "control": "seed-P-Q",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 4)",
+        "id": "C01",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 0
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "seed-Q-R",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 4)",
+        "id": "C02",
+        "left": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 0
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "cross-P-R",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 5)",
+        "id": "C03",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 1
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "reverse-R-Q",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 5)",
+        "id": "C04",
+        "left": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 2
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "possible-old-path-invalid-but-goal-true",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 8)",
+        "id": "C05",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 3
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "invalid-N8-P-Q",
+        "expected_relation": "weakened",
+        "guard": "(eq data_n 8)",
+        "id": "C06",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 4
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "invalid-N9-P-R",
+        "expected_relation": "weakened",
+        "guard": "(eq data_n 9)",
+        "id": "C07",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 5
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "return-reverse",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 4)",
+        "id": "C08",
+        "left": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "round": 6
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "cross-P-Q",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 5)",
+        "id": "C09",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 7
+      },
+      {
+        "cohort": "controlled_ladder",
+        "control": "infeasible-guard",
+        "expected_relation": "infeasible",
+        "guard": "(ult data_n 0)",
+        "id": "C10",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "data_last",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "round": 8
+      }
+    ],
+    "portfolio-09": [
+      {
+        "cohort": "controlled_portfolio",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 4)",
+        "id": "P09-01",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "aggregate_alarm",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "round": 0,
+        "selected_properties": [
+          "data_last",
+          "data_entitlement",
+          "data_payload",
+          "drain_complete",
+          "header_adjusted",
+          "header_entitlement",
+          "header_flags",
+          "header_original",
+          "reset_clear"
+        ]
+      },
+      {
+        "cohort": "controlled_portfolio",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 5)",
+        "id": "P09-02",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "aggregate_alarm",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "round": 1,
+        "selected_properties": [
+          "data_last",
+          "data_entitlement",
+          "data_payload",
+          "drain_complete",
+          "header_adjusted",
+          "header_entitlement",
+          "header_flags",
+          "header_original",
+          "reset_clear"
+        ]
+      },
+      {
+        "cohort": "controlled_portfolio",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 6)",
+        "id": "P09-03",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "aggregate_alarm",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "round": 2,
+        "selected_properties": [
+          "data_last",
+          "data_entitlement",
+          "data_payload",
+          "drain_complete",
+          "header_adjusted",
+          "header_entitlement",
+          "header_flags",
+          "header_original",
+          "reset_clear"
+        ]
+      },
+      {
+        "cohort": "controlled_portfolio",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 7)",
+        "id": "P09-04",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "aggregate_alarm",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "round": 3,
+        "selected_properties": [
+          "data_last",
+          "data_entitlement",
+          "data_payload",
+          "drain_complete",
+          "header_adjusted",
+          "header_entitlement",
+          "header_flags",
+          "header_original",
+          "reset_clear"
+        ]
+      },
+      {
+        "cohort": "controlled_portfolio",
+        "expected_relation": "weakened",
+        "guard": "(eq data_n 8)",
+        "id": "P09-05",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "aggregate_alarm",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "round": 4,
+        "selected_properties": [
+          "data_last",
+          "data_entitlement",
+          "data_payload",
+          "drain_complete",
+          "header_adjusted",
+          "header_entitlement",
+          "header_flags",
+          "header_original",
+          "reset_clear"
+        ]
+      },
+      {
+        "cohort": "controlled_portfolio",
+        "expected_relation": "equivalent",
+        "guard": "(eq data_n 4)",
+        "id": "P09-06",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "original": {
+          "archive_member": "trial-01/initial/response.json",
+          "response_id": "resp_0535333c596dba1a016b0660bef5f087d28f6d0ad3c13964d3",
+          "response_sha256": "b932bcda249dc3d5008086ced05276b056a21ca3b96695fa4135fe9f8e4221e1"
+        },
+        "property": "aggregate_alarm",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "round": 5,
+        "selected_properties": [
+          "data_last",
+          "data_entitlement",
+          "data_payload",
+          "drain_complete",
+          "header_adjusted",
+          "header_entitlement",
+          "header_flags",
+          "header_original",
+          "reset_clear"
+        ]
+      }
+    ]
+  }
+}

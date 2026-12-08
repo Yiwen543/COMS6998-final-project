@@ -1,0 +1,1290 @@
+{
+  "ladder": {
+    "egg_demand_triage": {
+      "proof-5ac0483c5aa17566b85cd8969dc4d36c7ca48f42cefc92ff437eda986c77d627": {
+        "abstracts": [
+          "(and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))))))",
+          "(and bv_88a409680d5eafe5e4f34c9b (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "context_id": "74e5e23c7b51d1eaf9129a141d56d5d358d316f15d0e095872482b3c0195d119",
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 8)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0008 data_n) (xor (bvult data_n #x0009) true)))\n(check-sat)\n",
+                "smt2_sha256": "2ff83d38965e132885b43e0e9ff36274f106b2787559ea5e3baede496d2c8fe9",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 9)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "74e5e23c7b51d1eaf9129a141d56d5d358d316f15d0e095872482b3c0195d119",
+              "left": "bv_88a409680d5eafe5e4f34c9b",
+              "name": "ctx-eb34f1642d24f6e68777da68",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 8)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+        "steps": [
+          {
+            "direction": "reverse",
+            "path": [],
+            "replacement": "(and true (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))",
+            "rule": "and-true-left"
+          },
+          {
+            "direction": "reverse",
+            "path": [
+              0
+            ],
+            "replacement": "bv_88a409680d5eafe5e4f34c9b",
+            "rule": "ctx-eb34f1642d24f6e68777da68"
+          }
+        ]
+      },
+      "proof-d6b14271cb198a325e74f296c85eda641401c3521da2540c1d4ca4606434807c": {
+        "abstracts": [
+          "(and bv_2e941bee845791ea3f7b738a (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))",
+          "(and bv_88a409680d5eafe5e4f34c9b (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "context_id": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          },
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0009) true)))\n(check-sat)\n",
+                "smt2_sha256": "f15e8dd0957ef2c7a1f32f88293a76bdc3ea87131b76cc2df547a20c3bc9bc1c",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 9)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_88a409680d5eafe5e4f34c9b",
+              "name": "ctx-e5fabc961fb2223dc66983bf",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "left": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+        "steps": [
+          {
+            "direction": "forward",
+            "path": [
+              0
+            ],
+            "replacement": "true",
+            "rule": "ctx-a7496e4ad00488650e2c3b99"
+          },
+          {
+            "direction": "reverse",
+            "path": [
+              0
+            ],
+            "replacement": "bv_88a409680d5eafe5e4f34c9b",
+            "rule": "ctx-e5fabc961fb2223dc66983bf"
+          }
+        ]
+      },
+      "proof-fb4eee2b0949e44ff982b810c61819f5f722663c1ff7f22281577916c06a0ec6": {
+        "abstracts": [
+          "(and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))))))",
+          "(and bv_2e941bee845791ea3f7b738a (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "context_id": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+        "steps": [
+          {
+            "direction": "reverse",
+            "path": [],
+            "replacement": "(and true (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))",
+            "rule": "and-true-left"
+          },
+          {
+            "direction": "reverse",
+            "path": [
+              0
+            ],
+            "replacement": "bv_2e941bee845791ea3f7b738a",
+            "rule": "ctx-a7496e4ad00488650e2c3b99"
+          }
+        ]
+      }
+    },
+    "egg_dependency_triage": {
+      "proof-5ac0483c5aa17566b85cd8969dc4d36c7ca48f42cefc92ff437eda986c77d627": {
+        "abstracts": [
+          "(and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))))))",
+          "(and bv_88a409680d5eafe5e4f34c9b (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "context_id": "74e5e23c7b51d1eaf9129a141d56d5d358d316f15d0e095872482b3c0195d119",
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 8)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0008 data_n) (xor (bvult data_n #x0009) true)))\n(check-sat)\n",
+                "smt2_sha256": "2ff83d38965e132885b43e0e9ff36274f106b2787559ea5e3baede496d2c8fe9",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 9)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "74e5e23c7b51d1eaf9129a141d56d5d358d316f15d0e095872482b3c0195d119",
+              "left": "bv_88a409680d5eafe5e4f34c9b",
+              "name": "ctx-eb34f1642d24f6e68777da68",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 8)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+        "steps": [
+          {
+            "direction": "reverse",
+            "path": [],
+            "replacement": "(and true (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))",
+            "rule": "and-true-left"
+          },
+          {
+            "direction": "reverse",
+            "path": [
+              0
+            ],
+            "replacement": "bv_88a409680d5eafe5e4f34c9b",
+            "rule": "ctx-eb34f1642d24f6e68777da68"
+          }
+        ]
+      },
+      "proof-d6b14271cb198a325e74f296c85eda641401c3521da2540c1d4ca4606434807c": {
+        "abstracts": [
+          "(and bv_2e941bee845791ea3f7b738a (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))",
+          "(and bv_88a409680d5eafe5e4f34c9b (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "context_id": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          },
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0009) true)))\n(check-sat)\n",
+                "smt2_sha256": "f15e8dd0957ef2c7a1f32f88293a76bdc3ea87131b76cc2df547a20c3bc9bc1c",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 9)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_88a409680d5eafe5e4f34c9b",
+              "name": "ctx-e5fabc961fb2223dc66983bf",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "left": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+        "steps": [
+          {
+            "direction": "forward",
+            "path": [
+              0
+            ],
+            "replacement": "true",
+            "rule": "ctx-a7496e4ad00488650e2c3b99"
+          },
+          {
+            "direction": "reverse",
+            "path": [
+              0
+            ],
+            "replacement": "bv_88a409680d5eafe5e4f34c9b",
+            "rule": "ctx-e5fabc961fb2223dc66983bf"
+          }
+        ]
+      },
+      "proof-fb4eee2b0949e44ff982b810c61819f5f722663c1ff7f22281577916c06a0ec6": {
+        "abstracts": [
+          "(and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))))))",
+          "(and bv_2e941bee845791ea3f7b738a (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "context_id": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+        "steps": [
+          {
+            "direction": "reverse",
+            "path": [],
+            "replacement": "(and true (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))",
+            "rule": "and-true-left"
+          },
+          {
+            "direction": "reverse",
+            "path": [
+              0
+            ],
+            "replacement": "bv_2e941bee845791ea3f7b738a",
+            "rule": "ctx-a7496e4ad00488650e2c3b99"
+          }
+        ]
+      }
+    },
+    "ordinary_dependency_triage": {
+      "ordinary-71eb242b213caea7efa0f559c3e34ce23242e6396f99d3293554d332448a41d8": {
+        "abstracts": [
+          "(and bv_2e941bee845791ea3f7b738a (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))",
+          "(and bv_88a409680d5eafe5e4f34c9b (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          },
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0009) true)))\n(check-sat)\n",
+                "smt2_sha256": "f15e8dd0957ef2c7a1f32f88293a76bdc3ea87131b76cc2df547a20c3bc9bc1c",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 9)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_88a409680d5eafe5e4f34c9b",
+              "name": "ctx-e5fabc961fb2223dc66983bf",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "kind": "core",
+        "left": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths"
+      },
+      "ordinary-76c3a0f5e0687e6cdcf0fa7b58c48abcf9a7334bb740e2ec0c44b7f99417f607": {
+        "abstracts": [
+          "(and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))))))",
+          "(and bv_2e941bee845791ea3f7b738a (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "kind": "core",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths"
+      },
+      "ordinary-a48c07675e1d2d3891defb90bd7b49f0b30a411370d2c4ec217df44739de47ae": {
+        "abstracts": [
+          "(and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))))))",
+          "(and bv_88a409680d5eafe5e4f34c9b (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 8)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0008 data_n) (xor (bvult data_n #x0009) true)))\n(check-sat)\n",
+                "smt2_sha256": "2ff83d38965e132885b43e0e9ff36274f106b2787559ea5e3baede496d2c8fe9",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 9)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "74e5e23c7b51d1eaf9129a141d56d5d358d316f15d0e095872482b3c0195d119",
+              "left": "bv_88a409680d5eafe5e4f34c9b",
+              "name": "ctx-eb34f1642d24f6e68777da68",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 8)",
+        "kind": "core",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths"
+      }
+    },
+    "ordinary_lazy_triage": {
+      "ordinary-71eb242b213caea7efa0f559c3e34ce23242e6396f99d3293554d332448a41d8": {
+        "abstracts": [
+          "(and bv_2e941bee845791ea3f7b738a (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))",
+          "(and bv_88a409680d5eafe5e4f34c9b (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          },
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0009) true)))\n(check-sat)\n",
+                "smt2_sha256": "f15e8dd0957ef2c7a1f32f88293a76bdc3ea87131b76cc2df547a20c3bc9bc1c",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 9)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_88a409680d5eafe5e4f34c9b",
+              "name": "ctx-e5fabc961fb2223dc66983bf",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "kind": "core",
+        "left": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths"
+      },
+      "ordinary-76c3a0f5e0687e6cdcf0fa7b58c48abcf9a7334bb740e2ec0c44b7f99417f607": {
+        "abstracts": [
+          "(and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))))))",
+          "(and bv_2e941bee845791ea3f7b738a (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "kind": "core",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths"
+      },
+      "ordinary-a48c07675e1d2d3891defb90bd7b49f0b30a411370d2c4ec217df44739de47ae": {
+        "abstracts": [
+          "(and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))))))",
+          "(and bv_88a409680d5eafe5e4f34c9b (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))))"
+        ],
+        "atoms": {
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_88a409680d5eafe5e4f34c9b": "(ult data_n 9)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "data_done": "data_done",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "rst": "rst"
+        },
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 8)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0008 data_n) (xor (bvult data_n #x0009) true)))\n(check-sat)\n",
+                "smt2_sha256": "2ff83d38965e132885b43e0e9ff36274f106b2787559ea5e3baede496d2c8fe9",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 9)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "74e5e23c7b51d1eaf9129a141d56d5d358d316f15d0e095872482b3c0195d119",
+              "left": "bv_88a409680d5eafe5e4f34c9b",
+              "name": "ctx-eb34f1642d24f6e68777da68",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 8)",
+        "kind": "core",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths"
+      }
+    },
+    "smt_subscope": {
+      "C01": {
+        "guard": "(eq data_n 4)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      },
+      "C02": {
+        "guard": "(eq data_n 4)",
+        "left": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      },
+      "C03": {
+        "guard": "(eq data_n 5)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      },
+      "C04": {
+        "guard": "(eq data_n 5)",
+        "left": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      },
+      "C05": {
+        "guard": "(eq data_n 8)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      }
+    },
+    "smt_xor_only": {
+      "C01": {
+        "guard": "(eq data_n 4)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      },
+      "C02": {
+        "guard": "(eq data_n 4)",
+        "left": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      },
+      "C03": {
+        "guard": "(eq data_n 5)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      },
+      "C04": {
+        "guard": "(eq data_n 5)",
+        "left": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))",
+        "right": "(and (ult data_n 8) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      },
+      "C05": {
+        "guard": "(eq data_n 8)",
+        "left": "(and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n)))))))))",
+        "right": "(and (ult data_n 9) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))))"
+      }
+    }
+  },
+  "portfolio-09": {
+    "egg_demand_triage": {
+      "proof-0169e44199df6e91183af1d4364fe2aaabb84c6b3985924accc2c509e1d1313d": {
+        "abstracts": [
+          "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid))))",
+          "(and bv_2e941bee845791ea3f7b738a (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid)))))"
+        ],
+        "atoms": {
+          "bv_0cd569afef0dd1f39206bf24": "(ule header_n 8)",
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_1ba0c910bbce3a6043e5b686": "(eq 0 m_data)",
+          "bv_1ffb2f508168dd87e304104d": "(eq 4 h_length)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_3b1f1b08192a7ad7d6a59861": "(eq header_count input_count)",
+          "bv_45b62f5e9cfb33eece441fa1": "(eq h_length header_n)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_51781976556998e1342c100e": "(ult header_count input_count)",
+          "bv_5a835d5c65b72eb999b3e712": "(ult data_n data_index)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_888c1a0e5d2da3e00727e456": "(ult 8 header_n)",
+          "bv_9b3b7959da0e1dedb0ea4bf2": "(ult header_n 4)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_a1f947d170e2392e035e2a17": "(eq 8 h_length)",
+          "bv_b55d1adba5ac30688dd5339e": "(eq data_byte m_data)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_e3178efd0cb284543724d8a5": "(ule 4 header_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "bv_f02bd2f61fede880af163465": "(eq data_count input_count)",
+          "bv_febf47b2c3239d09cea00139": "(eq h_original_length header_n)",
+          "data_done": "data_done",
+          "final_sample": "final_sample",
+          "h_pad": "h_pad",
+          "h_truncate": "h_truncate",
+          "h_valid": "h_valid",
+          "header_done": "header_done",
+          "input_open": "input_open",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "phase_post": "phase_post",
+          "rst": "rst",
+          "s_valid": "s_valid"
+        },
+        "context_id": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+        "steps": [
+          {
+            "direction": "reverse",
+            "path": [],
+            "replacement": "(and true (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid)))))",
+            "rule": "and-true-left"
+          },
+          {
+            "direction": "reverse",
+            "path": [
+              0
+            ],
+            "replacement": "bv_2e941bee845791ea3f7b738a",
+            "rule": "ctx-a7496e4ad00488650e2c3b99"
+          }
+        ]
+      }
+    },
+    "egg_dependency_triage": {
+      "proof-0169e44199df6e91183af1d4364fe2aaabb84c6b3985924accc2c509e1d1313d": {
+        "abstracts": [
+          "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid))))",
+          "(and bv_2e941bee845791ea3f7b738a (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid)))))"
+        ],
+        "atoms": {
+          "bv_0cd569afef0dd1f39206bf24": "(ule header_n 8)",
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_1ba0c910bbce3a6043e5b686": "(eq 0 m_data)",
+          "bv_1ffb2f508168dd87e304104d": "(eq 4 h_length)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_3b1f1b08192a7ad7d6a59861": "(eq header_count input_count)",
+          "bv_45b62f5e9cfb33eece441fa1": "(eq h_length header_n)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_51781976556998e1342c100e": "(ult header_count input_count)",
+          "bv_5a835d5c65b72eb999b3e712": "(ult data_n data_index)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_888c1a0e5d2da3e00727e456": "(ult 8 header_n)",
+          "bv_9b3b7959da0e1dedb0ea4bf2": "(ult header_n 4)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_a1f947d170e2392e035e2a17": "(eq 8 h_length)",
+          "bv_b55d1adba5ac30688dd5339e": "(eq data_byte m_data)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_e3178efd0cb284543724d8a5": "(ule 4 header_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "bv_f02bd2f61fede880af163465": "(eq data_count input_count)",
+          "bv_febf47b2c3239d09cea00139": "(eq h_original_length header_n)",
+          "data_done": "data_done",
+          "final_sample": "final_sample",
+          "h_pad": "h_pad",
+          "h_truncate": "h_truncate",
+          "h_valid": "h_valid",
+          "header_done": "header_done",
+          "input_open": "input_open",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "phase_post": "phase_post",
+          "rst": "rst",
+          "s_valid": "s_valid"
+        },
+        "context_id": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "rule_sha256": "55366fab255f228c08cf2f15879fac90cbb7a238d873c24befeb9410f60f2517",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths",
+        "steps": [
+          {
+            "direction": "reverse",
+            "path": [],
+            "replacement": "(and true (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid)))))",
+            "rule": "and-true-left"
+          },
+          {
+            "direction": "reverse",
+            "path": [
+              0
+            ],
+            "replacement": "bv_2e941bee845791ea3f7b738a",
+            "rule": "ctx-a7496e4ad00488650e2c3b99"
+          }
+        ]
+      }
+    },
+    "ordinary_dependency_triage": {
+      "ordinary-cb85cdd8ad3ce7faf708f8e3e66ac748514c77d81ccd09387bbcd1cb1d4a6536": {
+        "abstracts": [
+          "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid))))",
+          "(and bv_2e941bee845791ea3f7b738a (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid)))))"
+        ],
+        "atoms": {
+          "bv_0cd569afef0dd1f39206bf24": "(ule header_n 8)",
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_1ba0c910bbce3a6043e5b686": "(eq 0 m_data)",
+          "bv_1ffb2f508168dd87e304104d": "(eq 4 h_length)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_3b1f1b08192a7ad7d6a59861": "(eq header_count input_count)",
+          "bv_45b62f5e9cfb33eece441fa1": "(eq h_length header_n)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_51781976556998e1342c100e": "(ult header_count input_count)",
+          "bv_5a835d5c65b72eb999b3e712": "(ult data_n data_index)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_888c1a0e5d2da3e00727e456": "(ult 8 header_n)",
+          "bv_9b3b7959da0e1dedb0ea4bf2": "(ult header_n 4)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_a1f947d170e2392e035e2a17": "(eq 8 h_length)",
+          "bv_b55d1adba5ac30688dd5339e": "(eq data_byte m_data)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_e3178efd0cb284543724d8a5": "(ule 4 header_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "bv_f02bd2f61fede880af163465": "(eq data_count input_count)",
+          "bv_febf47b2c3239d09cea00139": "(eq h_original_length header_n)",
+          "data_done": "data_done",
+          "final_sample": "final_sample",
+          "h_pad": "h_pad",
+          "h_truncate": "h_truncate",
+          "h_valid": "h_valid",
+          "header_done": "header_done",
+          "input_open": "input_open",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "phase_post": "phase_post",
+          "rst": "rst",
+          "s_valid": "s_valid"
+        },
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "kind": "core",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths"
+      }
+    },
+    "ordinary_lazy_triage": {
+      "ordinary-cb85cdd8ad3ce7faf708f8e3e66ac748514c77d81ccd09387bbcd1cb1d4a6536": {
+        "abstracts": [
+          "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid))))",
+          "(and bv_2e941bee845791ea3f7b738a (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and m_last (not (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65)))))) (and (not m_last) (or bv_12659c0cac01d1025bc40037 (and data_done (or (and bv_2c83d9bc6ef2805ac5234aad bv_d9f5ff5b0e471609fc59b566) (and bv_df057a6bb61849cc0f1d0542 bv_718a2b3ab3ab699f149e2e65))))))))) (and (not rst) (and m_valid (not (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))))))) (and (not rst) (and m_valid (and (and bv_a16dd6f0eb1b375abbb044ec (and bv_258070e33bd40bc30acb198e (and bv_63aeb21e154f0e091658cc73 (or bv_491de1c645fe9259ed2a51d7 (and data_done bv_ee1e4ec19afad221ae8884eb))))) (or (and bv_491de1c645fe9259ed2a51d7 (not bv_b55d1adba5ac30688dd5339e)) (and bv_5a835d5c65b72eb999b3e712 (not bv_1ba0c910bbce3a6043e5b686))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (not bv_f02bd2f61fede880af163465) (not bv_3b1f1b08192a7ad7d6a59861)))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (and bv_9b3b7959da0e1dedb0ea4bf2 (not bv_1ffb2f508168dd87e304104d)) (or (and bv_888c1a0e5d2da3e00727e456 (not bv_a1f947d170e2392e035e2a17)) (and (and bv_e3178efd0cb284543724d8a5 bv_0cd569afef0dd1f39206bf24) (not bv_45b62f5e9cfb33eece441fa1)))))))) (and (not rst) (and h_valid (not (and bv_51781976556998e1342c100e header_done))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (or (or (and h_pad (not bv_9b3b7959da0e1dedb0ea4bf2)) (and (not h_pad) bv_9b3b7959da0e1dedb0ea4bf2)) (or (and h_truncate (not bv_888c1a0e5d2da3e00727e456)) (and (not h_truncate) bv_888c1a0e5d2da3e00727e456))))))) (and (not rst) (and h_valid (and (and bv_51781976556998e1342c100e header_done) (not bv_febf47b2c3239d09cea00139))))) (and phase_post (and rst (or m_valid h_valid)))))"
+        ],
+        "atoms": {
+          "bv_0cd569afef0dd1f39206bf24": "(ule header_n 8)",
+          "bv_12659c0cac01d1025bc40037": "(eq 8 data_index)",
+          "bv_1ba0c910bbce3a6043e5b686": "(eq 0 m_data)",
+          "bv_1ffb2f508168dd87e304104d": "(eq 4 h_length)",
+          "bv_258070e33bd40bc30acb198e": "(ule 1 data_index)",
+          "bv_2c83d9bc6ef2805ac5234aad": "(ult data_n 4)",
+          "bv_2e941bee845791ea3f7b738a": "(ult data_n 8)",
+          "bv_3b1f1b08192a7ad7d6a59861": "(eq header_count input_count)",
+          "bv_45b62f5e9cfb33eece441fa1": "(eq h_length header_n)",
+          "bv_491de1c645fe9259ed2a51d7": "(ule data_index data_n)",
+          "bv_51781976556998e1342c100e": "(ult header_count input_count)",
+          "bv_5a835d5c65b72eb999b3e712": "(ult data_n data_index)",
+          "bv_63aeb21e154f0e091658cc73": "(ule data_index 8)",
+          "bv_718a2b3ab3ab699f149e2e65": "(eq data_index data_n)",
+          "bv_888c1a0e5d2da3e00727e456": "(ult 8 header_n)",
+          "bv_9b3b7959da0e1dedb0ea4bf2": "(ult header_n 4)",
+          "bv_a16dd6f0eb1b375abbb044ec": "(ult data_count input_count)",
+          "bv_a1f947d170e2392e035e2a17": "(eq 8 h_length)",
+          "bv_b55d1adba5ac30688dd5339e": "(eq data_byte m_data)",
+          "bv_d9f5ff5b0e471609fc59b566": "(eq 4 data_index)",
+          "bv_df057a6bb61849cc0f1d0542": "(ule 4 data_n)",
+          "bv_e3178efd0cb284543724d8a5": "(ule 4 header_n)",
+          "bv_ee1e4ec19afad221ae8884eb": "(ule data_index 4)",
+          "bv_f02bd2f61fede880af163465": "(eq data_count input_count)",
+          "bv_febf47b2c3239d09cea00139": "(eq h_original_length header_n)",
+          "data_done": "data_done",
+          "final_sample": "final_sample",
+          "h_pad": "h_pad",
+          "h_truncate": "h_truncate",
+          "h_valid": "h_valid",
+          "header_done": "header_done",
+          "input_open": "input_open",
+          "m_last": "m_last",
+          "m_valid": "m_valid",
+          "phase_post": "phase_post",
+          "rst": "rst",
+          "s_valid": "s_valid"
+        },
+        "dependencies": [
+          {
+            "receipt": {
+              "guard": "(eq data_n 4)",
+              "query": {
+                "logic": "QF_BV",
+                "smt2": "(set-logic QF_BV)\n(set-option :timeout 5000)\n(declare-fun data_n () (_ BitVec 16))\n(assert (and (= #x0004 data_n) (xor (bvult data_n #x0008) true)))\n(check-sat)\n",
+                "smt2_sha256": "90966e86dd60c48de13a3fed35087703619e0b06900daaab7a630c3c7ee231c3",
+                "status": "unsat",
+                "timeout_ms": 5000,
+                "z3": "5.1.0"
+              },
+              "typed_left": "(ult data_n 8)",
+              "typed_right": "true"
+            },
+            "rule": {
+              "event_context": "33ac6beb0305c3d1971213a58e51e327b001abfd7a10079dd121d681eed4399b",
+              "left": "bv_2e941bee845791ea3f7b738a",
+              "name": "ctx-a7496e4ad00488650e2c3b99",
+              "proof_status": "unsat",
+              "right": "true"
+            }
+          }
+        ],
+        "guard": "(eq data_n 4)",
+        "kind": "core",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))",
+        "schema_sha256": "277012fd3f5a309849cbff4e55843c9c0006ec1fbf61c3fce25e5f6db89fd542",
+        "scope": "txn-regression-v1: free two-state transaction snapshots with declared unsigned widths"
+      }
+    },
+    "smt_subscope": {
+      "P09-01": {
+        "guard": "(eq data_n 4)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))"
+      },
+      "P09-02": {
+        "guard": "(eq data_n 5)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))"
+      },
+      "P09-03": {
+        "guard": "(eq data_n 6)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))"
+      },
+      "P09-04": {
+        "guard": "(eq data_n 7)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))"
+      }
+    },
+    "smt_xor_only": {
+      "P09-01": {
+        "guard": "(eq data_n 4)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))"
+      },
+      "P09-02": {
+        "guard": "(eq data_n 5)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))"
+      },
+      "P09-03": {
+        "guard": "(eq data_n 6)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))"
+      },
+      "P09-04": {
+        "guard": "(eq data_n 7)",
+        "left": "(or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid))))",
+        "right": "(and (ult data_n 8) (or (or (or (or (or (or (or (or (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (xor m_last (or (eq data_index 8) (and data_done (or (and (ult data_n 4) (eq data_index 4)) (and (uge data_n 4) (eq data_index data_n))))))))) (and (not rst) (and m_valid (not (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))))))) (and (not rst) (and m_valid (and (and (ult data_count input_count) (and (uge data_index 1) (and (ule data_index 8) (or (ule data_index data_n) (and data_done (ule data_index 4)))))) (or (and (ule data_index data_n) (ne m_data data_byte)) (and (ugt data_index data_n) (ne m_data 0))))))) (and final_sample (or s_valid (or m_valid (or h_valid (or input_open (or (ne data_count input_count) (ne header_count input_count)))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (and (ult header_n 4) (ne h_length 4)) (or (and (ugt header_n 8) (ne h_length 8)) (and (and (uge header_n 4) (ule header_n 8)) (ne h_length header_n)))))))) (and (not rst) (and h_valid (not (and (ult header_count input_count) header_done))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (or (xor h_pad (ult header_n 4)) (xor h_truncate (ugt header_n 8))))))) (and (not rst) (and h_valid (and (and (ult header_count input_count) header_done) (ne h_original_length header_n))))) (and phase_post (and rst (or m_valid h_valid)))))"
+      }
+    }
+  }
+}
