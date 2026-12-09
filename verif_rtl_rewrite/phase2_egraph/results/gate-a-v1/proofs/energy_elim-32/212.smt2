@@ -1,0 +1,25 @@
+; Original instantiated premises and negated claim
+; (declare-fun input.sample_a () (_ BitVec 32))
+; (assert (let ((a!1 (bvadd ((_ zero_extend 47) ((_ extract 18 0) input.sample_a))
+;                   (ite (= ((_ extract 19 19) input.sample_a) #b1)
+;                        #b000000000000000000000000000000000000000000000010000000000000000000
+;                        #b000000000000000000000000000000000000000000000000000000000000000000))))
+;   (= ((_ zero_extend 46) ((_ extract 19 0) input.sample_a)) a!1)))
+; (assert (let ((a!1 (bvadd ((_ zero_extend 47) ((_ extract 18 0) input.sample_a))
+;                   (ite (= ((_ extract 19 19) input.sample_a) #b1)
+;                        #b000000000000000000000000000000000000000000000010000000000000000000
+;                        #b000000000000000000000000000000000000000000000000000000000000000000))))
+; (let ((a!2 (= (bvmul ((_ zero_extend 46) ((_ extract 19 0) input.sample_a))
+;                      ((_ zero_extend 34) input.sample_a))
+;               (bvmul a!1 ((_ zero_extend 34) input.sample_a)))))
+;   (not a!2))))
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun phase15_cut_305 () (_ BitVec 66))
+(declare-fun phase15_cut_304 () (_ BitVec 66))
+(declare-fun input.sample_a () (_ BitVec 32))
+(assert (= phase15_cut_304 phase15_cut_305))
+(assert (not (= (bvmul phase15_cut_304 ((_ zero_extend 34) input.sample_a))
+        (bvmul phase15_cut_305 ((_ zero_extend 34) input.sample_a)))))
+
+(check-sat)

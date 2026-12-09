@@ -1,0 +1,286 @@
+
+-- Executing script file `model.ys' --
+
+1. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv' to AST representation.
+Generating RTLIL representation for module `\fir_datapath'.
+Generating RTLIL representation for module `\mcm_datapath'.
+Generating RTLIL representation for module `\poly_datapath'.
+Generating RTLIL representation for module `\satmac_datapath'.
+Generating RTLIL representation for module `\alias_datapath'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/global_ec/bound_properties.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/global_ec/bound_properties.sv' to AST representation.
+Generating RTLIL representation for module `\phase15_check'.
+Generating RTLIL representation for module `\phase15_miter'.
+Generating RTLIL representation for module `\fir_phase15'.
+Generating RTLIL representation for module `\alias_phase15'.
+Generating RTLIL representation for module `\energy_phase15'.
+Generating RTLIL representation for module `\complex_phase15'.
+Generating RTLIL representation for module `\dualgain_phase15'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/rewrite/D_verif.sv
+Parsing formal SystemVerilog input from `/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/rewrite/D_verif.sv' to AST representation.
+Generating RTLIL representation for module `\alias_datapath_verif'.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+Parameter \W = 32
+Parameter \VIEW = 2
+Parameter \MUTATE = 0
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\alias_phase15'.
+Parameter \W = 32
+Parameter \VIEW = 2
+Parameter \MUTATE = 0
+Generating RTLIL representation for module `$paramod$fbd4b12a898d8b24db3b11821f26418e53841f77\alias_phase15'.
+
+5.1. Analyzing design hierarchy..
+Top module:  \alias_phase15
+Used module:     \alias_datapath
+Used module:     \alias_datapath_verif
+Used module:     \phase15_miter
+Parameter 1 (\W) = 32
+Parameter 2 (\REWRITE) = 1'0
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\alias_datapath'.
+Parameter 1 (\W) = 32
+Parameter 2 (\REWRITE) = 1'0
+Generating RTLIL representation for module `$paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0'.
+Parameter 1 (\N) = 2
+
+5.3. Executing AST frontend in derive mode using pre-parsed AST for module `\phase15_miter'.
+Parameter 1 (\N) = 2
+Generating RTLIL representation for module `$paramod\phase15_miter\N=s32'00000000000000000000000000000010'.
+
+5.4. Analyzing design hierarchy..
+Top module:  \alias_phase15
+Used module:     $paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0
+Used module:     \alias_datapath_verif
+Used module:     $paramod\phase15_miter\N=s32'00000000000000000000000000000010
+
+5.5. Analyzing design hierarchy..
+Top module:  \alias_phase15
+Used module:     $paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0
+Used module:     \alias_datapath_verif
+Used module:     $paramod\phase15_miter\N=s32'00000000000000000000000000000010
+Removing unused module `\dualgain_phase15'.
+Removing unused module `\complex_phase15'.
+Removing unused module `\energy_phase15'.
+Removing unused module `$paramod$fbd4b12a898d8b24db3b11821f26418e53841f77\alias_phase15'.
+Removing unused module `\fir_phase15'.
+Removing unused module `\phase15_miter'.
+Removing unused module `\phase15_check'.
+Removing unused module `\alias_datapath'.
+Removing unused module `\satmac_datapath'.
+Removing unused module `\poly_datapath'.
+Removing unused module `\mcm_datapath'.
+Removing unused module `\fir_datapath'.
+Removed 12 unused modules.
+Module $paramod\phase15_miter\N=s32'00000000000000000000000000000010 directly or indirectly contains formal properties -> setting "keep" attribute.
+Module alias_phase15 directly or indirectly contains formal properties -> setting "keep" attribute.
+Mapping positional arguments of cell alias_phase15.dut ($paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0).
+Mapping positional arguments of cell alias_phase15.genblk1.peer (alias_datapath_verif).
+Mapping positional arguments of cell alias_phase15.genblk1.miter ($paramod\phase15_miter\N=s32'00000000000000000000000000000010).
+
+6. Executing PROC pass (convert processes to netlists).
+
+6.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+6.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/global_ec/bound_properties.sv:20$200 in module $paramod\phase15_miter\N=s32'00000000000000000000000000000010.
+Marked 2 switch rules as full_case in process $proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$191 in module $paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.
+Removed a total of 0 dead cases.
+
+6.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 1 redundant assignment.
+Promoted 2 assignments to connections.
+
+6.4. Executing PROC_INIT pass (extract init attributes).
+
+6.5. Executing PROC_ARST pass (detect async resets in processes).
+
+6.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~4 debug messages>
+
+6.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod\phase15_miter\N=s32'00000000000000000000000000000010.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/global_ec/bound_properties.sv:20$200'.
+     1/2: $assert$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/global_ec/bound_properties.sv:22$202_EN
+     2/2: $assume$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/global_ec/bound_properties.sv:21$201_EN
+Creating decoders for process `$paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$191'.
+     1/2: $0\collision[0:0]
+     2/2: $0\fault[0:0]
+Creating decoders for process `\alias_datapath_verif.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/rewrite/D_verif.sv:26$190'.
+
+6.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+
+6.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `$paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.\collision' using process `$paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$191'.
+  created $dff cell `$procdff$221' with positive edge clock.
+Creating register for signal `$paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.\fault' using process `$paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$191'.
+  created $dff cell `$procdff$222' with positive edge clock.
+Creating register for signal `\alias_datapath_verif.\collision' using process `\alias_datapath_verif.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/rewrite/D_verif.sv:26$190'.
+  created $dff cell `$procdff$223' with positive edge clock.
+Creating register for signal `\alias_datapath_verif.\fault' using process `\alias_datapath_verif.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/rewrite/D_verif.sv:26$190'.
+  created $dff cell `$procdff$224' with positive edge clock.
+
+6.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+6.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `$paramod\phase15_miter\N=s32'00000000000000000000000000000010.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/global_ec/bound_properties.sv:20$200'.
+Removing empty process `$paramod\phase15_miter\N=s32'00000000000000000000000000000010.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/global_ec/bound_properties.sv:20$200'.
+Found and cleaned up 3 empty switches in `$paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$191'.
+Removing empty process `$paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/rtl/datapaths.sv:125$191'.
+Removing empty process `alias_datapath_verif.$proc$/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/alias-32-r0/rewrite/D_verif.sv:26$190'.
+Cleaned up 4 empty switches.
+
+6.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod\phase15_miter\N=s32'00000000000000000000000000000010.
+Optimizing module $paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.
+Optimizing module alias_phase15.
+Optimizing module alias_datapath_verif.
+<suppressed ~5 debug messages>
+
+7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module $paramod\phase15_miter\N=s32'00000000000000000000000000000010..
+Finding unused cells or wires in module $paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0..
+Finding unused cells or wires in module \alias_phase15..
+Finding unused cells or wires in module \alias_datapath_verif..
+Removed 0 unused cells and 26 unused wires.
+<suppressed ~3 debug messages>
+
+8. Executing CHECK pass (checking for obvious problems).
+Checking module $paramod\phase15_miter\N=s32'00000000000000000000000000000010...
+Checking module $paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0...
+Checking module alias_phase15...
+Checking module alias_datapath_verif...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.70+post (git sha1 0c11ea098be065e585a90a06e7b7da49936cf231, Release, AppleClang clang++ 21.0.0.21000334)",
+   "invocation": "stat -json ",
+   "modules": {
+      "$paramod\\phase15_miter\\N=s32'00000000000000000000000000000010": {
+         "num_wires":         11,
+         "num_wire_bits":     13,
+         "num_pub_wires":     3,
+         "num_pub_wire_bits": 5,
+         "num_ports":         3,
+         "num_port_bits":     5,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         10,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$and": 2,
+            "$assert": 1,
+            "$assume": 1,
+            "$eq": 1,
+            "$initstate": 1,
+            "$mux": 2,
+            "$not": 2
+         }
+      },
+      "$paramod\\alias_datapath\\W=s32'00000000000000000000000000100000\\REWRITE=1'0": {
+         "num_wires":         22,
+         "num_wire_bits":     300,
+         "num_pub_wires":     14,
+         "num_pub_wire_bits": 230,
+         "num_ports":         10,
+         "num_port_bits":     133,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         13,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$add": 2,
+            "$dff": 2,
+            "$eq": 1,
+            "$logic_and": 2,
+            "$mul": 2,
+            "$mux": 4
+         }
+      },
+      "\\alias_phase15": {
+         "num_wires":         12,
+         "num_wire_bits":     135,
+         "num_pub_wires":     12,
+         "num_pub_wire_bits": 135,
+         "num_ports":         8,
+         "num_port_bits":     131,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         0,
+         "num_submodules":       3,
+         "num_cells_by_type": {
+            "$paramod\\alias_datapath\\W=s32'00000000000000000000000000100000\\REWRITE=1'0": 1,
+            "$paramod\\phase15_miter\\N=s32'00000000000000000000000000000010": 1,
+            "alias_datapath_verif": 1
+         }
+      },
+      "\\alias_datapath_verif": {
+         "num_wires":         23,
+         "num_wire_bits":     146,
+         "num_pub_wires":     23,
+         "num_pub_wire_bits": 146,
+         "num_ports":         10,
+         "num_port_bits":     133,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         8,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$dff": 2,
+            "$eq": 1,
+            "$logic_and": 1,
+            "$mux": 4
+         }
+      }
+   },
+      "design": {
+         "num_wires":         68,
+         "num_wire_bits":     594,
+         "num_pub_wires":     52,
+         "num_pub_wire_bits": 516,
+         "num_ports":         31,
+         "num_port_bits":     402,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         31,
+         "num_submodules":       3,
+         "num_cells_by_type": {
+            "$add": 2,
+            "$and": 2,
+            "$assert": 1,
+            "$assume": 1,
+            "$dff": 4,
+            "$eq": 3,
+            "$initstate": 1,
+            "$logic_and": 3,
+            "$mul": 2,
+            "$mux": 10,
+            "$not": 2,
+            "$paramod\\alias_datapath\\W=s32'00000000000000000000000000100000\\REWRITE=1'0": 1,
+            "$paramod\\phase15_miter\\N=s32'00000000000000000000000000000010": 1,
+            "alias_datapath_verif": 1
+         }
+      }
+}
+
+9. Executing SMT2 backend.
+
+9.1. Executing BMUXMAP pass.
+
+9.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module $paramod\alias_datapath\W=s32'00000000000000000000000000100000\REWRITE=1'0.
+Creating SMT-LIBv2 representation of module alias_datapath_verif.
+Creating SMT-LIBv2 representation of module $paramod\phase15_miter\N=s32'00000000000000000000000000000010.
+Creating SMT-LIBv2 representation of module alias_phase15.

@@ -1,0 +1,14 @@
+step-0
+unsat
+step-1
+unsat
+step-2
+sat
+step-3
+unsat
+step-4
+unsat
+step-5
+unsat
+step-6
+unsat

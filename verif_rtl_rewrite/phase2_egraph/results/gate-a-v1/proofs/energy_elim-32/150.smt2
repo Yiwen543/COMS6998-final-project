@@ -1,0 +1,26 @@
+; Original instantiated premises and negated claim
+; (declare-fun input.sample_a () (_ BitVec 32))
+; (declare-fun input.sample_b () (_ BitVec 32))
+; (assert (let ((a!1 (bvadd ((_ zero_extend 53) ((_ extract 12 0) input.sample_a))
+;                   (ite (= ((_ extract 13 13) input.sample_a) #b1)
+;                        #b000000000000000000000000000000000000000000000000000010000000000000
+;                        #b000000000000000000000000000000000000000000000000000000000000000000))))
+;   (= ((_ zero_extend 52) ((_ extract 13 0) input.sample_a)) a!1)))
+; (assert (let ((a!1 (bvadd ((_ zero_extend 53) ((_ extract 12 0) input.sample_a))
+;                   (ite (= ((_ extract 13 13) input.sample_a) #b1)
+;                        #b000000000000000000000000000000000000000000000000000010000000000000
+;                        #b000000000000000000000000000000000000000000000000000000000000000000))))
+; (let ((a!2 (= (bvmul ((_ zero_extend 52) ((_ extract 13 0) input.sample_a))
+;                      ((_ zero_extend 34) input.sample_b))
+;               (bvmul a!1 ((_ zero_extend 34) input.sample_b)))))
+;   (not a!2))))
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun phase15_cut_215 () (_ BitVec 66))
+(declare-fun phase15_cut_214 () (_ BitVec 66))
+(declare-fun input.sample_b () (_ BitVec 32))
+(assert (= phase15_cut_214 phase15_cut_215))
+(assert (not (= (bvmul phase15_cut_214 ((_ zero_extend 34) input.sample_b))
+        (bvmul phase15_cut_215 ((_ zero_extend 34) input.sample_b)))))
+
+(check-sat)

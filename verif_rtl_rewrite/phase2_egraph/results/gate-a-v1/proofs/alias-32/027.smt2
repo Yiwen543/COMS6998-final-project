@@ -1,0 +1,25 @@
+; Original instantiated premises and negated claim
+; (declare-fun input.dst_index () (_ BitVec 32))
+; (declare-fun input.src_index () (_ BitVec 32))
+; (declare-fun input.stride_hi () (_ BitVec 31))
+; (assert (let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)
+;                 (= #b1000000000000000000000000
+;                    ((_ extract 24 0) (bvsub input.src_index input.dst_index)))))
+;       (a!2 (= ((_ extract 24 24)
+;                 (bvmul (concat input.stride_hi #b1)
+;                        (bvsub input.src_index input.dst_index)))
+;               #b1)))
+;   (not (=> a!1 a!2))))
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun phase15_cut_24 () (_ BitVec 32))
+(declare-fun input.stride_hi () (_ BitVec 31))
+(assert (let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)
+                (= #b1000000000000000000000000
+                   ((_ extract 24 0) phase15_cut_24))))
+      (a!2 (= ((_ extract 24 24)
+                (bvmul (concat input.stride_hi #b1) phase15_cut_24))
+              #b1)))
+  (not (=> a!1 a!2))))
+
+(check-sat)

@@ -1,0 +1,13 @@
+(set-logic QF_BV)
+(declare-fun g () (_ BitVec 8))
+(declare-fun x () (_ BitVec 8))
+(declare-fun y () (_ BitVec 8))
+(assert (= g #x00))
+(assert (= x #x03))
+(assert (= y #x01))
+(assert (let ((a!1 (= (bvugt (bvmul ((_ zero_extend 8) x) ((_ zero_extend 8) g))
+                     (bvmul ((_ zero_extend 8) y) ((_ zero_extend 8) g)))
+              (bvugt x y))))
+  (not a!1)))
+
+(check-sat)

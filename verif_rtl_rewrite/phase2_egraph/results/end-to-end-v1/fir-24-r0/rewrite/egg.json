@@ -1,0 +1,35 @@
+{
+  "cost": 5914,
+  "dag_nodes": 39,
+  "engine_seconds": 0.000485416,
+  "explanation": "(bundle:0 (ite:49 (eq:0 v:1:0 c:1:1) c:49:0 (add:49 (mul:49 (se:49 v:24:1) (se:49 v:24:2)) (mul:49 (se:49 v:24:3) (se:49 v:24:2)))) (ite:49 (eq:0 v:1:0 c:1:1) c:49:0 (add:49 (mul:49 (se:49 v:24:4) (se:49 v:24:5)) (mul:49 (se:49 v:24:6) (se:49 v:24:5)))) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 v:1:7) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 v:1:8) (ite:50 (eq:0 v:1:0 c:1:1) c:50:0 (add:50 (se:50 v:49:9) (se:50 v:49:10))) v:1:11 v:50:12)\n(bundle:0 (ite:49 (eq:0 v:1:0 c:1:1) c:49:0 (Rewrite=> factor_signed_carry-2 (mul:49 (se:49 (add:25 (se:25 v:24:1) (se:25 v:24:3))) (se:49 v:24:2)))) (ite:49 (eq:0 v:1:0 c:1:1) c:49:0 (add:49 (mul:49 (se:49 v:24:4) (se:49 v:24:5)) (mul:49 (se:49 v:24:6) (se:49 v:24:5)))) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 v:1:7) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 v:1:8) (ite:50 (eq:0 v:1:0 c:1:1) c:50:0 (add:50 (se:50 v:49:9) (se:50 v:49:10))) v:1:11 v:50:12)\n(bundle:0 (ite:49 (eq:0 v:1:0 c:1:1) c:49:0 (mul:49 (se:49 (add:25 (se:25 v:24:1) (se:25 v:24:3))) (se:49 v:24:2))) (ite:49 (eq:0 v:1:0 c:1:1) c:49:0 (Rewrite=> factor_signed_carry-0 (mul:49 (se:49 (add:25 (se:25 v:24:4) (se:25 v:24:6))) (se:49 v:24:5)))) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 v:1:7) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 v:1:8) (ite:50 (eq:0 v:1:0 c:1:1) c:50:0 (add:50 (se:50 v:49:9) (se:50 v:49:10))) v:1:11 v:50:12)",
+  "iterations": 2,
+  "proposals": [
+    {
+      "id": "factor_signed_carry-0",
+      "kind": "factor_signed_carry",
+      "lhs": "(add:49 (mul:49 (se:49 v:24:4) (se:49 v:24:5)) (mul:49 (se:49 v:24:6) (se:49 v:24:5)))",
+      "rhs": "(mul:49 (se:49 (add:25 (se:25 v:24:4) (se:25 v:24:6))) (se:49 v:24:5))"
+    },
+    {
+      "id": "factor_ring-1",
+      "kind": "factor_ring",
+      "lhs": "(add:49 (mul:49 (se:49 v:24:4) (se:49 v:24:5)) (mul:49 (se:49 v:24:6) (se:49 v:24:5)))",
+      "rhs": "(mul:49 (add:49 (se:49 v:24:4) (se:49 v:24:6)) (se:49 v:24:5))"
+    },
+    {
+      "id": "factor_signed_carry-2",
+      "kind": "factor_signed_carry",
+      "lhs": "(add:49 (mul:49 (se:49 v:24:1) (se:49 v:24:2)) (mul:49 (se:49 v:24:3) (se:49 v:24:2)))",
+      "rhs": "(mul:49 (se:49 (add:25 (se:25 v:24:1) (se:25 v:24:3))) (se:49 v:24:2))"
+    },
+    {
+      "id": "factor_ring-3",
+      "kind": "factor_ring",
+      "lhs": "(add:49 (mul:49 (se:49 v:24:1) (se:49 v:24:2)) (mul:49 (se:49 v:24:3) (se:49 v:24:2)))",
+      "rhs": "(mul:49 (add:49 (se:49 v:24:1) (se:49 v:24:3)) (se:49 v:24:2))"
+    }
+  ],
+  "result": "(bundle:0 (ite:49 (eq:0 v:1:0 c:1:1) c:49:0 (mul:49 (se:49 (add:25 (se:25 v:24:1) (se:25 v:24:3))) (se:49 v:24:2))) (ite:49 (eq:0 v:1:0 c:1:1) c:49:0 (mul:49 (se:49 (add:25 (se:25 v:24:4) (se:25 v:24:6))) (se:49 v:24:5))) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 v:1:7) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 v:1:8) (ite:50 (eq:0 v:1:0 c:1:1) c:50:0 (add:50 (se:50 v:49:9) (se:50 v:49:10))) v:1:11 v:50:12)",
+  "stop": "Some(Saturated)"
+}

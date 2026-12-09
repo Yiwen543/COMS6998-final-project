@@ -1,0 +1,192 @@
+{
+  "source_sha256": "257c0e3baf26b91e16b5fc075cbf9fa984c4485a74f7f74a251d1f05336ad53e",
+  "width": 32,
+  "top": "fir6_datapath",
+  "target_sha256": "e44ae6d1425e956d3f4b26f07f8e6d2dc29a8f32b0cad271299d4b67b2e60f5c",
+  "egg_plan_sha256": "2b8492210802b46c2f97ba60d6ee5a63815ffee4dbb882832b46ee6b52898232",
+  "query_sha256": "b2cff9466742899d260ff31387cae8ee08ced6d2b660d44b1c462477cbfcca56",
+  "used": [
+    "factor_signed_carry-4",
+    "factor_signed_carry-2",
+    "factor_signed_carry-0"
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "lift: exact carry-preserving extension",
+      "deps": [],
+      "conclusion": "(= ((_ sign_extend 32)\n     (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x5)))\n   (bvadd ((_ sign_extend 33) input.x0) ((_ sign_extend 33) input.x5)))",
+      "tactic": "(check-sat)",
+      "projection": []
+    },
+    {
+      "id": 1,
+      "name": "lift: checked surrounding operator",
+      "deps": [
+        0
+      ],
+      "conclusion": "(let ((a!1 (bvmul ((_ sign_extend 32)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x5)))\n                  ((_ sign_extend 33) input.c0))))\n  (= a!1\n     (bvmul (bvadd ((_ sign_extend 33) input.x0) ((_ sign_extend 33) input.x5))\n            ((_ sign_extend 33) input.c0))))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "((_ sign_extend 32)\n  (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x5)))",
+          "phase15_cut_0"
+        ],
+        [
+          "(bvadd ((_ sign_extend 33) input.x0) ((_ sign_extend 33) input.x5))",
+          "phase15_cut_1"
+        ]
+      ]
+    },
+    {
+      "id": 2,
+      "name": "typed carry lift reduces to ring identity",
+      "deps": [],
+      "conclusion": "(= (bvadd (bvmul ((_ sign_extend 33) input.x0) ((_ sign_extend 33) input.c0))\n          (bvmul ((_ sign_extend 33) input.x5) ((_ sign_extend 33) input.c0)))\n   (bvmul (bvadd ((_ sign_extend 33) input.x0) ((_ sign_extend 33) input.x5))\n          ((_ sign_extend 33) input.c0)))",
+      "tactic": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "projection": []
+    },
+    {
+      "id": 3,
+      "name": "factor_signed_carry",
+      "deps": [
+        2,
+        1
+      ],
+      "conclusion": "(let ((a!1 (bvmul ((_ sign_extend 32)\n                    (bvadd ((_ sign_extend 1) input.x0)\n                           ((_ sign_extend 1) input.x5)))\n                  ((_ sign_extend 33) input.c0))))\n  (= (bvadd (bvmul ((_ sign_extend 33) input.x0) ((_ sign_extend 33) input.c0))\n            (bvmul ((_ sign_extend 33) input.x5) ((_ sign_extend 33) input.c0)))\n     a!1))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvadd (bvmul ((_ sign_extend 33) input.x0) ((_ sign_extend 33) input.c0))\n       (bvmul ((_ sign_extend 33) input.x5) ((_ sign_extend 33) input.c0)))",
+          "phase15_cut_2"
+        ],
+        [
+          "(bvmul ((_ sign_extend 32)\n         (bvadd ((_ sign_extend 1) input.x0) ((_ sign_extend 1) input.x5)))\n       ((_ sign_extend 33) input.c0))",
+          "phase15_cut_3"
+        ],
+        [
+          "(bvmul (bvadd ((_ sign_extend 33) input.x0) ((_ sign_extend 33) input.x5))\n       ((_ sign_extend 33) input.c0))",
+          "phase15_cut_4"
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "lift: exact carry-preserving extension",
+      "deps": [],
+      "conclusion": "(= ((_ sign_extend 32)\n     (bvadd ((_ sign_extend 1) input.x1) ((_ sign_extend 1) input.x4)))\n   (bvadd ((_ sign_extend 33) input.x1) ((_ sign_extend 33) input.x4)))",
+      "tactic": "(check-sat)",
+      "projection": []
+    },
+    {
+      "id": 5,
+      "name": "lift: checked surrounding operator",
+      "deps": [
+        4
+      ],
+      "conclusion": "(let ((a!1 (bvmul ((_ sign_extend 32)\n                    (bvadd ((_ sign_extend 1) input.x1)\n                           ((_ sign_extend 1) input.x4)))\n                  ((_ sign_extend 33) input.c1))))\n  (= a!1\n     (bvmul (bvadd ((_ sign_extend 33) input.x1) ((_ sign_extend 33) input.x4))\n            ((_ sign_extend 33) input.c1))))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "((_ sign_extend 32)\n  (bvadd ((_ sign_extend 1) input.x1) ((_ sign_extend 1) input.x4)))",
+          "phase15_cut_5"
+        ],
+        [
+          "(bvadd ((_ sign_extend 33) input.x1) ((_ sign_extend 33) input.x4))",
+          "phase15_cut_6"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "name": "typed carry lift reduces to ring identity",
+      "deps": [],
+      "conclusion": "(= (bvadd (bvmul ((_ sign_extend 33) input.x1) ((_ sign_extend 33) input.c1))\n          (bvmul ((_ sign_extend 33) input.x4) ((_ sign_extend 33) input.c1)))\n   (bvmul (bvadd ((_ sign_extend 33) input.x1) ((_ sign_extend 33) input.x4))\n          ((_ sign_extend 33) input.c1)))",
+      "tactic": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "projection": []
+    },
+    {
+      "id": 7,
+      "name": "factor_signed_carry",
+      "deps": [
+        6,
+        5
+      ],
+      "conclusion": "(let ((a!1 (bvmul ((_ sign_extend 32)\n                    (bvadd ((_ sign_extend 1) input.x1)\n                           ((_ sign_extend 1) input.x4)))\n                  ((_ sign_extend 33) input.c1))))\n  (= (bvadd (bvmul ((_ sign_extend 33) input.x1) ((_ sign_extend 33) input.c1))\n            (bvmul ((_ sign_extend 33) input.x4) ((_ sign_extend 33) input.c1)))\n     a!1))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvadd (bvmul ((_ sign_extend 33) input.x1) ((_ sign_extend 33) input.c1))\n       (bvmul ((_ sign_extend 33) input.x4) ((_ sign_extend 33) input.c1)))",
+          "phase15_cut_7"
+        ],
+        [
+          "(bvmul ((_ sign_extend 32)\n         (bvadd ((_ sign_extend 1) input.x1) ((_ sign_extend 1) input.x4)))\n       ((_ sign_extend 33) input.c1))",
+          "phase15_cut_8"
+        ],
+        [
+          "(bvmul (bvadd ((_ sign_extend 33) input.x1) ((_ sign_extend 33) input.x4))\n       ((_ sign_extend 33) input.c1))",
+          "phase15_cut_9"
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "name": "lift: exact carry-preserving extension",
+      "deps": [],
+      "conclusion": "(= ((_ sign_extend 32)\n     (bvadd ((_ sign_extend 1) input.x2) ((_ sign_extend 1) input.x3)))\n   (bvadd ((_ sign_extend 33) input.x2) ((_ sign_extend 33) input.x3)))",
+      "tactic": "(check-sat)",
+      "projection": []
+    },
+    {
+      "id": 9,
+      "name": "lift: checked surrounding operator",
+      "deps": [
+        8
+      ],
+      "conclusion": "(let ((a!1 (bvmul ((_ sign_extend 32)\n                    (bvadd ((_ sign_extend 1) input.x2)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 33) input.c2))))\n  (= a!1\n     (bvmul (bvadd ((_ sign_extend 33) input.x2) ((_ sign_extend 33) input.x3))\n            ((_ sign_extend 33) input.c2))))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "((_ sign_extend 32)\n  (bvadd ((_ sign_extend 1) input.x2) ((_ sign_extend 1) input.x3)))",
+          "phase15_cut_10"
+        ],
+        [
+          "(bvadd ((_ sign_extend 33) input.x2) ((_ sign_extend 33) input.x3))",
+          "phase15_cut_11"
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "name": "typed carry lift reduces to ring identity",
+      "deps": [],
+      "conclusion": "(= (bvadd (bvmul ((_ sign_extend 33) input.x2) ((_ sign_extend 33) input.c2))\n          (bvmul ((_ sign_extend 33) input.x3) ((_ sign_extend 33) input.c2)))\n   (bvmul (bvadd ((_ sign_extend 33) input.x2) ((_ sign_extend 33) input.x3))\n          ((_ sign_extend 33) input.c2)))",
+      "tactic": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "projection": []
+    },
+    {
+      "id": 11,
+      "name": "factor_signed_carry",
+      "deps": [
+        10,
+        9
+      ],
+      "conclusion": "(let ((a!1 (bvmul ((_ sign_extend 32)\n                    (bvadd ((_ sign_extend 1) input.x2)\n                           ((_ sign_extend 1) input.x3)))\n                  ((_ sign_extend 33) input.c2))))\n  (= (bvadd (bvmul ((_ sign_extend 33) input.x2) ((_ sign_extend 33) input.c2))\n            (bvmul ((_ sign_extend 33) input.x3) ((_ sign_extend 33) input.c2)))\n     a!1))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvadd (bvmul ((_ sign_extend 33) input.x2) ((_ sign_extend 33) input.c2))\n       (bvmul ((_ sign_extend 33) input.x3) ((_ sign_extend 33) input.c2)))",
+          "phase15_cut_12"
+        ],
+        [
+          "(bvmul ((_ sign_extend 32)\n         (bvadd ((_ sign_extend 1) input.x2) ((_ sign_extend 1) input.x3)))\n       ((_ sign_extend 33) input.c2))",
+          "phase15_cut_13"
+        ],
+        [
+          "(bvmul (bvadd ((_ sign_extend 33) input.x2) ((_ sign_extend 33) input.x3))\n       ((_ sign_extend 33) input.c2))",
+          "phase15_cut_14"
+        ]
+      ]
+    }
+  ]
+}

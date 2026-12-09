@@ -1,0 +1,12 @@
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun input.x2 () (_ BitVec 32))
+(declare-fun input.x1 () (_ BitVec 32))
+(assert (let ((a!1 (= ((_ sign_extend 32)
+                (bvadd ((_ sign_extend 1) input.x1)
+                       ((_ sign_extend 1) input.x2)))
+              (bvadd ((_ sign_extend 33) input.x1)
+                     ((_ sign_extend 33) input.x2)))))
+  (not a!1)))
+
+(check-sat)

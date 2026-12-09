@@ -1,0 +1,82 @@
+{
+  "case": "scale_cmp",
+  "width": 32,
+  "arm": "manual",
+  "cfg": "cfg_stbv_noincr",
+  "control": null,
+  "directory": "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/step-a-v1/scale_cmp-32-manual-cfg_stbv_noincr",
+  "yosys": {
+    "status": "EXIT",
+    "seconds": 0.015818499960005283,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys",
+      "-Q",
+      "-T",
+      "-s",
+      "model.ys"
+    ],
+    "started": true,
+    "log": "yosys.log"
+  },
+  "model_sha256": "b65329d9bdf519ebe8caa0c1317d6add58cd9ea3b5eb853fc24b5867f2e36773",
+  "bmc8": {
+    "status": "PASS",
+    "seconds": 0.15736870747059584,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "--dump-vcd",
+      "counterexample.vcd",
+      "model.smt2"
+    ],
+    "steps": {
+      "0": 0.051596624776721,
+      "1": 0.058893958106637,
+      "2": 0.06709883268922567,
+      "3": 0.07874779216945171,
+      "4": 0.0912449574097991,
+      "5": 0.10516558308154345,
+      "6": 0.12009037472307682,
+      "7": 0.13633987493813038
+    },
+    "step_log_sha256": "69189920949d21cc4b29c16a0abf1ee9b960e4a4f7022e4fea36d545bb8dc577",
+    "returncode": 0,
+    "total_seconds": 0.17318720743060112
+  },
+  "bmc5": {
+    "status": "PASS",
+    "total_seconds": 0.12098408304154873,
+    "prefix_of_bmc8": true
+  },
+  "induction": {
+    "status": "PASS",
+    "seconds": 0.07428800035268068,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "-i",
+      "--dump-vcd",
+      "induction.vcd",
+      "model.smt2"
+    ],
+    "started": true,
+    "log": "induction.log",
+    "total_seconds": 0.09010650031268597
+  }
+}

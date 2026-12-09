@@ -1,0 +1,29 @@
+{
+  "cost": 100,
+  "dag_nodes": 23,
+  "engine_seconds": 0.201049959,
+  "explanation": "(bundle:0 (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 (ite:1 (and:0 (ne:0 v:1:1 c:1:0) (ne:0 (ite:1 (eq:0 (add:32 v:32:2 (mul:32 v:32:3 (cat:32 v:31:4 c:1:1))) (add:32 v:32:2 (mul:32 v:32:5 (cat:32 v:31:4 c:1:1)))) c:1:1 c:1:0) c:1:0)) c:1:1 c:1:0)) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 (ite:1 (eq:0 v:1:6 c:1:1) c:1:0 (ite:1 (eq:0 (ite:1 (and:0 (ne:0 v:1:1 c:1:0) (ne:0 (ite:1 (eq:0 (add:32 v:32:2 (mul:32 v:32:3 (cat:32 v:31:4 c:1:1))) (add:32 v:32:2 (mul:32 v:32:5 (cat:32 v:31:4 c:1:1)))) c:1:1 c:1:0) c:1:0)) c:1:1 c:1:0) c:1:1) c:1:1 v:1:7))) v:1:8 v:1:7)\n(bundle:0 (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 (ite:1 (and:0 (ne:0 v:1:1 c:1:0) (ne:0 (ite:1 (Rewrite=> cancel_odd_affine-1 (eq:0 v:32:3 v:32:5)) c:1:1 c:1:0) c:1:0)) c:1:1 c:1:0)) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 (ite:1 (eq:0 v:1:6 c:1:1) c:1:0 (ite:1 (eq:0 (ite:1 (and:0 (ne:0 v:1:1 c:1:0) (ne:0 (ite:1 (eq:0 (add:32 v:32:2 (mul:32 v:32:3 (cat:32 v:31:4 c:1:1))) (add:32 v:32:2 (mul:32 v:32:5 (cat:32 v:31:4 c:1:1)))) c:1:1 c:1:0) c:1:0)) c:1:1 c:1:0) c:1:1) c:1:1 v:1:7))) v:1:8 v:1:7)\n(bundle:0 (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 (ite:1 (and:0 (ne:0 v:1:1 c:1:0) (ne:0 (ite:1 (eq:0 v:32:3 v:32:5) c:1:1 c:1:0) c:1:0)) c:1:1 c:1:0)) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 (ite:1 (eq:0 v:1:6 c:1:1) c:1:0 (ite:1 (eq:0 (ite:1 (and:0 (ne:0 v:1:1 c:1:0) (ne:0 (ite:1 (Rewrite=> cancel_odd_affine-1 (eq:0 v:32:3 v:32:5)) c:1:1 c:1:0) c:1:0)) c:1:1 c:1:0) c:1:1) c:1:1 v:1:7))) v:1:8 v:1:7)",
+  "iterations": 2,
+  "proposals": [
+    {
+      "id": "cancel_common_add-0",
+      "kind": "cancel_common_add",
+      "lhs": "(eq:0 (add:32 v:32:2 (mul:32 v:32:3 (cat:32 v:31:4 c:1:1))) (add:32 v:32:2 (mul:32 v:32:5 (cat:32 v:31:4 c:1:1))))",
+      "rhs": "(eq:0 (mul:32 v:32:3 (cat:32 v:31:4 c:1:1)) (mul:32 v:32:5 (cat:32 v:31:4 c:1:1)))"
+    },
+    {
+      "id": "cancel_odd_affine-1",
+      "kind": "cancel_odd_affine",
+      "lhs": "(eq:0 (add:32 v:32:2 (mul:32 v:32:3 (cat:32 v:31:4 c:1:1))) (add:32 v:32:2 (mul:32 v:32:5 (cat:32 v:31:4 c:1:1))))",
+      "rhs": "(eq:0 v:32:3 v:32:5)"
+    },
+    {
+      "id": "cancel_odd_product-2",
+      "kind": "cancel_odd_product",
+      "lhs": "(eq:0 (mul:32 v:32:3 (cat:32 v:31:4 c:1:1)) (mul:32 v:32:5 (cat:32 v:31:4 c:1:1)))",
+      "rhs": "(eq:0 v:32:3 v:32:5)"
+    }
+  ],
+  "result": "(bundle:0 (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 (ite:1 (and:0 (ne:0 v:1:1 c:1:0) (ne:0 (ite:1 (eq:0 v:32:3 v:32:5) c:1:1 c:1:0) c:1:0)) c:1:1 c:1:0)) (ite:1 (eq:0 v:1:0 c:1:1) c:1:0 (ite:1 (eq:0 v:1:6 c:1:1) c:1:0 (ite:1 (eq:0 (ite:1 (and:0 (ne:0 v:1:1 c:1:0) (ne:0 (ite:1 (eq:0 v:32:3 v:32:5) c:1:1 c:1:0) c:1:0)) c:1:1 c:1:0) c:1:1) c:1:1 v:1:7))) v:1:8 v:1:7)",
+  "stop": "Some(Saturated)"
+}

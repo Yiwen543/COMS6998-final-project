@@ -1,0 +1,76 @@
+{
+  "case": "fir",
+  "width": 16,
+  "arm": "manual",
+  "cfg": "cfg_default",
+  "control": null,
+  "directory": "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/fir-16-r0/ours/cfg_default",
+  "yosys": {
+    "status": "EXIT",
+    "seconds": 0.01590845827013254,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys",
+      "-Q",
+      "-T",
+      "-s",
+      "model.ys"
+    ],
+    "started": true,
+    "log": "yosys.log"
+  },
+  "model_sha256": "3cb581ae8ce802edc63128f79bc071683d4eff4bf527ea33312661a25d5bdbb0",
+  "bmc8": {
+    "status": "PASS",
+    "seconds": 0.18980345781892538,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--dump-vcd",
+      "counterexample.vcd",
+      "model.smt2"
+    ],
+    "steps": {
+      "0": 0.05496591608971357,
+      "1": 0.05950470734387636,
+      "2": 0.059892707504332066,
+      "3": 0.06124991551041603,
+      "4": 0.0815604580566287,
+      "5": 0.09912241529673338,
+      "6": 0.12505195755511522,
+      "7": 0.14737154077738523
+    },
+    "step_log_sha256": "69189920949d21cc4b29c16a0abf1ee9b960e4a4f7022e4fea36d545bb8dc577",
+    "returncode": 0,
+    "total_seconds": 0.20571191608905792
+  },
+  "bmc5": {
+    "status": "PASS",
+    "total_seconds": 0.11503087356686592,
+    "prefix_of_bmc8": true
+  },
+  "induction": {
+    "status": "PASS",
+    "seconds": 0.08350687474012375,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "-i",
+      "--dump-vcd",
+      "induction.vcd",
+      "model.smt2"
+    ],
+    "started": true,
+    "log": "induction.log",
+    "total_seconds": 0.09941533301025629
+  }
+}

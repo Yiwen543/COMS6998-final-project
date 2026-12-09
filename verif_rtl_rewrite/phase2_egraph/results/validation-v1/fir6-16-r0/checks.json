@@ -1,0 +1,70 @@
+{
+  "case": "fir6",
+  "width": 16,
+  "rtl_sha256": "53da8622a2a659580ad83dc00ea5900f8275eb4c3f32ac9138cd2c88080a079f",
+  "formal": {
+    "cover": "PASS",
+    "mutate": "FAIL"
+  },
+  "sim": {
+    "lint": {
+      "status": "EXIT",
+      "seconds": 0.038078250363469124,
+      "returncode": 0,
+      "command": [
+        "/opt/homebrew/bin/verilator",
+        "--lint-only",
+        "--top-module",
+        "fir6_datapath_verif",
+        "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/fir6-16-r0/rewrite/D_verif.sv"
+      ],
+      "started": true,
+      "log": "lint.log"
+    },
+    "compile": {
+      "status": "EXIT",
+      "seconds": 0.019803042523562908,
+      "returncode": 0,
+      "command": [
+        "/opt/homebrew/bin/iverilog",
+        "-g2012",
+        "-s",
+        "testbench",
+        "-o",
+        "replay.vvp",
+        "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/holdout.sv",
+        "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/fir6-16-r0/rewrite/D_verif.sv",
+        "testbench.sv"
+      ],
+      "started": true,
+      "log": "iverilog.log"
+    },
+    "simulation": {
+      "status": "EXIT",
+      "seconds": 0.01726245880126953,
+      "returncode": 0,
+      "command": [
+        "/opt/homebrew/bin/vvp",
+        "replay.vvp"
+      ],
+      "started": true,
+      "log": "simulation.log"
+    },
+    "cycles": 264
+  },
+  "som": {
+    "seconds": 0.009188583120703697,
+    "endpoints": {
+      "next:s0": "unknown",
+      "next:s1": "unknown",
+      "next:s2": "unknown",
+      "next:valid_o": "unsat",
+      "next:valid_s": "unsat",
+      "next:y": "unsat",
+      "out:valid_o": "unsat",
+      "out:y": "unsat"
+    },
+    "all_unsat": false,
+    "query_sha256": "102376578b6335e8870de04405b977129ad3ce250292f4013179072c386d5bbb"
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "source_sha256": "9b72d48b5a68b8c5b45a71162b30d8ec92bb70aa8ca5839a6dfbd69abb34bdc2",
+  "width": 16,
+  "top": "alias_datapath",
+  "target_sha256": "5b124376ac0704cf6e6487feb845c4aa68b3a95c35124648bd2c594abdb46ca3",
+  "egg_plan_sha256": "22cf78d085b2e6af1482fe21f69840e3d2365cd790d5a5750d4a2829f7236c49",
+  "query_sha256": "4534c85f7dd9b75e2077307f85cf5e471aa67ba350047c8da35a5fbeebf0b953",
+  "used": [
+    "cancel_odd_affine-1"
+  ],
+  "steps": [
+    {
+      "id": 0,
+      "name": "odd rule actual raw endpoint",
+      "deps": [],
+      "conclusion": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1))))))\n  (= a!1\n     (= (bvmul (concat input.stride_hi #b1)\n               (bvsub input.src_index input.dst_index))\n        #x0000)))",
+      "tactic": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "projection": []
+    },
+    {
+      "id": 1,
+      "name": "odd rule actual replacement endpoint",
+      "deps": [],
+      "conclusion": "(= (= input.src_index input.dst_index)\n   (= (bvsub input.src_index input.dst_index) #x0000))",
+      "tactic": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "projection": []
+    },
+    {
+      "id": 2,
+      "name": "constant odd bit at exact width",
+      "deps": [],
+      "conclusion": "(= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)",
+      "tactic": "(check-sat)",
+      "projection": []
+    },
+    {
+      "id": 3,
+      "name": "odd product least bit 0",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 0 0) (bvsub input.src_index input.dst_index))\n                   #b1)))\n      (a!2 (= ((_ extract 0 0)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_0"
+        ]
+      ]
+    },
+    {
+      "id": 4,
+      "name": "odd product least bit 1",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 1 0) (bvsub input.src_index input.dst_index))\n                   #b10)))\n      (a!2 (= ((_ extract 1 1)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_1"
+        ]
+      ]
+    },
+    {
+      "id": 5,
+      "name": "odd product least bit 2",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 2 0) (bvsub input.src_index input.dst_index))\n                   #b100)))\n      (a!2 (= ((_ extract 2 2)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_2"
+        ]
+      ]
+    },
+    {
+      "id": 6,
+      "name": "odd product least bit 3",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 3 0) (bvsub input.src_index input.dst_index))\n                   #x8)))\n      (a!2 (= ((_ extract 3 3)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_3"
+        ]
+      ]
+    },
+    {
+      "id": 7,
+      "name": "odd product least bit 4",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 4 0) (bvsub input.src_index input.dst_index))\n                   #b10000)))\n      (a!2 (= ((_ extract 4 4)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_4"
+        ]
+      ]
+    },
+    {
+      "id": 8,
+      "name": "odd product least bit 5",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 5 0) (bvsub input.src_index input.dst_index))\n                   #b100000)))\n      (a!2 (= ((_ extract 5 5)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_5"
+        ]
+      ]
+    },
+    {
+      "id": 9,
+      "name": "odd product least bit 6",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 6 0) (bvsub input.src_index input.dst_index))\n                   #b1000000)))\n      (a!2 (= ((_ extract 6 6)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_6"
+        ]
+      ]
+    },
+    {
+      "id": 10,
+      "name": "odd product least bit 7",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 7 0) (bvsub input.src_index input.dst_index))\n                   #x80)))\n      (a!2 (= ((_ extract 7 7)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_7"
+        ]
+      ]
+    },
+    {
+      "id": 11,
+      "name": "odd product least bit 8",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 8 0) (bvsub input.src_index input.dst_index))\n                   #b100000000)))\n      (a!2 (= ((_ extract 8 8)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_8"
+        ]
+      ]
+    },
+    {
+      "id": 12,
+      "name": "odd product least bit 9",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 9 0) (bvsub input.src_index input.dst_index))\n                   #b1000000000)))\n      (a!2 (= ((_ extract 9 9)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_9"
+        ]
+      ]
+    },
+    {
+      "id": 13,
+      "name": "odd product least bit 10",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 10 0) (bvsub input.src_index input.dst_index))\n                   #b10000000000)))\n      (a!2 (= ((_ extract 10 10)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_10"
+        ]
+      ]
+    },
+    {
+      "id": 14,
+      "name": "odd product least bit 11",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 11 0) (bvsub input.src_index input.dst_index))\n                   #x800)))\n      (a!2 (= ((_ extract 11 11)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_11"
+        ]
+      ]
+    },
+    {
+      "id": 15,
+      "name": "odd product least bit 12",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 12 0) (bvsub input.src_index input.dst_index))\n                   #b1000000000000)))\n      (a!2 (= ((_ extract 12 12)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_12"
+        ]
+      ]
+    },
+    {
+      "id": 16,
+      "name": "odd product least bit 13",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 13 0) (bvsub input.src_index input.dst_index))\n                   #b10000000000000)))\n      (a!2 (= ((_ extract 13 13)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_13"
+        ]
+      ]
+    },
+    {
+      "id": 17,
+      "name": "odd product least bit 14",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 14 0) (bvsub input.src_index input.dst_index))\n                   #b100000000000000)))\n      (a!2 (= ((_ extract 14 14)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_14"
+        ]
+      ]
+    },
+    {
+      "id": 18,
+      "name": "odd product least bit 15",
+      "deps": [],
+      "conclusion": "(let ((a!1 (and (= ((_ extract 0 0) (concat input.stride_hi #b1)) #b1)\n                (= ((_ extract 15 0) (bvsub input.src_index input.dst_index))\n                   #x8000)))\n      (a!2 (= ((_ extract 15 15)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1)))\n  (=> a!1 a!2))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_15"
+        ]
+      ]
+    },
+    {
+      "id": 19,
+      "name": "nonzero word has first one bit",
+      "deps": [],
+      "conclusion": "(let ((a!1 (or (= ((_ extract 0 0) (bvsub input.src_index input.dst_index)) #b1)\n               (= ((_ extract 1 0) (bvsub input.src_index input.dst_index))\n                  #b10)\n               (= ((_ extract 2 0) (bvsub input.src_index input.dst_index))\n                  #b100)\n               (= ((_ extract 3 0) (bvsub input.src_index input.dst_index)) #x8)\n               (= ((_ extract 4 0) (bvsub input.src_index input.dst_index))\n                  #b10000)\n               (= ((_ extract 5 0) (bvsub input.src_index input.dst_index))\n                  #b100000)\n               (= ((_ extract 6 0) (bvsub input.src_index input.dst_index))\n                  #b1000000)\n               (= ((_ extract 7 0) (bvsub input.src_index input.dst_index))\n                  #x80)\n               (= ((_ extract 8 0) (bvsub input.src_index input.dst_index))\n                  #b100000000)\n               (= ((_ extract 9 0) (bvsub input.src_index input.dst_index))\n                  #b1000000000)\n               (= ((_ extract 10 0) (bvsub input.src_index input.dst_index))\n                  #b10000000000)\n               (= ((_ extract 11 0) (bvsub input.src_index input.dst_index))\n                  #x800)\n               (= ((_ extract 12 0) (bvsub input.src_index input.dst_index))\n                  #b1000000000000)\n               (= ((_ extract 13 0) (bvsub input.src_index input.dst_index))\n                  #b10000000000000)\n               (= ((_ extract 14 0) (bvsub input.src_index input.dst_index))\n                  #b100000000000000)\n               (= ((_ extract 15 0) (bvsub input.src_index input.dst_index))\n                  #x8000))))\n  (= (distinct (bvsub input.src_index input.dst_index) #x0000) a!1))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_16"
+        ]
+      ]
+    },
+    {
+      "id": 20,
+      "name": "zero difference gives zero product",
+      "deps": [],
+      "conclusion": "(=> (= (bvsub input.src_index input.dst_index) #x0000)\n    (= (bvmul (concat input.stride_hi #b1)\n              (bvsub input.src_index input.dst_index))\n       #x0000))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_17"
+        ]
+      ]
+    },
+    {
+      "id": 21,
+      "name": "zero product has all zero bits",
+      "deps": [],
+      "conclusion": "(let ((a!1 (= ((_ extract 0 0)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!2 (= ((_ extract 1 1)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!3 (= ((_ extract 2 2)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!4 (= ((_ extract 3 3)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!5 (= ((_ extract 4 4)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!6 (= ((_ extract 5 5)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!7 (= ((_ extract 6 6)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!8 (= ((_ extract 7 7)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!9 (= ((_ extract 8 8)\n                (bvmul (concat input.stride_hi #b1)\n                       (bvsub input.src_index input.dst_index)))\n              #b1))\n      (a!10 (= ((_ extract 9 9)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!11 (= ((_ extract 10 10)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!12 (= ((_ extract 11 11)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!13 (= ((_ extract 12 12)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!14 (= ((_ extract 13 13)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!15 (= ((_ extract 14 14)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1))\n      (a!16 (= ((_ extract 15 15)\n                 (bvmul (concat input.stride_hi #b1)\n                        (bvsub input.src_index input.dst_index)))\n               #b1)))\n  (=> (= (bvmul (concat input.stride_hi #b1)\n                (bvsub input.src_index input.dst_index))\n         #x0000)\n      (not (or a!1\n               a!2\n               a!3\n               a!4\n               a!5\n               a!6\n               a!7\n               a!8\n               a!9\n               a!10\n               a!11\n               a!12\n               a!13\n               a!14\n               a!15\n               a!16))))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvmul (concat input.stride_hi #b1) (bvsub input.src_index input.dst_index))",
+          "phase15_cut_18"
+        ]
+      ]
+    },
+    {
+      "id": 22,
+      "name": "odd stride rule closure",
+      "deps": [
+        2,
+        19,
+        20,
+        21,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "conclusion": "(= (= (bvmul (concat input.stride_hi #b1)\n             (bvsub input.src_index input.dst_index))\n      #x0000)\n   (= (bvsub input.src_index input.dst_index) #x0000))",
+      "tactic": "(check-sat)",
+      "projection": [
+        [
+          "(bvsub input.src_index input.dst_index)",
+          "phase15_cut_19"
+        ],
+        [
+          "(bvmul (concat input.stride_hi #b1) (bvsub input.src_index input.dst_index))",
+          "phase15_cut_20"
+        ]
+      ]
+    },
+    {
+      "id": 23,
+      "name": "odd affine actual endpoints closed",
+      "deps": [
+        0,
+        1,
+        22
+      ],
+      "conclusion": "(let ((a!1 (= (bvadd input.base\n                     (bvmul input.src_index (concat input.stride_hi #b1)))\n              (bvadd input.base\n                     (bvmul input.dst_index (concat input.stride_hi #b1))))))\n  (= a!1 (= input.src_index input.dst_index)))",
+      "tactic": "(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))",
+      "projection": []
+    }
+  ]
+}

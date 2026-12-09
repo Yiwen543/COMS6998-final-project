@@ -1,0 +1,66 @@
+{
+  "case": "scale_cmp",
+  "width": 16,
+  "rtl_sha256": "0a165ed24c0d12de52c4cb109f6a5bb49af65c46b5cd4182fa1d824a2c84539c",
+  "formal": {
+    "cover": "PASS",
+    "mutate": "FAIL"
+  },
+  "sim": {
+    "lint": {
+      "status": "EXIT",
+      "seconds": 0.03845583274960518,
+      "returncode": 0,
+      "command": [
+        "/opt/homebrew/bin/verilator",
+        "--lint-only",
+        "--top-module",
+        "scale_cmp_datapath_verif",
+        "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/scale_cmp-16-r0/rewrite/D_verif.sv"
+      ],
+      "started": true,
+      "log": "lint.log"
+    },
+    "compile": {
+      "status": "EXIT",
+      "seconds": 0.018116291612386703,
+      "returncode": 0,
+      "command": [
+        "/opt/homebrew/bin/iverilog",
+        "-g2012",
+        "-s",
+        "testbench",
+        "-o",
+        "replay.vvp",
+        "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/datapaths.sv",
+        "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/scale_cmp-16-r0/rewrite/D_verif.sv",
+        "testbench.sv"
+      ],
+      "started": true,
+      "log": "iverilog.log"
+    },
+    "simulation": {
+      "status": "EXIT",
+      "seconds": 0.013104499317705631,
+      "returncode": 0,
+      "command": [
+        "/opt/homebrew/bin/vvp",
+        "replay.vvp"
+      ],
+      "started": true,
+      "log": "simulation.log"
+    },
+    "cycles": 264
+  },
+  "som": {
+    "seconds": 0.006726874969899654,
+    "endpoints": {
+      "next:alarm": "unknown",
+      "next:fault": "unknown",
+      "out:alarm": "unsat",
+      "out:fault": "unsat"
+    },
+    "all_unsat": false,
+    "query_sha256": "43bd8006522ce12f878e60f93eac117d88f244e3dfbb3a8b237cb4b56cacae55"
+  }
+}

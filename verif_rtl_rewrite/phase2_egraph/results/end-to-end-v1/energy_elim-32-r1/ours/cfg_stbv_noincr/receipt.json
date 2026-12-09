@@ -1,0 +1,82 @@
+{
+  "case": "energy_elim",
+  "width": 32,
+  "arm": "manual",
+  "cfg": "cfg_stbv_noincr",
+  "control": null,
+  "directory": "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/energy_elim-32-r1/ours/cfg_stbv_noincr",
+  "yosys": {
+    "status": "EXIT",
+    "seconds": 0.05618820805102587,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys",
+      "-Q",
+      "-T",
+      "-s",
+      "model.ys"
+    ],
+    "started": true,
+    "log": "yosys.log"
+  },
+  "model_sha256": "92459870b36290c02f93ba67aacded745eef629a01f9ba4e8afe7a129b9ce7a6",
+  "bmc8": {
+    "status": "PASS",
+    "seconds": 0.1618111664429307,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "--dump-vcd",
+      "counterexample.vcd",
+      "model.smt2"
+    ],
+    "steps": {
+      "0": 0.06111866608262062,
+      "1": 0.06887170858681202,
+      "2": 0.07690554112195969,
+      "3": 0.0879201665520668,
+      "4": 0.09952691663056612,
+      "5": 0.11309591680765152,
+      "6": 0.12705354113131762,
+      "7": 0.14181816671043634
+    },
+    "step_log_sha256": "69189920949d21cc4b29c16a0abf1ee9b960e4a4f7022e4fea36d545bb8dc577",
+    "returncode": 0,
+    "total_seconds": 0.21799937449395657
+  },
+  "bmc5": {
+    "status": "PASS",
+    "total_seconds": 0.1692841248586774,
+    "prefix_of_bmc8": true
+  },
+  "induction": {
+    "status": "PASS",
+    "seconds": 0.07533250004053116,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "-i",
+      "--dump-vcd",
+      "induction.vcd",
+      "model.smt2"
+    ],
+    "started": true,
+    "log": "induction.log",
+    "total_seconds": 0.13152070809155703
+  }
+}

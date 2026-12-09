@@ -1,0 +1,82 @@
+{
+  "case": "scale_cmp",
+  "width": 16,
+  "arm": "manual",
+  "cfg": "cfg_stbv_noincr",
+  "control": null,
+  "directory": "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/scale_cmp-16-r0/ours/cfg_stbv_noincr",
+  "yosys": {
+    "status": "EXIT",
+    "seconds": 0.055355584248900414,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys",
+      "-Q",
+      "-T",
+      "-s",
+      "model.ys"
+    ],
+    "started": true,
+    "log": "yosys.log"
+  },
+  "model_sha256": "656fdfeb283cbd656f3ff5aa54a28f07d8e25dc49d81380cbb2f3ad81ed94fb1",
+  "bmc8": {
+    "status": "PASS",
+    "seconds": 0.15452941600233316,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "--dump-vcd",
+      "counterexample.vcd",
+      "model.smt2"
+    ],
+    "steps": {
+      "0": 0.060852374881505966,
+      "1": 0.06962041649967432,
+      "2": 0.07806045841425657,
+      "3": 0.0895459158346057,
+      "4": 0.10027437470853329,
+      "5": 0.11148849967867136,
+      "6": 0.12386583350598812,
+      "7": 0.1365497913211584
+    },
+    "step_log_sha256": "69189920949d21cc4b29c16a0abf1ee9b960e4a4f7022e4fea36d545bb8dc577",
+    "returncode": 0,
+    "total_seconds": 0.20988500025123358
+  },
+  "bmc5": {
+    "status": "PASS",
+    "total_seconds": 0.16684408392757177,
+    "prefix_of_bmc8": true
+  },
+  "induction": {
+    "status": "PASS",
+    "seconds": 0.07727012503892183,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "-i",
+      "--dump-vcd",
+      "induction.vcd",
+      "model.smt2"
+    ],
+    "started": true,
+    "log": "induction.log",
+    "total_seconds": 0.13262570928782225
+  }
+}

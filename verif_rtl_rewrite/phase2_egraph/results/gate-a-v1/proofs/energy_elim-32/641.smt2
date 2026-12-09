@@ -1,0 +1,12 @@
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun input.sample_b () (_ BitVec 32))
+(assert (let ((a!1 (or (distinct ((_ zero_extend 40) ((_ extract 25 0) input.sample_b))
+                         #b000000000000000000000000000000000000000000000000000000000000000000)
+               (= ((_ extract 26 26) input.sample_b) #b1))))
+(let ((a!2 (= (distinct ((_ zero_extend 39) ((_ extract 26 0) input.sample_b))
+                        #b000000000000000000000000000000000000000000000000000000000000000000)
+              a!1)))
+  (not a!2))))
+
+(check-sat)

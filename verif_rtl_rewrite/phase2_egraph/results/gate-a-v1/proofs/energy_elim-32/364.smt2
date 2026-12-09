@@ -1,0 +1,120 @@
+; Original instantiated premises and negated claim
+; (declare-fun input.sample_a () (_ BitVec 32))
+; (declare-fun input.sample_b () (_ BitVec 32))
+; (assert (let ((a!1 (= (bvugt (bvmul #b000000000000000000000000000000000000000000000000000000000000000000
+;                             ((_ zero_extend 34) input.sample_a))
+;                      (bvmul #b000000000000000000000000000000000000000000000000000000000000000000
+;                             ((_ zero_extend 34) input.sample_b)))
+;               (and (distinct #b000000000000000000000000000000000000000000000000000000000000000000
+;                              #b000000000000000000000000000000000000000000000000000000000000000000)
+;                    (bvugt input.sample_a input.sample_b))))
+;       (a!2 (= (bvugt (bvmul #b000000000000000000000000000000000000000000000000000000000000000000
+;                             ((_ zero_extend 34) input.sample_b))
+;                      (bvmul #b000000000000000000000000000000000000000000000000000000000000000000
+;                             ((_ zero_extend 34) input.sample_a)))
+;               (and (distinct #b000000000000000000000000000000000000000000000000000000000000000000
+;                              #b000000000000000000000000000000000000000000000000000000000000000000)
+;                    (bvugt input.sample_b input.sample_a)))))
+;   (and (bvule (bvmul #b000000000000000000000000000000000000000000000000000000000000000000
+;                      ((_ zero_extend 34) input.sample_a))
+;               #b000000000000000000000000000000000011111111111111111111111111111111)
+;        (bvule (bvmul #b000000000000000000000000000000000000000000000000000000000000000000
+;                      ((_ zero_extend 34) input.sample_b))
+;               #b000000000000000000000000000000000011111111111111111111111111111111)
+;        a!1
+;        a!2)))
+; (assert (let ((a!1 (bvadd (bvmul #b000000000000000000000000000000000000000000000000000000000000000000
+;                          ((_ zero_extend 34) input.sample_a))
+;                   (ite (= ((_ extract 0 0) input.sample_b) #b1)
+;                        (bvshl ((_ zero_extend 34) input.sample_a)
+;                               #b000000000000000000000000000000000000000000000000000000000000000000)
+;                        #b000000000000000000000000000000000000000000000000000000000000000000))))
+;   (= (bvmul ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;             ((_ zero_extend 34) input.sample_a))
+;      a!1)))
+; (assert (let ((a!1 (bvadd (bvmul #b000000000000000000000000000000000000000000000000000000000000000000
+;                          ((_ zero_extend 34) input.sample_b))
+;                   (ite (= ((_ extract 0 0) input.sample_b) #b1)
+;                        (bvshl ((_ zero_extend 34) input.sample_b)
+;                               #b000000000000000000000000000000000000000000000000000000000000000000)
+;                        #b000000000000000000000000000000000000000000000000000000000000000000))))
+;   (= (bvmul ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;             ((_ zero_extend 34) input.sample_b))
+;      a!1)))
+; (assert (= (distinct ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;              #b000000000000000000000000000000000000000000000000000000000000000000)
+;    (or (distinct #b000000000000000000000000000000000000000000000000000000000000000000
+;                  #b000000000000000000000000000000000000000000000000000000000000000000)
+;        (= ((_ extract 0 0) input.sample_b) #b1))))
+; (assert (let ((a!1 (bvule (bvmul ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;                          ((_ zero_extend 34) input.sample_a))
+;                   #b000000000000000000000000000000000111111111111111111111111111111111))
+;       (a!2 (bvule (bvmul ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;                          ((_ zero_extend 34) input.sample_b))
+;                   #b000000000000000000000000000000000111111111111111111111111111111111))
+;       (a!3 (bvugt (bvmul ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;                          ((_ zero_extend 34) input.sample_a))
+;                   (bvmul ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;                          ((_ zero_extend 34) input.sample_b))))
+;       (a!4 (and (distinct ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;                           #b000000000000000000000000000000000000000000000000000000000000000000)
+;                 (bvugt input.sample_a input.sample_b)))
+;       (a!5 (bvugt (bvmul ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;                          ((_ zero_extend 34) input.sample_b))
+;                   (bvmul ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;                          ((_ zero_extend 34) input.sample_a))))
+;       (a!6 (and (distinct ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+;                           #b000000000000000000000000000000000000000000000000000000000000000000)
+;                 (bvugt input.sample_b input.sample_a))))
+;   (not (and a!1 a!2 (= a!3 a!4) (= a!5 a!6)))))
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun input.sample_a () (_ BitVec 32))
+(declare-fun input.sample_b () (_ BitVec 32))
+(declare-fun phase15_cut_526 () (_ BitVec 66))
+(declare-fun phase15_cut_527 () (_ BitVec 66))
+(declare-fun phase15_cut_524 () (_ BitVec 66))
+(declare-fun phase15_cut_525 () (_ BitVec 66))
+(assert (and (bvule phase15_cut_526
+            #b000000000000000000000000000000000011111111111111111111111111111111)
+     (bvule phase15_cut_527
+            #b000000000000000000000000000000000011111111111111111111111111111111)
+     (= (bvugt phase15_cut_526 phase15_cut_527)
+        (and (distinct #b000000000000000000000000000000000000000000000000000000000000000000
+                       #b000000000000000000000000000000000000000000000000000000000000000000)
+             (bvugt input.sample_a input.sample_b)))
+     (= (bvugt phase15_cut_527 phase15_cut_526)
+        (and (distinct #b000000000000000000000000000000000000000000000000000000000000000000
+                       #b000000000000000000000000000000000000000000000000000000000000000000)
+             (bvugt input.sample_b input.sample_a)))))
+(assert (let ((a!1 (bvadd phase15_cut_526
+                  (ite (= ((_ extract 0 0) input.sample_b) #b1)
+                       (bvshl ((_ zero_extend 34) input.sample_a)
+                              #b000000000000000000000000000000000000000000000000000000000000000000)
+                       #b000000000000000000000000000000000000000000000000000000000000000000))))
+  (= phase15_cut_524 a!1)))
+(assert (let ((a!1 (bvadd phase15_cut_527
+                  (ite (= ((_ extract 0 0) input.sample_b) #b1)
+                       (bvshl ((_ zero_extend 34) input.sample_b)
+                              #b000000000000000000000000000000000000000000000000000000000000000000)
+                       #b000000000000000000000000000000000000000000000000000000000000000000))))
+  (= phase15_cut_525 a!1)))
+(assert (= (distinct ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+             #b000000000000000000000000000000000000000000000000000000000000000000)
+   (or (distinct #b000000000000000000000000000000000000000000000000000000000000000000
+                 #b000000000000000000000000000000000000000000000000000000000000000000)
+       (= ((_ extract 0 0) input.sample_b) #b1))))
+(assert (let ((a!1 (and (distinct ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+                          #b000000000000000000000000000000000000000000000000000000000000000000)
+                (bvugt input.sample_a input.sample_b)))
+      (a!2 (and (distinct ((_ zero_extend 65) ((_ extract 0 0) input.sample_b))
+                          #b000000000000000000000000000000000000000000000000000000000000000000)
+                (bvugt input.sample_b input.sample_a))))
+  (not (and (bvule phase15_cut_524
+                   #b000000000000000000000000000000000111111111111111111111111111111111)
+            (bvule phase15_cut_525
+                   #b000000000000000000000000000000000111111111111111111111111111111111)
+            (= (bvugt phase15_cut_524 phase15_cut_525) a!1)
+            (= (bvugt phase15_cut_525 phase15_cut_524) a!2)))))
+
+(check-sat)

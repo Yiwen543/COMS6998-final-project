@@ -1,0 +1,16 @@
+read_verilog -sv -formal "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/datapaths.sv" "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase1_5/properties.sv" "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/scale_cmp-32-r0/yosys_abc/bound_properties.sv" "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/scale_cmp-32-r0/rewrite/D_verif.sv";
+hierarchy -check -top scale_cmp_phase15 -chparam W 32 -chparam VIEW 0 -chparam MUTATE 0;
+proc;
+opt_clean;
+chformal -lower;
+select -assert-count 1 t:$assert;
+select -assert-count 1 t:$assume;
+select -assert-count 5 t:$cover;
+setattr -set keep 1 t:$assert t:$assume t:$cover;
+flatten; opt -full; wreduce; share -aggressive t:$mul t:$add t:$sub; opt -full; alumacc; maccmap; techmap; opt -fast; abc -g AND; opt_clean; dffunmap;
+select -assert-count 1 t:$assert;
+select -assert-count 1 t:$assume;
+select -assert-count 5 t:$cover;
+check -assert;
+tee -o cells.json stat -json;
+write_smt2 model.smt2

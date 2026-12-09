@@ -1,0 +1,18 @@
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun input.sample_a () (_ BitVec 32))
+(declare-fun input.gain_hi () (_ BitVec 31))
+(assert (let ((a!1 (ite (= ((_ extract 9 9) (concat input.gain_hi #b1)) #b1)
+                #x0000000000000200
+                #x0000000000000000))
+      (a!3 (bvmul ((_ zero_extend 55)
+                    ((_ extract 8 0) (concat input.gain_hi #b1)))
+                  ((_ zero_extend 32) input.sample_a))))
+(let ((a!2 (bvadd ((_ zero_extend 55)
+                    ((_ extract 8 0) (concat input.gain_hi #b1)))
+                  a!1)))
+(let ((a!4 (= (bvmul a!2 ((_ zero_extend 32) input.sample_a))
+              (bvadd a!3 (bvmul a!1 ((_ zero_extend 32) input.sample_a))))))
+  (not a!4)))))
+
+(check-sat-using (then (using-params simplify :som true :bv-sort-ac true) qfbv))

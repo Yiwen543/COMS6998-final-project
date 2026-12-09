@@ -1,0 +1,11 @@
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun input.gain_hi () (_ BitVec 31))
+(assert (let ((a!1 (distinct ((_ zero_extend 63)
+                       ((_ extract 0 0) (concat input.gain_hi #b1)))
+                     #x0000000000000000))
+      (a!2 (or (distinct #x0000000000000000 #x0000000000000000)
+               (= ((_ extract 0 0) (concat input.gain_hi #b1)) #b1))))
+  (not (= a!1 a!2))))
+
+(check-sat)

@@ -1,0 +1,10 @@
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun input.sample_a () (_ BitVec 32))
+(assert (let ((a!1 (bvadd ((_ zero_extend 61) ((_ extract 4 0) input.sample_a))
+                  (ite (= ((_ extract 5 5) input.sample_a) #b1)
+                       #b000000000000000000000000000000000000000000000000000000000000100000
+                       #b000000000000000000000000000000000000000000000000000000000000000000))))
+  (not (= ((_ zero_extend 60) ((_ extract 5 0) input.sample_a)) a!1))))
+
+(check-sat)

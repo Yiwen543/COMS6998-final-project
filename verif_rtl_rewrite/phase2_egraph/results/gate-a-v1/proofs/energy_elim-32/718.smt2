@@ -1,0 +1,18 @@
+(set-logic QF_BV)
+(set-option :timeout 4000)
+(declare-fun state.fault () (_ BitVec 1))
+(declare-fun input.sample_b () (_ BitVec 32))
+(declare-fun input.sample_a () (_ BitVec 32))
+(declare-fun input.valid () (_ BitVec 1))
+(declare-fun input.clear () (_ BitVec 1))
+(declare-fun input.rst () (_ BitVec 1))
+(assert (let ((a!1 (and (distinct input.valid #b0)
+                (distinct (ite (bvugt input.sample_a input.sample_b) #b1 #b0)
+                          #b0))))
+(let ((a!2 (ite (= input.clear #b1)
+                #b0
+                (ite (= (ite a!1 #b1 #b0) #b1) #b1 state.fault))))
+(let ((a!3 (=> (= input.rst #b1) (= (ite (= input.rst #b1) #b0 a!2) #b0))))
+  (not a!3)))))
+
+(check-sat)

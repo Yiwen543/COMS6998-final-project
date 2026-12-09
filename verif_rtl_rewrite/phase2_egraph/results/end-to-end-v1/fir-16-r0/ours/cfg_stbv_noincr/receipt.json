@@ -1,0 +1,82 @@
+{
+  "case": "fir",
+  "width": 16,
+  "arm": "manual",
+  "cfg": "cfg_stbv_noincr",
+  "control": null,
+  "directory": "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/fir-16-r0/ours/cfg_stbv_noincr",
+  "yosys": {
+    "status": "EXIT",
+    "seconds": 0.06116604246199131,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys",
+      "-Q",
+      "-T",
+      "-s",
+      "model.ys"
+    ],
+    "started": true,
+    "log": "yosys.log"
+  },
+  "model_sha256": "2f2f56c102b8dbeb5a624b064ccd78ae24f67728762d501c837dd0926a926464",
+  "bmc8": {
+    "status": "PASS",
+    "seconds": 7.604216916486621,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "--dump-vcd",
+      "counterexample.vcd",
+      "model.smt2"
+    ],
+    "steps": {
+      "0": 0.07152049988508224,
+      "1": 0.07901145797222853,
+      "2": 0.08605154138058424,
+      "3": 0.09334341622889042,
+      "4": 0.17949458304792643,
+      "5": 1.2168737081810832,
+      "6": 2.5889196256175637,
+      "7": 4.890786041505635
+    },
+    "step_log_sha256": "2b02262abf9f51b9ec8fb3a57504af55ddcd11c486c6b3bef2404249ee10f876",
+    "returncode": 0,
+    "total_seconds": 7.665382958948612
+  },
+  "bmc5": {
+    "status": "PASS",
+    "total_seconds": 1.2780397506430745,
+    "prefix_of_bmc8": true
+  },
+  "induction": {
+    "status": "PASS",
+    "seconds": 0.20714604202657938,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "-i",
+      "--dump-vcd",
+      "induction.vcd",
+      "model.smt2"
+    ],
+    "started": true,
+    "log": "induction.log",
+    "total_seconds": 0.2683120844885707
+  }
+}

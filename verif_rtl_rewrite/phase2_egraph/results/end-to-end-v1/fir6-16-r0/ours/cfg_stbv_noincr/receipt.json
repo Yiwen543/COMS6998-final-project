@@ -1,0 +1,82 @@
+{
+  "case": "fir6",
+  "width": 16,
+  "arm": "manual",
+  "cfg": "cfg_stbv_noincr",
+  "control": null,
+  "directory": "/Users/yiwenchen/Desktop/COMS6998/ai_for_chip_design_project/COMS6998-final-project/build/worktrees/m4-verif-rtl-rewrite/verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/fir6-16-r0/ours/cfg_stbv_noincr",
+  "yosys": {
+    "status": "EXIT",
+    "seconds": 0.017707250081002712,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys",
+      "-Q",
+      "-T",
+      "-s",
+      "model.ys"
+    ],
+    "started": true,
+    "log": "yosys.log"
+  },
+  "model_sha256": "2b5f1f95cc298dee3609561123d940302de105b62aa094fb0b119a590d4c91bb",
+  "bmc8": {
+    "status": "PASS",
+    "seconds": 4.099740125238895,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "--dump-vcd",
+      "counterexample.vcd",
+      "model.smt2"
+    ],
+    "steps": {
+      "0": 0.055360584519803524,
+      "1": 0.06379775051027536,
+      "2": 0.08191391732543707,
+      "3": 0.11356362514197826,
+      "4": 0.2863948345184326,
+      "5": 1.108679249882698,
+      "6": 1.7426544595509768,
+      "7": 2.796525167301297
+    },
+    "step_log_sha256": "02155c1ad2ef7722a383a27ee67e0c985a3c17ebbbe07c7a186aa51432ef220b",
+    "returncode": 0,
+    "total_seconds": 4.117447375319898
+  },
+  "bmc5": {
+    "status": "PASS",
+    "total_seconds": 1.1263864999637008,
+    "prefix_of_bmc8": true
+  },
+  "induction": {
+    "status": "PASS",
+    "seconds": 0.8444479582831264,
+    "returncode": 0,
+    "command": [
+      "/opt/homebrew/bin/yosys-smtbmc",
+      "-s",
+      "z3",
+      "-t",
+      "8",
+      "--noprogress",
+      "--logic",
+      "QF_BV",
+      "--noincr",
+      "-i",
+      "--dump-vcd",
+      "induction.vcd",
+      "model.smt2"
+    ],
+    "started": true,
+    "log": "induction.log",
+    "total_seconds": 0.8621552083641291
+  }
+}
