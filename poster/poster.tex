@@ -1,0 +1,212 @@
+% COMS 6998 (Fall 2026) Group B5 Final Academic Conference Poster
+% Official Size: 36in (width) x 48in (length) Portrait (91.44cm x 121.92cm), IEEE Times Roman style
+% Compile on Overleaf or TeX Live with: pdflatex poster.tex
+\documentclass[final]{beamer}
+\usepackage[size=custom,width=91.44,height=121.92,scale=1.16]{beamerposter}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ColumbiaNavy}{HTML}{0F2342}
+\definecolor{ColumbiaBlue}{HTML}{6CACE4}
+\definecolor{BlockHdr}{HTML}{13294B}
+\definecolor{CanvasBg}{HTML}{EDF1F6}
+\definecolor{CalloutBg}{HTML}{F2F7FD}
+\definecolor{WarnBg}{HTML}{FDF7F3}
+\definecolor{WarnBorder}{HTML}{B84A39}
+\definecolor{DarkText}{HTML}{18222D}
+
+\setbeamercolor{background canvas}{bg=CanvasBg}
+\setbeamercolor{block title}{bg=BlockHdr,fg=white}
+\setbeamercolor{block body}{bg=white,fg=DarkText}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{ColumbiaNavy}$\blacktriangleright$}
+
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  rulecolor=\color{gray!45},
+  backgroundcolor=\color{gray!6}
+}
+
+\begin{document}
+\begin{frame}[t]
+
+% ==================== TOP HEADER BANNER ====================
+\noindent\colorbox{ColumbiaNavy}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep}{%
+    \vspace{0.6cm}
+    \hspace{0.8cm}%
+    \begin{minipage}[c]{0.76\textwidth}
+      {\color{white}\bfseries\Huge Proof-Carrying Word-Level E-Graph Rewriting for Formal RTL Verification}\\[0.35cm]
+      {\color{ColumbiaBlue!45!white}\LARGE From Control-Plane Raw Ceilings to Unbounded Datapath Proofs via Certified Nonlinear Predicate Elimination}\\[0.45cm]
+      {\color{white}\Large\bfseries Chiyu Chen (cc5583) \quad$\cdot$\quad Mingyuan Zheng (mz3143) \quad$\cdot$\quad Yiwen Chen (yc4653)}\quad
+      {\color{ColumbiaBlue!35!white}\large Dept.\ of Computer Science, Columbia University $\mid$ COMS 6998: AI-Native Computing (Fall 2026, Group B5)}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.20\textwidth}
+      \raggedleft\color{white}
+      {\Large\bfseries COLUMBIA UNIVERSITY}\\[0.15cm]
+      {\large\color{ColumbiaBlue} COMS 6998 $\cdot$ Research Poster}\\[0.15cm]
+      {\ttfamily\normalsize M4 Engine: 11698f2fe\\RTL Rewriter: 9b40775ca\\Yosys 0.70+ $\cdot$ Z3 5.1.0 $\cdot$ egg 0.11}
+    \end{minipage}%
+    \hspace{0.8cm}
+    \vspace{0.6cm}
+  }%
+}\\[-0.15cm]
+{\color{ColumbiaBlue}\rule{\textwidth}{4pt}}
+
+\vspace{0.5cm}
+
+% ==================== 3-COLUMN BODY ====================
+\begin{columns}[t,totalwidth=0.98\textwidth]
+
+% -------------------- COLUMN 1 --------------------
+\begin{column}{0.318\textwidth}
+
+\begin{block}{1. Motivation \& Empirical Diagnosis Across M1--M4}
+Across four milestones evaluating E-graph reasoning for hardware verification (264 archived monitor-revision obligations, 18,160 simulation snapshots, and 18 live \texttt{gpt-6.1-sol} trials), we observed a sharp structural divide:
+\begin{itemize}
+  \item \textbf{Control-Plane Ceiling (M1--M4):} On small control-centric IPs (Arbiter, Controller, SPI, I$^2$C, 16$\times$16 FIFO, Frame), \texttt{QF\_BV} SMT discharges equivalence in \textbf{60--350\,ms}, UNSAT-core minimization matches E-graph query counts, and unaided \texttt{gpt-6.1-sol} qualifies \textbf{6/6} revisions on attempt 1.
+  \item \textbf{Datapath Bit-Blasting Wall:} When synthesizable RTL embeds 16--32-bit multipliers (\texttt{\$mul}), symmetric FIR taps, modular ring addressing, or quadratically gated FSM predicates, \texttt{yosys-smtbmc} times out (\textbf{$>$\,12\,s}) on both BMC and $k$-induction.
+\end{itemize}
+\vspace{0.2cm}
+\colorbox{CalloutBg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{Research Question:} Can word-level E-graph analysis automatically rewrite synthesizable RTL $D_{\mathrm{raw}}$ into a strictly cycle-accurate, independently certified surrogate $D_{\mathrm{verif}}$ that unlocks fast \emph{unbounded} formal verification where classical synthesis and global equivalence checking time out?}}
+\end{block}
+
+\vspace{0.4cm}
+
+\begin{block}{2. Academic Background \& The Formal Trust Gap}
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Prior Thread} & \textbf{Target} & \textbf{Gap for Formal RTL Verification} \\
+\midrule
+\textbf{PPA E-Graphs} (ROVER, ASPEN, e-boost) & Silicon area \& delay & Cost targets gates rather than SMT clause complexity; emits no standalone proof certificate. \\
+\textbf{Word-Level EC} (Coward'23, Colored) & Fixed miter $D_1 \equiv D_2$ & Discharges one miter rather than emitting cycle-locked surrogates $D_{\mathrm{verif}}$ for properties $P$. \\
+\textbf{Classical Synthesis} (Yosys \texttt{opt} + ABC) & Cell folding \& AIGs & Lowers constant products, but cannot factor variable \texttt{\$mul} or cancel modular ring units. \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.25cm}
+\colorbox{WarnBg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{The Formal Trust Gap:} Verifying $D_{\mathrm{verif}} \models P$ requires proving $D_{\mathrm{raw}} \equiv_{\mathrm{cycle}} D_{\mathrm{verif}}$. Yet on wide arithmetic RTL, \textbf{a global miter ($D_{\mathrm{raw}} \equiv D_{\mathrm{verif}}$) times out under the same bit-blasting wall}, requiring local exact-width SMT proof decomposition isolated from E-graph search.}}
+\end{block}
+
+\vspace{0.4cm}
+
+\begin{block}{3. Methodology: Verification-Aware Proof-Carrying Rewriting}
+\textbf{3.1 Cycle-Locked State-Cut Invariant (Zero Retiming).} Locking port ABI, positive clock edge, synchronous reset $\mathcal{R}$, and state vector $S=(r_1,\dots,r_m)$, we rewrite only combinational cones $\delta_i(S,I), \lambda_j(S,I) \in \mathbb{BV}_w$:
+\[
+\forall i:\; \mathcal{R}\Rightarrow(\delta_i^{\mathrm{raw}}=0\land\delta_i^{\mathrm{verif}}=0),\quad \delta_i^{\mathrm{raw}}(S,I)=\delta_i^{\mathrm{verif}}(S,I),\quad \forall j:\;\lambda_j^{\mathrm{raw}}=\lambda_j^{\mathrm{verif}}
+\]
+inductively transferring $D_{\mathrm{verif}} \models P \implies D_{\mathrm{raw}} \models P$ over post-reset 2-state traces.
+
+\vspace{0.2cm}
+\textbf{3.2 Shared-DAG Verification Cost \& Guarded Proof Schemas.} Extraction minimizes deduplicated DAG cost $c(\texttt{mul}_w)=16+w^2$ vs.\ $c(\texttt{op}_w)=1+w$:
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+\textbf{Rule Family} & \textbf{Side Guard} & \textbf{Local CLI Proof Schema (Why SOM Fails)} \\
+\midrule
+Carry Pre-Add & $W{+}1 < 2W{+}1$ & Lifts \texttt{se(se(x)+se(y))} before ring factoring. \\
+Odd Ring Unit & $\mathrm{lsb}(s)=1$ & $W$ LSB lemmas prove $s(x-y)\equiv 0 \Leftrightarrow x=y$. \\
+Bit-Prefix Order & $K \ge W_g+W_x$ & $W$-step shift-add prefix induction avoids \texttt{mul} blasting. \\
+\bottomrule
+\end{tabularx}
+\end{block}
+
+\end{column}
+
+% -------------------- COLUMN 2 --------------------
+\begin{column}{0.318\textwidth}
+
+\begin{block}{4. End-to-End Implementation \& M4 Soundness Engine}
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_architecture.pdf}
+\raggedright\footnotesize \textbf{Figure 1:} Partitioned proof-carrying RTL rewriting pipeline. Speculative \texttt{egg} plans carry zero trust; emission and verification require local exact-width Z3 certification and out-of-process replay.\normalsize
+
+\vspace{0.25cm}
+\begin{itemize}
+  \item \textbf{RTLIL Frontend \& Emitter (\texttt{rtl\_ir.py}):} Extracts signedness and \texttt{\$dff} cuts via Yosys JSON (zero module hardcoding); emits synthesizable \texttt{D\_verif.sv} with shared wires.
+  \item \textbf{Demand-Driven Proof Engine (\texttt{11698f2fe}):} Certifying only used proof edges cuts cold typed SMT checks \textbf{399 $\to$ 2 ($-$99.5\%)} on \texttt{portfolio-09} and fact checks \textbf{476 $\to$ 26 ($-$94.5\%)} on the 224-request matrix.
+  \item \textbf{Persistent Rust Worker:} Eliminates per-process \texttt{quanta} TSC calibration ($\sim$200\,ms), cutting 33-call matrix runtime \textbf{7,381.9 $\to$ 831.7\,ms (8.88$\times$)} with byte-identical stores.
+  \item \textbf{Specificity \& Concise Live LLM:} Interval-intersection selection cuts reproofs \textbf{5 $\to$ 1}; concise localized feedback reduces live \texttt{gpt-6.1-sol} prompt bloat from \textbf{+199.5\% $\to$ +1.72\%}.
+\end{itemize}
+\end{block}
+
+\vspace{0.4cm}
+
+\begin{block}{5. Gated Negative-Result Retention \& Four-Regime Taxonomy}
+Pre-registered gates in \textbf{Phase 1} (2/5 passed $\to$ \textbf{NO-GO}) and \textbf{Phase 1.5} (implementation-independent properties + dual-encoding baseline portfolio \texttt{cfg\_default} vs.\ \texttt{cfg\_stbv\_noincr}; 1/5 passed 5-state prefix $\to$ \textbf{NO-GO}) isolated four empirical verification regimes:
+
+\vspace{0.2cm}
+\begin{tabularx}{\linewidth}{@{}l l l X@{}}
+\toprule
+\textbf{Regime} & \textbf{Workloads} & \textbf{Best Baseline} & \textbf{Verdict \& Mechanism} \\
+\midrule
+I. Control RTL & SPI, I$^2$C, FIFO, Frame & \texttt{QF\_BV} 60--350\,ms & Raw ceiling; LLM 6/6 Pass@1. \\
+II. Const.\ Mul & MCM ($\times$3,7,21) & Yosys ABC: \textbf{1.193\,s} & Classical gate synthesis suffices. \\
+III. Polynomials & $(a{+}b)(a{-}b)$, 3-mul & Global-EC 0.10--0.49\,s & \textbf{Negative:} remaining \texttt{\$mul} still TOs. \\
+\textbf{IV. Nonlinear Removal} & \texttt{alias}, \texttt{fir}, \textbf{holdout \texttt{fir6}}, \texttt{scale}, \texttt{energy} & All 4 arms \textbf{TO} ($>$12\,s); SOM \textbf{0/5} & \textbf{Breakthrough:} \textbf{15/15} W32 unbounded proofs closed. \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.25cm}
+\colorbox{CalloutBg}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{De-Biasing Takeaway:} Yosys's default uninterpreted-state export caused false timeouts on saturating MAC (\texttt{TO $\to$ 0.556\,s} under \texttt{-stbv --noincr}). Phase 2 credits every baseline with the faster of both encodings on non-isomorphic invariants.}}
+\end{block}
+
+\end{column}
+
+% -------------------- COLUMN 3 --------------------
+\begin{column}{0.318\textwidth}
+
+\begin{block}{6. End-to-End Formal Verification Results \& Latency Breakdown}
+Apple Silicon macOS (Yosys 0.70+, Z3 5.1.0, Verilator 5.050, Icarus 12.0; 250 config trials; 3 interleaved W32 repeats, median). \textbf{Ours} charges full end-to-end wall time including certification and out-of-process replay:
+
+\vspace{0.15cm}
+\begin{tabularx}{\linewidth}{@{}l c c c r r r r@{}}
+\toprule
+\textbf{W32} & \texttt{\$mul} & \textbf{4 Baselines} & \textbf{Base Unbd} & \textbf{Ours BMC8} & \textbf{Ours Unbd} & \textbf{Pure BMC} & \textbf{Speedup} \\
+\midrule
+\texttt{alias} & 2$\to$0 & TO/TO/TO/TO & 0/3 & \textbf{0.602\,s} & \textbf{0.665\,s} [3/3] & 0.074\,s & $\ge$\textbf{19.95$\times$} \\
+\texttt{fir} & 4$\to$2 & TO/TO/TO/TO & 0/3 & \textbf{1.151\,s} & \textbf{1.326\,s} [3/3] & 0.798\,s & $\ge$\textbf{10.42$\times$} \\
+\texttt{fir6} [Hold] & 6$\to$3 & TO/TO/TO/TO & 0/3 & \textbf{2.100\,s} & \textbf{2.461\,s} [3/3] & 1.706\,s & $\ge$\textbf{5.71$\times$} \\
+\texttt{scale\_cmp} & 2$\to$0 & TO/TO/TO/TO & 0/3 & 18.702\,s & \textbf{18.767\,s} [3/3] & 0.096\,s & 0.64$\times$* \\
+\texttt{energy\_elim} & 2$\to$0 & TO/TO/TO/TO & 0/3 & 32.979\,s & \textbf{33.045\,s} [3/3] & 0.093\,s & 0.36$\times$* \\
+\bottomrule
+\end{tabularx}
+
+\vspace{0.2cm}
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_results.pdf}
+\raggedright\footnotesize *On \texttt{scale\_cmp}/\texttt{energy\_elim}, \texttt{egg} takes \textbf{1\,ms} and \texttt{SMTBMC} takes \textbf{0.09\,s}; 99.4\% of wall time discharges bit-prefix order VCs \emph{twice} (Certify + standalone Replay), amortizing to $<$\,0.10\,s across additional properties. SOM-only is incomplete on \textbf{5/5} W32 families.\normalsize
+\end{block}
+
+\vspace{0.4cm}
+
+\begin{block}{7. Independent Soundness Audit, Limitations \& References}
+\begin{itemize}
+  \item \textbf{4,974 Replayed CLI VCs:} 25 generated designs passed fresh Yosys re-elaboration and Z3 CLI replay (\textbf{4,839} local + \textbf{135} endpoint VCs, 100\% \texttt{UNSAT}, 0 \texttt{(assert false)} shortcuts); 15 modules passed Verilator lint, 3,960 Icarus cycles, 30/30 covers, and 30/30 \texttt{MUTATE=1} checks.
+  \item \textbf{10/10 Directed Negatives Rejected:} Uncertified edge, truncated pre-add, signed/unsigned mix, even stride, zero/wrapped scale, signed square, clock/register/reset tampering.
+  \item \textbf{Scope:} Post-reset \textbf{2-state} cycle equivalence (no 4-state \texttt{X/Z} or retiming); domain-scoped structural rules + greedy shared-DAG extraction; Z3 5.1.0 only.
+\end{itemize}
+\footnotesize
+[1] S. Coward et al., \emph{FMCAD}, 2023. \quad
+[2] M. Willsey et al., \texttt{egg}, \emph{POPL}, 2021. \quad
+[3] S. Coward et al., ROVER, \emph{IEEE TCAD}, 2024. \quad
+[4] ASPEN, 2025. \quad
+[5] e-boost, \emph{ICCAD}, 2025. \quad
+[6] E. Singher, S. Itzhaky, Colored E-Graphs, 2023.
+\end{block}
+
+\end{column}
+
+\end{columns}
+\end{frame}
+\end{document}

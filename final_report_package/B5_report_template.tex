@@ -1,0 +1,320 @@
+% COMS 6998: AI-Native Computing (Fall 2026) -- Final Paper Template & Pre-Filled Tables (Team B5)
+% Target length: 8 to 10 pages, EXCLUDING References and the Artifact Appendix (<= 2 pages).
+% Compile with pdflatex B5_report_template.tex (uses instructor-supplied IEEEtran.cls in this folder).
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+\title{Proof-Carrying Word-Level E-Graph Rewriting for Formal RTL Verification:\\
+From Control-Plane Ceilings to Unbounded Datapath Proofs}
+
+\author{\IEEEauthorblockN{Chiyu Chen (cc5583), Mingyuan Zheng (mz3143), Yiwen Chen (yc4653)}
+\IEEEauthorblockA{Department of Computer Science, Columbia University\\
+COMS 6998: AI-Native Computing $\mid$ Fall 2026\\
+Final Paper (Group B5) $\mid$ Due December 18, 2026, 11:59 PM ET}}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\pagestyle{plain}
+
+\begin{abstract}
+Formal verification of synthesizable Register-Transfer Level (RTL) designs frequently stalls on wide arithmetic datapaths because bit-blasting word-level multipliers destroys algebraic structure. Conversely, our systematic evaluation across 264 monitor-revision tasks and 24 live LLM trials shows that on small control-plane RTL, direct bit-vector SMT (60--350\,ms) and unaided LLMs (6/6 first-attempt qualification) already reach a practical ceiling. We ask: \emph{when and how can word-level E-graph rewriting accelerate formal RTL property verification without trusting speculative search or relying on global equivalence checks that time out on the same arithmetic?} We present a cycle-locked, proof-carrying word-level RTL rewriting framework that pairs an untrusted persistent Rust \texttt{egg} planner (8.88$\times$ faster via amortized timer calibration; $-$94.5\% to $-$99.5\% fewer cold SMT checks via demand-driven certification) with exact-width local Z3 proof decomposition and out-of-process Yosys/Z3 CLI replay. Across five 32-bit datapath families under a dual-encoding Yosys/Z3 baseline portfolio (12\,s cap), all four classical baselines close 0/15 unbounded proofs, whereas our automated pipeline closes 15/15 unbounded proofs---reducing \texttt{alias}, \texttt{fir}, and a held-out 6-tap \texttt{fir6} to 0.60--2.46\,s ($\ge$5.71$\times$--19.95$\times$). Speedups require eliminating active-cone nonlinearity rather than merely reducing multiplier count, and guarantees are scoped to post-reset two-state semantics.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction}
+% Writing guide (~1.1 pages):
+% 1. Context & problem: simulation monitors vs formal BMC / k-induction (yosys-smtbmc) on RTL.
+% 2. Gap: (a) control-plane raw ceiling observed in M1-M4 (11/12 tie in M2; 6/6 Pass@1 in M4);
+%    (b) PPA-oriented E-graphs (ROVER, ASPEN) target silicon area without formal proof certificates;
+%    (c) The Formal Trust Gap: rewriting D_raw -> D_verif requires proving D_raw === D_verif,
+%        but global equivalence checking bit-blasts and times out on the exact same multipliers.
+% 3. Research question & falsifiable claim.
+% 4. Approach & headline numbers + 3 bulleted contributions.
+
+\textit{[Draft prose here following FINAL\_REPORT\_HANDOFF.md Section 2-I.]}
+
+Our main contributions are:
+\begin{itemize}
+  \item \textbf{Empirical Four-Regime Characterization:} Across 264 control-plane obligations, 24 live \texttt{gpt-6.1-sol} calls, and over 400 datapath formal runs governed by pre-registered \texttt{NO-GO} gates, we isolate where E-graphs hit ceilings (control logic, constant products, area-only polynomial rewrites) versus where they unlock unbounded formal verification (nonlinear predicate removal and zero-factor exposure).
+  \item \textbf{Low-Overhead Proof-Carrying Engine and RTL Rewriter:} We build a strictly partitioned system combining an untrusted persistent Rust \texttt{egg} worker (8.88$\times$ wall-time speedup), demand-driven exact-width Z3 obligation certification ($-$94.5\% to $-$99.5\% cold checks), local bit-prefix order and modular unit proof schemas, cycle-locked Verilog emission, and out-of-process CLI replay.
+  \item \textbf{De-Biased End-to-End Evaluation with Held-Out Transfer:} Evaluated against four dual-encoding Yosys/Z3 baselines on non-isomorphic invariants, our automated pipeline closes 15/15 32-bit unbounded proofs (versus 0/15 across all baselines), transfers without rule tuning to an unseen 6-tap FIR holdout (2.461\,s) and a 16$\times$16 FIFO holdout, and rejects 10/10 directed soundness negatives.
+\end{itemize}
+
+% ============================================================================
+\section{Background and Motivation}
+% Writing guide (~1.2 pages):
+% 1. Equality saturation (egg) and word-level bit-vector semantics vs CNF bit-blasting of W x W multipliers.
+% 2. Motivating evidence from M1-M3: Controller B/C tie (11/12 fault types, +8.29% tokens),
+%    FIFO test3 cold Z3 check (4.48 ms) vs ~200 ms Rust subprocess overhead, M3 portfolio-09
+%    399/410 eager cold checks, and M3 +199.5% live prompt token bloat.
+% 3. Two formal benchmarking pitfalls exposed in Phases 1 & 1.5: isomorphic reference-monitor bias
+%    and Yosys default uninterpreted-state false timeouts (satmac TO -> 0.556 s under -stbv --noincr).
+
+\textit{[Draft prose here following FINAL\_REPORT\_HANDOFF.md Section 2-II.]}
+
+% ============================================================================
+\section{Approach}
+
+\subsection{Overview}
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig1_architecture.pdf}
+\caption{Partitioned proof-carrying word-level RTL rewriting architecture. Speculative candidate plans from the persistent Rust \texttt{egg} worker carry zero soundness trust; synthesizable Verilog emission and downstream \texttt{yosys-smtbmc} verification are gated by exact-width local Z3 obligation certification and fresh out-of-process Yosys re-elaboration and Z3 CLI replay.}
+\label{fig:architecture}
+\end{figure*}
+
+\textit{[Walk through Fig.~\ref{fig:architecture} using 32-bit \texttt{alias} as the running example.]}
+
+\subsection{Cycle-Locked State-Cut Invariant and Shared-DAG Cost}
+Locking port ABI, positive clock edge, synchronous reset $\mathcal{R}$, and state register vector $S=(r_1,\dots,r_m)$ without sequential retiming, we lift combinational next-state cones $\delta_i(S,I)$ and outputs $\lambda_j(S,I)$ into typed bit-vector terms in $\mathbb{BV}_w$. Certifying at every cut:
+\begin{align}
+\forall i \in [1,m]:\quad & \mathcal{R} \Rightarrow \big(\delta_i^{\mathrm{raw}}(S,I)=0 \land \delta_i^{\mathrm{verif}}(S,I)=0\big), \\
+\forall i \in [1,m]:\quad & \delta_i^{\mathrm{raw}}(S,I) = \delta_i^{\mathrm{verif}}(S,I), \\
+\forall j:\quad & \lambda_j^{\mathrm{raw}}(S,I) = \lambda_j^{\mathrm{verif}}(S,I),
+\end{align}
+establishes post-reset two-state trace equivalence $D_{\mathrm{raw}} \equiv_{\mathrm{cycle}} D_{\mathrm{verif}}$ by induction on cycle count, transferring any bounded or unbounded safety proof $D_{\mathrm{verif}} \models P \implies D_{\mathrm{raw}} \models P$.
+
+To suppress bit-blasting complexity while preserving shared fanout across bundled roots $\mathcal{B}$, extraction minimizes deduplicated DAG operator weight:
+\begin{equation}
+c(\texttt{mul}_w) = 16 + w^2, \quad c(\texttt{op}_w) = 1 + w \; (\texttt{op}\neq\texttt{mul}), \quad C_{\mathrm{DAG}}(\mathcal{B}) = \sum_{u \in \mathrm{unique}(\mathcal{B})} c(u).
+\end{equation}
+
+\subsection{Demand-Driven Local Exact-Width Proof Schemas}
+\textit{[Detail planner/authority isolation, CEGAR SAT-premise pruning, carry-preserving signed lift ($W{+}1 < 2W{+}1$), $W$ least-set-bit lemmas for odd ring units in $\mathbb{Z}_{2^W}$, $W$-step bit-prefix multiplication order induction with checked inverse abstraction, and per-variable interval-intersection specificity selection.]}
+
+\subsection{Implementation}
+\textit{[Detail Yosys 0.70+post RTLIL JSON frontend \texttt{rtl\_ir.py}, persistent stdio Rust \texttt{egg 0.11.0} worker eliminating per-process \texttt{quanta} TSC calibration, Z3 5.1.0 \texttt{QF\_BV} batch certifier forbidding literal \texttt{(assert false)}, shared-wire Verilog emitter, and out-of-process \texttt{replay\_checker.py}.]}
+
+% ============================================================================
+\section{Experimental Methodology}
+% Cover Workloads (including fir6 and fifo16x16 holdouts), Baselines (dual-encoding portfolio
+% cfg_default + cfg_stbv_noincr; ordinary_lazy_triage/mincore; smt_subscope; SOM-only),
+% Metrics, Platform, Runs & Statistics (3x W32 repeats, 5x M4 repeats, median/IQR, 12s cap).
+
+\textit{[Draft methodology details following FINAL\_REPORT\_HANDOFF.md Section 2-IV.]}
+
+\begin{table}[!t]
+\caption{Resource Budgets Used for the Reported Results.}
+\label{tab:resources}
+\centering
+\begin{tabularx}{\columnwidth}{@{}l X@{}}
+\toprule
+\textbf{Resource} & \textbf{Budget and Measured Usage} \\
+\midrule
+Compute (CPU hours) & Apple Silicon arm64 host (macOS 26.6.2, CPU-only; 0 GPU hours) + 1 Linux x86\_64 cross-check host in M3; $<$\,2.5 active CPU-hours total across all M4 and Phase 1--2 suites. \\
+API calls and tokens & \texttt{gpt-6.1-sol}/low: M2 Controller retest (6 calls, 257,578 tokens, $\le\$$1.5694); M3 pilot (9 calls, 18,087 tokens); M4 Stage 3 concise live comparison (18 calls, 0 retries, 17,666 tokens, $\$5.00$ hard cap, settled upper $\$0.1228$). Phases 1--2 RTL rewriting: 0 API calls ($\$0.00$). \\
+Simulation / EDA runs & Yosys 0.70+post, \texttt{yosys-smtbmc}, Z3 5.1.0, Verilator 5.050, Icarus 12.0: 75 Phase 1 + 225+ Phase 1.5 + 250 Phase 2 portfolio config trials (500 mode receipts), 25 standalone CLI proof replays (4,974 VCs), 90+ Verilator lints, 11,880+ Icarus cycles, and $>$7,500 M4 offline solver/worker evaluations. \\
+Wall-clock time & M4 offline suite (5 repeats + audits): $\sim$2.5\,min; M4 Stage 3 live: 66.7\,s; Phase 1 screen: $\sim$12\,min; Phase 1.5 screen + 3$\times$ confirmations: $\sim$28\,min; Phase 2 full end-to-end suite: $\sim$55\,min. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+\section{Evaluation}
+
+\begin{table*}[!t]
+\caption{Four-Regime Empirical Taxonomy Established via Pre-Registered Phase 1 (2/5, \texttt{NO-GO}) and Phase 1.5 De-Biased Dual-Encoding Gates (1/5, \texttt{NO-GO}).}
+\label{tab:regimes}
+\centering
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+\toprule
+\textbf{Empirical Regime} & \textbf{Evaluated Workloads} & \textbf{Strongest Classical Baseline} & \textbf{Verification Outcome and Mechanistic Diagnosis} \\
+\midrule
+I. Small Control-Plane RTL (M1--M4) & Arbiter, Controller, SPI, I$^2$C, 16$\times$16 FIFO, Frame (264 offline + 24 live) & Direct \texttt{QF\_BV}: 60--350\,ms; \texttt{ordinary\_lazy} matches query counts & \textbf{Raw Ceiling:} M2 tied at 11/12 fault types; M4 live \texttt{gpt-6.1-sol} passed 6/6 on attempt 1 across Raw, Ordinary, and Egg. \\
+II. Constant-Product Datapaths (Phase 1) & 16/24/32-bit Pipelined MCM ($\times 3, \times 7, \times 21$) & Yosys \texttt{alumacc + techmap + abc}: 0.343 / 0.467 / \textbf{1.193\,s} (W32 Raw: 5.157\,s) & \textbf{Classical Gate Synthesis Suffices:} Constant multiplication lowers cleanly to gate-level AIGs without E-graph search. \\
+III. Still-Nonlinear Polynomials (Phase 1.5) & $(a{+}b)(a{-}b)$, Gauss 3-mul complex, $(a{-}b)g$, Horner cubic (de-biased specs) & Global-EC: \textbf{0.102--0.486\,s}; Z3 \texttt{som=True} closes all W32 state cuts & \textbf{Key Negative Finding:} Reducing \texttt{\$mul} count while retaining wide nonlinear products in the active cone still times out ($>$12\,s) in BMC-8. \\
+IV. Nonlinear Removal \& Zero-Factor Exposure (Phase 2) & \texttt{alias}, \texttt{fir}, \textbf{held-out \texttt{fir6}}, \texttt{scale\_cmp}, \texttt{energy\_elim} (16/24/32-bit) & All 4 dual-encoding baselines \textbf{TIMEOUT} ($>$12\,s); exact-cut SOM \textbf{0/5} & \textbf{Automated Breakthrough:} Closes \textbf{15/15} W32 unbounded proofs (0.602--2.461\,s on \texttt{alias}/\texttt{fir}/\texttt{fir6}; 4,974 replayed CLI VCs). \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[!t]
+\caption{32-Bit End-to-End Formal Verification Results (3 Serial Interleaved Repeats, Median / IQR in Seconds). Baselines Take the Fastest Pass Across \texttt{cfg\_default} and \texttt{cfg\_stbv\_noincr} (12\,s Cap Each). \textbf{Ours} Charges Complete End-to-End Wall Time Including Frontend, Worker, \texttt{egg}, Certification, Out-of-Process Replay, Emission, Yosys, and \texttt{yosys-smtbmc}.}
+\label{tab:w32-main}
+\centering
+\begin{tabular}{@{}l c c c c r r r r c@{}}
+\toprule
+\textbf{W32 Workload} & \texttt{\$mul} & \textbf{Raw / Word / ABC / EC (BMC-8)} & \textbf{Base.\ Unbd.} & \textbf{Ours Unbd.} & \textbf{Ours BMC-8 (s)} & \textbf{Ours Closed Unbd.\ (s)} & \textbf{Pure $D_{\mathrm{verif}}$ BMC-8} & \textbf{Conserv.\ Speedup} & \textbf{Exact-Cut SOM} \\
+\midrule
+\texttt{alias} (odd ring) & $2\to 0$ & TO / TO / TO / TO & 0/3 & \textbf{3/3} & \textbf{0.602} (0.106) & \textbf{0.665} (0.106) & 0.074\,s & $\ge$\textbf{19.95$\times$} & Incomp.\ (2/4) \\
+\texttt{fir} (4-tap sym.) & $4\to 2$ & TO / TO / TO / TO & 0/3 & \textbf{3/3} & \textbf{1.151} (0.052) & \textbf{1.326} (0.052) & 0.798\,s & $\ge$\textbf{10.42$\times$} & Incomp.\ (5/7) \\
+\texttt{fir6} \textbf{[Holdout]} & $6\to 3$ & TO / TO / TO / TO & 0/3 & \textbf{3/3} & \textbf{2.100} (0.030) & \textbf{2.461} (0.027) & 1.706\,s & $\ge$\textbf{5.71$\times$} & Incomp.\ (5/8) \\
+\texttt{scale\_cmp} & $2\to 0$ & TO / TO / TO / TO & 0/3 & \textbf{3/3} & 18.702 (0.079) & \textbf{18.767} (0.080) & 0.096\,s & 0.64$\times$* & Incomp.\ (2/4) \\
+\texttt{energy\_elim} & $2\to 0$ & TO / TO / TO / TO & 0/3 & \textbf{3/3} & 32.979 (0.045) & \textbf{33.045} (0.044) & 0.093\,s & 0.36$\times$* & Incomp.\ (2/4) \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig2_results.pdf}
+\caption{(a) W32 BMC-8 latency (3 rotated serial repeats, median) against the 12\,s dual-encoding baseline timeout cap across five datapath families; (b) 16/24/32-bit end-to-end BMC-8 scaling; (c) M4 proof-carrying engine ablations (5 interleaved repeats on \texttt{portfolio-09} and 224-request \texttt{matrix}, plus 18 live \texttt{gpt-6.1-sol} trials).}
+\label{fig:results}
+\end{figure*}
+
+\subsection{Main Results}
+\textit{[Discuss Tables~\ref{tab:regimes} and \ref{tab:w32-main} and Fig.~\ref{fig:results}(a).]}
+
+\subsection{Ablation Study}
+\begin{table}[!t]
+\caption{M4 Proof-Carrying Engine Ablations (5 Interleaved Offline Repeats, Median Wall Time; 18 Live \texttt{gpt-6.1-sol} Calls).}
+\label{tab:m4-ablations}
+\centering
+\begin{tabular}{@{}l l r r r@{}}
+\toprule
+\textbf{Ablation / Workload} & \textbf{Metric} & \textbf{M3 / Eager} & \textbf{M4 Egg} & \textbf{Ordinary-Lazy} \\
+\midrule
+Stage 0: \texttt{portfolio-09} & Cold \texttt{g1} checks & 399 & \textbf{2} ($-$99.5\%) & \textbf{2} ($-$99.5\%) \\
+Stage 0: \texttt{matrix} (224) & Fact checks & 476 & \textbf{26} ($-$94.5\%) & \textbf{24} ($-$95.0\%) \\
+Stage 1: \texttt{matrix} (33 calls) & Wall time (ms) & 7,381.9 & \textbf{831.7} (8.88$\times$) & 373.1 \\
+Stage 1: \texttt{fifo16x16} (8 calls) & Wall time (ms) & 1,838.0 & \textbf{397.4} (4.63$\times$) & 119.7 \\
+Stage 2: \texttt{S1..S4} migration & Reproofs / checks & 5 / 108 & \textbf{1 / 81} & \textbf{0 / 72} \\
+Stage 3: Live LLM (6 stages) & Total tokens & +199.5\%* & \textbf{5,930} (+1.72\%) & 5,906 (+1.30\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{[Discuss Table~\ref{tab:m4-ablations} (Stages 0--3), attributing cold-query reductions honestly to on-demand certification, isolating the $\sim$200.3\,ms \texttt{quanta} TSC calibration penalty, and discussing Phase 1.5 solver-encoding and Phase 2 SOM-only ablations.]}
+
+\subsection{Held-Out Evaluation}
+\textit{[Report transfer on both pre-registered holdouts: (1) unseen 6-tap signed symmetric FIR \texttt{fir6} (frozen SHA-256 prior to Step A, 6$\to$3 multipliers, 2.100\,s BMC-8, 2.461\,s closed unbounded proof); (2) P3-reserved 16-entry $\times$ 16-bit FIFO stall-monitor holdout (735$\to$39 checks, 16/16 oracle match, disclosing \texttt{F15} distributive solver-only fallback).]}
+
+\subsection{Sensitivity, Stage-by-Stage Overhead, and Soundness Audit}
+\begin{table}[!t]
+\caption{W32 BMC-8 End-to-End Latency Breakdown by Stage (Medians, Seconds).}
+\label{tab:stage-breakdown}
+\centering
+\begin{tabular}{@{}l r r r r r r@{}}
+\toprule
+\textbf{Family} & \textbf{Front.} & \textbf{\texttt{egg}} & \textbf{Certify} & \textbf{Replay} & \textbf{Yosys+BMC} & \textbf{Total} \\
+\midrule
+\texttt{alias} & 0.057 & 0.005 & 0.106 & 0.347 & 0.114 & \textbf{0.602} \\
+\texttt{fir} & 0.017 & 0.005 & 0.021 & 0.251 & 0.859 & \textbf{1.151} \\
+\texttt{fir6} [Hold] & 0.061 & 0.005 & 0.028 & 0.267 & 1.728 & \textbf{2.100} \\
+\texttt{scale\_cmp} & 0.054 & 0.005 & 8.972 & 9.571 & \textbf{0.134} & 18.702 \\
+\texttt{energy\_elim} & 0.040 & 0.005 & 16.436 & 16.329 & \textbf{0.131} & 32.979 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textit{[Analyze Table~\ref{tab:stage-breakdown} (99.4\% upfront bit-prefix VC certification + duplicate replay on \texttt{scale\_cmp}/\texttt{energy\_elim} vs.\ 0.09\,s amortized verification), width scaling Fig.~\ref{fig:results}(b), 4,839 local + 135 endpoint replayed Z3 CLI VCs, 3,960 Icarus cycles, and 10/10 rejected negative controls.]}
+
+% ============================================================================
+\section{Related Work}
+% Theme 1: PPA-Oriented RTL Datapath E-Graphs (ROVER, ASPEN, e-boost, SmoothE)
+% Theme 2: Word-Level Hardware Equivalence & Conditional E-Graphs (Coward FMCAD'23, BoolE DAC'25, Colored E-Graphs, egg)
+% Theme 3: Formal RTL Verification & Bit-Vector SMT Preprocessing (Yosys/SMTBMC, Z3 QF_BV)
+% Theme 4: LLMs for Hardware Verification (CVDP, ChipNeMo)
+
+\textit{[Draft themed comparisons following FINAL\_REPORT\_HANDOFF.md Section 2-VI.]}
+
+% ============================================================================
+\section{Discussion and Conclusion}
+\textbf{Limitations.} \textit{[Post-reset 2-state semantics vs 4-state X/Z; locked register map / no sequential retiming; domain-scoped structural rules + greedy shared-DAG extraction; default-first vs both-attempts portfolio on FIR; Z3 5.1.0 only (no Bitwuzla/commercial tools); live fifo16x16 cold-start branch disclosure.]}
+
+\textbf{Takeaways.} \textit{[Reducing arithmetic area does not imply faster formal verification; speedups require active-cone nonlinear elimination or zero-factor exposure paired with local exact-width proof certificates.]}
+
+\textbf{Conclusion.} \textit{[Summarize problem, proof-carrying rewriting pipeline, 15/15 W32 unbounded proofs, and future work on cached parameterized lemma libraries and Z3-gated LLM rule discovery.]}
+
+% ============================================================================
+\section*{Individual Contributions}
+\begin{itemize}
+  \item \textbf{Chiyu Chen (cc5583):} \textit{[Fill specific team member contributions to design, implementation, experiments, analysis, and writing.]}
+  \item \textbf{Mingyuan Zheng (mz3143):} \textit{[Fill specific team member contributions to design, implementation, experiments, analysis, and writing.]}
+  \item \textbf{Yiwen Chen (yc4653):} \textit{[Fill specific team member contributions to design, implementation, experiments, analysis, and writing.]}
+\end{itemize}
+
+\section*{AI Use Statement}
+We used AI coding and research assistants (Claude, OpenAI Codex / GPT, and Gemini) to assist with experiment automation scripts, Rust/Python proof-pipeline scaffolding, figure/poster layout scripts, and manuscript drafting. All experimental claims and transformations were verified through deterministic automated checks: fresh out-of-process Yosys RTLIL re-elaboration, standalone Z3 CLI replay of 4,974 unsimplified bit-vector obligations (explicitly forbidding literal \texttt{(assert false)} shortcuts), Verilator lint, 3,960-cycle Icarus Verilog differential simulations, SHA-256 archive integrity checks, and 10/10 directed negative controls. In live LLM experiments (\texttt{gpt-6.1-sol}), candidate responses never graded themselves and were evaluated exclusively against independent Z3 oracles.
+
+% ============================================================================
+\begin{thebibliography}{10}
+\bibitem{coward2023fmcad} S. Coward, E. Morini, B. Tan, T. Drane, and G. A. Constantinides, ``Datapath Verification via Word-Level E-Graph Rewriting,'' in \emph{Proc. FMCAD}, 2023.
+\bibitem{willsey2021egg} M. Willsey, C. Nandi, Y. R. Wang, O. Flatt, Z. Tatlock, and P. Panchekha, ``\texttt{egg}: Fast and Extensible Equality Saturation,'' \emph{Proc. ACM Program. Lang. (POPL)}, vol. 5, 2021.
+\bibitem{coward2024rover} S. Coward, G. A. Constantinides, and T. Drane, ``ROVER: RTL Optimization via Verified E-Graph Rewriting,'' \emph{IEEE Trans. Comput.-Aided Design Integr. Circuits Syst. (TCAD)}, 2024.
+\bibitem{aspen2025} ASPEN Authors, ``ASPEN: LLM-Guided E-Graph Rewriting for RTL Datapath Optimization,'' \emph{arXiv preprint}, 2025.
+\bibitem{eboost2025} e-boost Authors, ``e-boost: Boosted E-Graph Extraction with Adaptive Heuristics and Exact Solving,'' in \emph{Proc. ICCAD}, 2025.
+\bibitem{singher2023colored} E. Singher and S. Itzhaky, ``Colored E-Graph: Equality Reasoning with Conditions,'' \emph{arXiv:2305.19203}, 2023.
+\bibitem{boole2025} BoolE Authors, ``BoolE: Exact Symbolic Reasoning via Boolean Equality Saturation,'' in \emph{Proc. DAC}, 2025.
+\bibitem{cvdp2025} CVDP Authors, ``CVDP: Comprehensive Verilog Design Problems,'' \emph{arXiv:2506.14074}, 2025.
+\bibitem{chipnemo2023} M. Liu \emph{et al.}, ``ChipNeMo: Domain-Adapted LLMs for Chip Design,'' \emph{arXiv:2311.00176}, 2023.
+\end{thebibliography}
+
+% ============================================================================
+\clearpage
+\appendices
+\section*{Artifact Appendix}
+
+\subsection{Abstract}
+Our artifact contains the complete open-source implementation, synthesizable SystemVerilog benchmarks (including the hash-frozen 6-tap FIR holdout and 16$\times$16 FIFO holdout), persistent Rust \texttt{egg} workers, exact-width Z3 obligation generators, out-of-process proof-replay auditors, and raw JSON/CSV receipts reproducing Tables~\ref{tab:regimes}--\ref{tab:stage-breakdown} and Figs.~\ref{fig:architecture}--\ref{fig:results}. All offline experiments run deterministically on a standard CPU host without GPUs or paid API keys.
+
+\subsection{Artifact Checklist}
+\begin{table}[!h]
+\centering
+\begin{tabularx}{\columnwidth}{@{}l X@{}}
+\toprule
+\textbf{Item} & \textbf{Details} \\
+\midrule
+Code & \url{https://github.com/Yiwen543/COMS6998-final-project} (branch \texttt{p4}, commit \texttt{9b40775ca}; submitted archive \texttt{B5\_code.zip}). \\
+Hardware & Apple Silicon arm64 CPU host (macOS 26.6.2; 0 GPUs required; $\ge$8\,GB RAM). \\
+Software & Python 3.15.2, Z3 5.1.0 (CLI + Python bindings), Rust/Cargo 1.99.0 (\texttt{egg 0.11.0} locked), Yosys 0.70+post, \texttt{yosys-smtbmc}, Verilator 5.050, Icarus Verilog 12.0. \\
+Data \& models & Self-contained RTL benchmarks in \texttt{verif\_rtl\_rewrite/} and frozen M3/M4 monitor corpora in \texttt{results/milestone3/}. Optional live Stage 3 used OpenAI \texttt{gpt-6.1-sol}/low (archived receipts included). \\
+Metrics & Verification status (\texttt{PASS}/\texttt{FAIL}/\texttt{TIMEOUT}), closed unbounded proofs, typed SMT query counts, stage-by-stage wall-clock latency (median/IQR), replayed CLI obligation counts. \\
+Time to set up & $\sim$5 minutes (using Homebrew + Cargo offline lockfile). \\
+Time to run & Smoke test: $<$\,45 seconds; M4 offline ablations: $\sim$2.5 minutes; Full Phase 2 250-trial portfolio suite: $\sim$55 minutes. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Installation}
+Check out branch \texttt{p4} (or unpack \texttt{B5\_code.zip}) and install the open-source EDA/SMT toolchain via Homebrew (\texttt{brew install yosys z3 verilator icarus-verilog rust}):
+\begin{verbatim}
+export PATH="/opt/homebrew/bin:$PATH"
+export PYTHONPATH="/opt/homebrew/opt/z3/lib/python3.14/site-packages"
+CARGO_TARGET_DIR="$PWD/build/verif-rewrite-cargo-target" \
+  cargo build --release --locked --offline \
+  --manifest-path verif_rtl_rewrite/phase2_egraph/engine/Cargo.toml
+\end{verbatim}
+
+\subsection{Experiment Workflow}
+\textbf{Smoke test ($<$\,45\,s).} Runs all 19 M4 unit/isolation tests, verifies rejection of all 10/10 Phase 2 directed negative controls, and executes a standalone out-of-process Yosys + Z3 CLI proof replay on the held-out 32-bit \texttt{fir6} certificate:
+\begin{verbatim}
+/opt/homebrew/bin/python3 -m unittest \
+  tests/test_egg_demand_proof.py tests/test_egg_persistent_worker.py \
+  tests/test_egg_explanation_selection.py tests/test_m4_concise_live.py
+/opt/homebrew/bin/python3 verif_rtl_rewrite/phase2_egraph/negatives.py \
+  "$PWD/build/verif-rewrite-cargo-target/release/phase2_egraph_engine" \
+  /tmp/b5-smoke-negatives
+/opt/homebrew/bin/python3 verif_rtl_rewrite/phase2_egraph/replay_checker.py \
+  verif_rtl_rewrite/phase2_egraph/holdout.sv \
+  verif_rtl_rewrite/phase2_egraph/results/preflight-v2/fir6-32/rewrite \
+  /tmp/b5-smoke-fir6-replay
+\end{verbatim}
+
+\textbf{Central result.} Reproduce Tables~\ref{tab:w32-main} and \ref{tab:stage-breakdown} (end-to-end Phase 2 RTL rewriting + 3$\times$ W32 dual-portfolio evaluation) and Table~\ref{tab:m4-ablations} (M4 demand-driven and persistent-worker ablations), then regenerate Figs.~\ref{fig:architecture} and \ref{fig:results}:
+\begin{verbatim}
+bash verif_rtl_rewrite/phase2_egraph/run_phase2.sh /tmp/b5-phase2-repro
+PY=/opt/homebrew/bin/python3 Z3_PYTHONPATH="$PYTHONPATH" \
+  bash scripts/run_m4_demand_driven_all.sh /tmp/b5-m4-demand 5
+/opt/homebrew/bin/python3 scripts/run_m4_worker_ablation.py \
+  --out-dir /tmp/b5-m4-worker --repeats 5
+MPLCONFIGDIR=/tmp/mplconfig .venv/bin/python poster/make_poster_figures.py
+\end{verbatim}
+
+\subsection{Evaluation and Expected Results}
+In the smoke test, all 19 unit tests print \texttt{OK}, all 10 negative controls are rejected, and \texttt{/tmp/b5-smoke-fir6-replay/receipt.json} reports \texttt{"status": "PASS"}. In the central Phase 2 run, all four classical baselines time out at 12\,s on W32 BMC-8 (0/15 closed unbounded proofs), while \texttt{Ours} closes 15/15 W32 unbounded proofs with medians within $\sim$10--15\% host jitter of Table~\ref{tab:w32-main} (\texttt{alias} $\approx$ 0.6\,s, \texttt{fir} $\approx$ 1.15\,s, \texttt{fir6} $\approx$ 2.10\,s) and 100\% \texttt{UNSAT} across all 4,974 replayed Z3 CLI obligations.
+
+\subsection{Experiment Manifest}
+Machine-readable manifests recording exact SHA-256 digests, tool versions, solver flags, wall-clock caps, and per-trial receipts reside at \texttt{verif\_rtl\_rewrite/phase2\_egraph/benchmark\_receipts.csv}, \texttt{verif\_rtl\_rewrite/phase1\_5/original\_sha256.json}, \texttt{results/milestone4/demand-driven-summary.json}, \texttt{results/milestone4/persistent-worker-ablation/summary.json}, and \texttt{results/milestone4/concise-live-gpt61sol-low/audit.json}.
+
+\end{document}

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>COMS 6998 Group B5 — 3-Minute Poster Walkthrough Script</title>
+<style>
+  @page {
+    size: 8.5in 11in;
+    margin: 0.45in 0.52in;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", "Arial", "PingFang SC", sans-serif;
+    color: #111827;
+    font-size: 10.6pt;
+    line-height: 1.44;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hdr {
+    border-bottom: 2.5pt solid #0C1F3F;
+    padding-bottom: 6pt;
+    margin-bottom: 10pt;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .hdr h1 {
+    margin: 0;
+    font-size: 15.5pt;
+    color: #0C1F3F;
+    letter-spacing: -0.2pt;
+  }
+  .hdr .meta {
+    font-size: 9pt;
+    color: #475569;
+    text-align: right;
+  }
+  .speaker {
+    background: #0C1F3F;
+    color: #FFFFFF;
+    font-size: 10pt;
+    font-weight: 700;
+    padding: 3.5pt 8pt;
+    margin: 9pt 0 5pt 0;
+    display: flex;
+    justify-content: space-between;
+  }
+  .speaker .time {
+    color: #93C5FD;
+    font-weight: 600;
+  }
+  .cue {
+    font-size: 9.2pt;
+    font-weight: 700;
+    color: #1D4ED8;
+    margin: 4pt 0 2pt 0;
+  }
+  p {
+    margin: 0 0 6pt 0;
+    text-align: left;
+  }
+  .num {
+    font-weight: 700;
+    color: #0C1F3F;
+    background: #EFF6FF;
+    padding: 0 2.5pt;
+  }
+  code {
+    font-family: "Menlo", "Courier New", monospace;
+    font-size: 9.4pt;
+    background: #F1F5F9;
+    padding: 0.5pt 3pt;
+    color: #0C1F3F;
+  }
+  .pitch {
+    margin-top: 10pt;
+    border-left: 3.5pt solid #006D72;
+    background: #F0FDFA;
+    padding: 7pt 10pt;
+  }
+  .pitch-title {
+    font-size: 9.8pt;
+    font-weight: 700;
+    color: #005F63;
+    margin-bottom: 3pt;
+  }
+  .footer {
+    margin-top: 8pt;
+    border-top: 0.8pt solid #CBD5E1;
+    padding-top: 4pt;
+    font-size: 8.5pt;
+    color: #64748B;
+    display: flex;
+    justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div>
+    <h1>COMS 6998 Group B5 — 3-Minute Poster Walkthrough Script</h1>
+  </div>
+  <div class="meta">
+    Chiyu Chen &middot; Mingyuan Zheng &middot; Yiwen Chen<br>
+    Fri, Dec 11 &middot; Mudd 825 &middot; ~370 words (2:45&ndash;3:00)
+  </div>
+</div>
+
+<div class="speaker">
+  <span>Speaker 1 &mdash; Hook, Motivation &amp; Formal Trust Gap</span>
+  <span class="time">0:00 &ndash; 0:45 &nbsp;|&nbsp; Banner &rarr; Sections I &amp; II</span>
+</div>
+
+<div class="cue">[Point to Title Banner &rarr; Top-Left Section I]</div>
+<p>
+  Hi! Our project is <strong>proof-carrying word-level E-graph rewriting for formal RTL verification</strong>.
+  Earlier in Milestones 1 to 4, we found a <strong>raw ceiling</strong> on small control-plane IPs&mdash;Z3 already finishes in <span class="num">60 to 350 milliseconds</span>, and an unaided LLM passed <span class="num">6 out of 6</span> revisions on attempt one.
+  Where formal verification actually breaks is <strong>wide arithmetic datapaths</strong>&mdash;16- to 32-bit multipliers and arithmetic-gated FSMs&mdash;where <code>yosys-smtbmc</code> bit-blasts multipliers and times out past <span class="num">12 seconds</span>.
+</p>
+
+<div class="cue">[Point to Top-Right Section II &mdash; Red Box "The Formal Trust Gap"]</div>
+<p>
+  Prior RTL E-graph tools like ROVER and ASPEN optimize area, not verification, and emit no standalone proofs. And if we rewrite <code>D_raw</code> into a simpler <code>D_verif</code>, we hit the <strong>Formal Trust Gap</strong>: running a global equivalence checker between them <strong>times out on the exact same multipliers</strong>.
+</p>
+
+<div class="speaker">
+  <span>Speaker 2 &mdash; Methodology, Trust Boundary &amp; M4 Engine</span>
+  <span class="time">0:45 &ndash; 1:30 &nbsp;|&nbsp; Sections III &amp; IV + Fig. 1</span>
+</div>
+
+<div class="cue">[Point to Mid-Left Section III &mdash; State-Cut Equation &amp; Verilog Boxes]</div>
+<p>
+  So our methodology locks all register boundaries, clock edges, and synchronous resets&mdash;zero retiming. Proving reset, next-state, and output equality at every register cut guarantees <strong>cycle-accurate equivalence</strong>, transferring any safety proof from <code>D_verif</code> directly to <code>D_raw</code>.
+  Instead of silicon area, our E-graph extractor penalizes multipliers quadratically&mdash;<code>16 + w&sup2;</code>&mdash;so it eliminates wide multipliers from control predicates, like cancelling an odd-stride ring multiplier in <code>alias</code> down to zero, or factoring symmetric FIR taps with exact <code>(W+1)</code>-bit carry-preserving pre-adders.
+</p>
+
+<div class="cue">[Point to Mid-Right Section IV &mdash; Fig. 1 (Orange Untrusted &rarr; Blue Trusted Arrows)]</div>
+<p>
+  In <strong>Figure 1</strong>, the Rust <code>egg</code> worker sits strictly in the <strong>untrusted</strong> zone. We reuse two M4 breakthroughs: <strong>demand-driven certification</strong>&mdash;certifying only used rewrite edges, cutting cold SMT checks from <span class="num">399 to 2 (&minus;99.5%)</span>&mdash;and a <strong>persistent Rust worker</strong> that removes 200 ms <code>quanta</code> clock calibration for an <span class="num">8.88&times; speedup</span>, so <code>egg</code> runs in <span class="num">1 millisecond</span>. Every step is verified via small, exact-width local Z3 lemmas and re-checked from scratch by an out-of-process replay auditor.
+</p>
+
+<div class="speaker">
+  <span>Speaker 3 &mdash; Four-Regime Discovery, 32-Bit Results &amp; Soundness Audit</span>
+  <span class="time">1:30 &ndash; 2:50 &nbsp;|&nbsp; Sections V, VI &amp; VII + Fig. 2</span>
+</div>
+
+<div class="cue">[Point to Section V Left Table &mdash; Four-Regime Map]</div>
+<p>
+  We didn't cherry-pick benchmarks. Strict pre-registered gates in Phases 1 and 1.5 gave us this <strong>four-regime map</strong>: control-plane IPs hit a raw ceiling; constant multipliers like MCM are already solved by Yosys plus ABC in <span class="num">1.19 seconds</span>; and&mdash;a key <strong>negative finding</strong>&mdash;reducing multiplier count from 4 to 3 or rewriting <code>a&sup2; &minus; b&sup2;</code> into <code>(a+b)(a&minus;b)</code> <strong>still times out</strong> if nonlinear multipliers remain in the cone. Only <strong>Regime 4</strong>&mdash;eliminating nonlinear predicates or exposing zero-factor cancellation&mdash;breaks the bit-blasting wall.
+</p>
+
+<div class="cue">[Point to Section V Right Table &mdash; Highlighted fir6 Holdout &amp; Fig. 2a]</div>
+<p>
+  On the right are our 32-bit results, using implementation-independent properties and a <strong>dual-encoding portfolio</strong> for every baseline. All four classical baselines time out at 12 seconds with <span class="num">0 out of 15</span> unbounded proofs.
+  Our automated pipeline&mdash;charging <strong>full end-to-end time</strong> including rewrite, certification, and replay&mdash;closes <span class="num">15 out of 15 unbounded proofs</span>: <code>alias</code> in <span class="num">0.60 s (&ge;20&times;)</span>, 4-tap <code>fir</code> in <span class="num">1.15 s (&ge;10&times;)</span>, and an <strong>unseen, hash-frozen 6-tap FIR holdout (<code>fir6</code>)</strong> in <span class="num">2.46 s</span> with zero rule tuning.
+  On <code>scale_cmp</code> and <code>energy_elim</code> (<span class="num">18.7 s</span> and <span class="num">33 s</span>), <code>egg</code> takes <span class="num">1 ms</span> and verifying <code>D_verif</code> takes <span class="num">0.09 s</span>; 99.4% is a one-time 32-bit prefix proof run twice in certification and replay, amortizing to <span class="num">under 0.1 s</span> for every additional property.
+</p>
+
+<div class="cue">[Point to Bottom-Left Section VI Negative Controls Table &rarr; Wrap Up]</div>
+<p>
+  Finally, our standalone auditor replayed <span class="num">4,974 unsimplified Z3 CLI VCs</span> with 100% UNSAT, passed <span class="num">3,960</span> simulation cycles, and rejected <span class="num">10 out of 10</span> directed negative controls, scoped honestly to post-reset 2-state semantics under Z3 5.1.0.
+  Happy to take any questions!
+</p>
+
+<div class="pitch">
+  <div class="pitch-title">30-Second Quick Elevator Pitch (for walk-by visitors)</div>
+  <p style="margin:0; font-size:9.8pt;">
+    &ldquo;Formal verification of RTL often times out on 32-bit multipliers because SMT solvers bit-blast them. We built a proof-carrying word-level E-graph rewriter that automatically transforms raw RTL into a cycle-accurate, independently Z3-certified version. Across five 32-bit datapath benchmarks&mdash;including an unseen 6-tap FIR holdout&mdash;all four classical Yosys/Z3 baselines time out with <strong>0/15</strong> unbounded proofs, while our end-to-end pipeline closes <strong>15/15</strong> unbounded proofs, down to <strong>0.6&ndash;2.5 seconds</strong> on alias and FIR, backed by <strong>4,974</strong> standalone replayed Z3 proofs.&rdquo;
+  </p>
+</div>
+
+<div class="footer">
+  <span>COMS 6998: AI-Native Computing &middot; Columbia University</span>
+  <span>Poster Artifact: milestone4/verif-rtl-rewrite @ 9b40775ca</span>
+</div>
+
+</body>
+</html>
