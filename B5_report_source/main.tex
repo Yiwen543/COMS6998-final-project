@@ -1,0 +1,1111 @@
+% COMS 6998, Fall 2026 -- Final Paper (Group B5)
+% Based on the course final-paper template and the official ISCA 2026 IEEE class.
+% Overleaf: upload the ZIP, select main.tex, and use pdfLaTeX.
+% Local: latexmk -pdf main.tex
+%
+% Main paper: 8 to 10 pages, excluding references and the Artifact Appendix.
+% Artifact Appendix: at most two pages, after the references.
+
+\documentclass[conference,10pt,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{flushend}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\makeatletter
+\renewcommand{\verbatim@font}{\normalfont\ttfamily\footnotesize}
+\makeatother
+
+\newcommand{\field}[1]{\textit{[#1]}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\Draw}{D_{\mathrm{raw}}}
+\newcommand{\Dver}{D_{\mathrm{verif}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\TO}{TO}
+
+\title{Proof-Carrying Word-Level E-Graph Rewriting for Formal RTL Verification:\\
+From Control-Plane Ceilings to Unbounded Datapath Proofs}
+\author{\IEEEauthorblockN{Chiyu Chen (cc5583), Mingyuan Zheng (mz3143), Yiwen Chen (yc4653)}
+\IEEEauthorblockA{COMS 6998: AI-Native Computing $\mid$ Fall 2026}}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\pagestyle{plain}
+
+\begin{abstract}
+Formal RTL verification stalls on wide arithmetic: once an SMT solver
+bit-blasts a multiplier, algebraic structure disappears. Rewriting RTL
+first helps only if certified, yet global equivalence checks time out on
+the same multipliers. We ask when word-level e-graph rewriting shortens
+property checking and how to certify it locally. Our pipeline lets an
+untrusted \code{egg} planner propose a cycle-locked surrogate and accepts
+it only after every used rewrite is discharged as local, exact-width Z3
+obligations and replayed out of process. Across five 32-bit datapath
+families, four Yosys/Z3 baselines under two solver encodings (12\,s cap)
+close 0 of 15 unbounded proofs (8-state BMC plus induction); our pipeline
+closes 15 of 15. End-to-end time is 0.60\,s, 1.15\,s and 2.10\,s on
+\code{alias}, \code{fir} and held-out \code{fir6} ($\ge$19.9$\times$,
+10.4$\times$ and 5.7$\times$ vs.\ cap), but 18.7\,s and 33.0\,s on two
+comparators where certification exceeds the cap. Workloads are authored
+and gate-selected, and guarantees cover post-reset two-state behavior; on
+control-plane RTL the same machinery matched, without beating, direct SMT
+and an unaided LLM.
+\end{abstract}
+
+\section{Introduction}
+\textbf{Context and problem.} Open-source formal flows check RTL safety
+properties by bounded model checking (BMC)~\cite{biere1999bmc} and
+$k$-induction~\cite{sheeran2000induction}: Yosys~\cite{wolf2013yosys}
+lowers the design to a transition relation and an SMT solver such as
+Z3~\cite{demoura2008z3} searches it. Control logic usually goes through in
+milliseconds. Arithmetic does not. A $W\times W$ multiplier becomes a
+carry network that a SAT core cannot see through, a difficulty known
+since BDDs~\cite{bryant1991multiplication} that still shapes multiplier
+verification today~\cite{kaufmann2019multipliers}. A controller whose
+branch condition merely \emph{depends} on a product inherits the cost,
+even when the property never mentions the product.
+
+\textbf{Gap.} Three lines of work come close and each leaves a hole.
+E-graph RTL optimizers such as ROVER~\cite{coward2024rover} and
+ASPEN~\cite{zhang2025aspen} rewrite datapaths for power, performance and
+area; a design that is smaller in gates is not necessarily easier to
+verify. Word-level e-graph equivalence
+checking~\cite{coward2023datapath} decomposes the proof that two
+combinational datapaths agree, but takes the pair as given and does not
+ask whether a rewritten design makes a \emph{different} property cheaper.
+And LLM verification assistants~\cite{pinckney2025cvdp,fang2024assertllm}
+target monitors and assertions, where we found no headroom: on our
+control-plane workloads, direct bit-vector SMT classified all 224
+monitor-revision requests of our largest suite in 0.35\,s, and an
+unaided model qualified 6 of 6 revisions on the first attempt
+(Section~\ref{sec:motivation}).
+The hole is a \emph{trust gap}. Replace $\Draw$ by a
+verification-friendly $\Dver$ and the property may become easy, but the
+obvious way to justify the swap is a miter $\Draw\equiv\Dver$, and in our
+measurements that miter times out on the very multipliers the rewrite
+removed.
+
+\textbf{Research question and claim.} \emph{When does word-level e-graph
+rewriting reduce the cost of formal property checking on RTL, and can the
+rewrite be certified without a global equivalence check?} We test a
+falsifiable claim: on 32-bit arithmetic RTL whose property checks time
+out under a two-encoding Yosys/Z3 portfolio, an automated pipeline that
+charges all of its own costs (search, certification, independent replay
+and model checking) closes the bounded and unbounded proofs at least
+5$\times$ faster than the best baseline.
+
+\textbf{Approach and results.} An untrusted \code{egg}~\cite{willsey2021egg}
+worker searches typed bit-vector expressions for the next-state and output
+functions and extracts the form with the least multiplier weight. A
+trusted coordinator then proves each rewrite edge the planner used as a
+set of small Z3 obligations at the exact operand widths, emits a
+surrogate with the same ports, registers and reset, and has a separate
+process re-elaborate both designs and replay every obligation. The claim
+holds on three of five families and fails on two. Baselines close 0 of 15
+unbounded proofs within the cap and we close 15 of 15; end-to-end BMC
+takes 0.60--2.10\,s on \code{alias}, \code{fir} and the held-out
+\code{fir6}. On \code{scale\_cmp} and \code{energy\_elim} the proofs
+close too, but in 18.7\,s and 33.0\,s, because certification runs
+hundreds of obligations twice.
+
+\textbf{Contributions.}
+\begin{itemize}
+\item \textbf{A characterization of where rewriting pays.} Two
+pre-registered screens that returned NO-GO separate four regimes: control
+logic (already at ceiling), constant products (classical synthesis
+suffices), polynomial rewrites that cut multiplier count but leave a wide
+product in the cone (no gain), and rewrites that remove the nonlinear
+predicate or expose a zero factor (large gain).
+\item \textbf{A proof-carrying rewriting pipeline.} Untrusted equality
+saturation, three local proof schemas that never hand the solver a full
+multiplier equivalence, a cycle-locked emitter and an out-of-process
+replay checker. It reuses a demand-driven certification engine that cuts
+cold solver queries by 85--97\% and a persistent worker that is up to
+8.9$\times$ faster than per-request processes.
+\item \textbf{An evaluation that charges its own overhead.} Four
+baselines under two solver encodings, a hash-frozen held-out design, ten
+negative controls, a stage-level cost breakdown, and matched non-e-graph
+baselines that show which gains are not specific to e-graphs.
+\end{itemize}
+
+\section{Background and Motivation}
+\label{sec:motivation}
+\subsection{Formal checking and bit-blasting}
+BMC unrolls the transition relation for $k$ cycles from reset and asks a
+solver for a violating trace; $k$-induction adds a step case that, with a
+passing base case, gives an unbounded proof. In the Yosys flow each
+word-level cell becomes a bit-vector term and the solver reduces
+\code{QF\_BV} formulas to SAT. Addition and comparison cost a linear
+number of clauses. Multiplication costs $O(W^2)$ partial-product clauses
+whose carries couple every output bit to every input bit, and facts that
+are one line of algebra (an odd number is a unit modulo $2^W$; squaring
+is monotone on non-negative values) are invisible at the clause level.
+
+\subsection{Equality saturation}
+An e-graph stores many equivalent expressions compactly. Equality
+saturation applies rewrite rules until no new equalities appear or a
+budget is hit, then \emph{extracts} one representative per root under a
+cost function~\cite{willsey2021egg}. Search is not trusted here. A wrong
+rule or a width mistake silently produces a different circuit, so we use
+the explanations \code{egg} emits~\cite{flatt2022small} only as a plan
+that must be re-proved.
+
+\subsection{Evidence 1: control-plane RTL is at a ceiling}
+The project began as an e-graph-in-the-loop agent for monitor and
+assertion generation on CVDP-style designs~\cite{pinckney2025cvdp}
+(arbiter, controller, FIFO, AXI frame-length adjuster). Three
+measurements ended that direction. (i) On a controller, monitors written
+with and without e-graph feedback detected the same 11 of 12 fault types
+while the e-graph arm used 8.3\% more tokens (133,915 against 123,663).
+(ii) Across 264 monitor-revision requests, every method (e-graph,
+propositional core, direct SMT) agreed with an independent typed oracle
+with no false equivalence; direct SMT needed 57 queries and 0.35\,s for
+the 224-request suite, against 516 queries and 7.9\,s for our first
+e-graph pipeline. (iii) In a live comparison, the model qualified 6 of 6
+revisions on the first attempt with or without proof feedback.
+There was nothing left to improve, so the remaining question was where
+the solver itself struggles.
+
+\subsection{Evidence 2: where the solver struggles, and why the simple
+fixes fail}
+We hand-wrote candidate rewrites for eight synthesizable datapath families
+at 16, 24 and 32 bits and timed five arms under a 12\,s cap
+(Table~\ref{tab:screen}). The screens were registered with a three-family
+GO threshold and both returned NO-GO, which is what made them informative.
+
+\begin{table}[!t]
+\caption{Motivating screen at 32 bits. Workload: hand-rewritten
+datapaths; arms: raw RTL, Yosys word-level optimization, Yosys+ABC, a
+raw-versus-rewrite miter (Global EC), and the manual rewrite checked
+against the property. Metric: seconds for 8-state BMC, fastest of two
+solver encodings, 12\,s cap (\TO); \code{mcm} is from the earlier 5-state
+screen with one encoding. One serial pass.}
+\label{tab:screen}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Family (rewrite)} & \textbf{Raw} & \textbf{Word} & \textbf{ABC} & \textbf{EC} & \textbf{Manual} \\
+\midrule
+\code{mcm} (shift-add)            & 5.16 & \TO & 1.19 & 5.11 & 0.15 \\
+\code{energy} ($(a{+}b)(a{-}b)$)  & \TO  & \TO & \TO  & 0.21 & \TO  \\
+\code{complex} (3-multiplier)     & \TO  & \TO & \TO  & 0.35 & \TO  \\
+\code{dualgain} ($(a{-}b)g$)      & 8.09 & \TO & \TO  & 0.51 & 8.74 \\
+\code{fir} (pre-add)              & \TO  & \TO & \TO  & \TO  & 0.90 \\
+\code{alias} (drop odd stride)    & \TO  & \TO & \TO  & \TO  & 0.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Constant products need no help.} For multiple-constant
+multiplication, Yosys with \code{alumacc}, \code{techmap} and
+ABC~\cite{brayton2010abc} already verifies in 1.19\,s.
+
+\textbf{Fewer multipliers is not the same as easier.} Rewriting
+$a^2-b^2$ as $(a+b)(a-b)$, a four-multiplier complex product as three, or
+$ag-bg$ as $(a-b)g$ leaves a wide product in the cone of the property.
+The rewritten designs time out exactly like the originals, although
+their miters close in under 0.6\,s. An area-oriented rewrite can be
+trivially correct and useless for verification.
+
+\textbf{Where the rewrite helps, the miter fails.} For \code{fir} and
+\code{alias} the rewritten design verifies in under a second and the
+miter times out under both encodings. This is the trust gap, and it rules
+out ``rewrite, then check equivalence'' as a design.
+
+\textbf{Two benchmarking pitfalls.} The first screen compared each
+rewrite against a reference monitor with the same factored structure,
+which measures syntactic cancellation; we replaced every property with a
+protocol-level one that contains no product. It also used one solver
+encoding and reported a timeout on a saturating MAC that the alternative
+encoding (\code{write\_smt2 -stbv} with non-incremental \code{QF\_BV})
+solves in 0.56\,s. Every baseline below therefore runs both encodings and
+is credited with the faster. Neither change rescues the baselines on
+\code{fir} or \code{alias}, and Z3's sum-of-monomials normalization
+alone, applied at the same register cuts, leaves 18 of 48 probe steps
+undecided: \code{fir} needs a carry-preserving extension and \code{alias}
+needs an odd-unit cancellation, neither of which is a polynomial
+normal form.
+
+\section{Approach}
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, >=Stealth, node distance=4.2mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=14mm, text width=24.2mm, inner sep=2.5pt},
+  trusted/.style={box, fill=blue!6, draw=blue!45!black},
+  untrusted/.style={box, fill=orange!14, draw=orange!70!black, dashed},
+  art/.style={font=\scriptsize\itshape, align=center}]
+\node[trusted] (fe) {\textbf{1. Frontend}\\Yosys RTLIL $\rightarrow$ typed bit-vector roots};
+\node[untrusted, right=of fe] (egg) {\textbf{2. \texttt{egg} planner}\\7 rule templates, verification-cost extraction};
+\node[trusted, right=of egg] (cert) {\textbf{3. Local certifier}\\exact-width Z3 obligations per used edge};
+\node[trusted, right=of cert] (emit) {\textbf{4. Emitter}\\same ports, clock, registers, reset};
+\node[trusted, right=of emit] (replay) {\textbf{5. Replay}\\fresh process: re-elaborate, rebuild, re-solve};
+\node[trusted, right=of replay] (mc) {\textbf{6. Model check}\\\texttt{yosys-smtbmc}: BMC-8 and induction};
+\draw[->] (fe) -- (egg);
+\draw[->] (egg) -- (cert);
+\draw[->] (cert) -- (emit);
+\draw[->] (emit) -- (replay);
+\draw[->] (replay) -- (mc);
+\node[art, above=1.5mm of fe] {$\Draw$\code{.sv}};
+\node[art, above=1.5mm of egg, text=orange!60!black] {untrusted plan};
+\node[art, above=1.5mm of cert] {\code{proof.json}};
+\node[art, above=1.5mm of emit] {$\Dver$\code{.sv}};
+\node[art, above=1.5mm of replay] {\code{receipt.json}};
+\node[art, above=1.5mm of mc] {$\Dver \models P \Rightarrow \Draw \models P$};
+\draw[->, densely dotted] (cert.south) -- ++(0,-4mm) -| node[pos=0.25, below, font=\scriptsize] {rejected edge, counterexample, or hash mismatch: abort, emit nothing} (egg.south);
+\end{tikzpicture}
+\caption{Pipeline. The dashed box is the only component whose output is
+not believed: every rewrite edge the planner used is re-proved (3) and
+independently replayed (5) before the surrogate reaches the model checker
+(6). Stages 1 and 3--6 use Yosys and the Z3 command line; no LLM is in
+this loop.}
+\label{fig:arch}
+\end{figure*}
+
+\subsection{Overview}
+\textbf{Key insight.} A rewrite speeds up verification when it removes
+nonlinear arithmetic from the property's cone of influence, and such
+rewrites rest on a small number of algebraic facts that can each be
+proved \emph{locally}, at the exact widths in the design, by obligations
+far smaller than a global miter.
+
+Figure~\ref{fig:arch} shows the pipeline. We follow the 32-bit
+\code{alias} design, a controller that raises a sticky fault when two
+strided addresses collide:
+\[
+\textit{collide} = \big(b + s\cdot g \;=\; b + d\cdot g\big),\qquad g=\{g_{\mathit{hi}},1\},
+\]
+with all arithmetic modulo $2^{32}$. (1)~Yosys elaborates the module and
+the frontend turns each register's next-state function and each output
+into a typed bit-vector expression over inputs and current state.
+(2)~The planner instantiates rule templates on matching subterms, runs
+equality saturation, and extracts $\textit{collide}=(s=d)$ with a
+one-rule explanation (Fig.~\ref{fig:alias}). (3)~The coordinator checks that the explanation is
+a valid chain of single rewrites from the original expression and proves
+the rule instance with 40 small obligations. (4)~The emitter writes
+$\Dver$ with the same ports and registers. (5)~A separate process
+re-elaborates both files, rebuilds the obligations from scratch, compares
+their hash with the stored script, and replays them, plus four more that
+tie the emitted Verilog to the certified expressions. (6)~Only then does
+\code{yosys-smtbmc} check the property on $\Dver$. The whole run takes
+0.60\,s; the two multipliers are gone and model checking itself takes
+0.07\,s.
+
+
+
+\begin{figure}[!t]
+\begin{verbatim}
+// D_raw: two W-bit multipliers feed the predicate
+wire [W-1:0] stride = {stride_hi, 1'b1};
+wire [W-1:0] src_a  = base + src_index * stride;
+wire [W-1:0] dst_a  = base + dst_index * stride;
+assign alias_detected = src_a == dst_a;
+
+// D_verif (emitted): same ports, registers, reset
+wire phase2_w_2 = src_index == dst_index;
+\end{verbatim}
+\caption{The \code{alias} predicate before and after rewriting
+(excerpt, 32 bits). The clocked block that updates \code{collision} and
+the sticky \code{fault} register is unchanged. The step is valid only
+because the stride is odd, which the certifier proves at this width.}
+\label{fig:alias}
+\end{figure}
+
+\subsection{A cycle-locked surrogate and what it transfers}
+We never retime. $\Dver$ has the same port list and signedness, the same
+clock edge, and the same named registers with the same widths as $\Draw$;
+the emitter may only change combinational logic. Write $S$ for the
+register state and $I$ for the inputs, $\delta_r$ for the next-state
+function of register $r$ (which includes the synchronous reset mux), and
+$\lambda_o$ for output $o$. The certificate establishes, as bit-vector
+identities,
+\begin{align}
+\forall S,I:\quad \delta_r^{\mathrm{raw}}(S,I) &= \delta_r^{\mathrm{verif}}(S,I) \quad\text{for every } r, \label{eq:delta}\\
+\forall S,I:\quad \lambda_o^{\mathrm{raw}}(S,I) &= \lambda_o^{\mathrm{verif}}(S,I) \quad\text{for every } o. \label{eq:lambda}
+\end{align}
+Because the two designs share a state space, \eqref{eq:delta} and
+\eqref{eq:lambda} say that they are one transition system written two
+ways. A property $P$ that observes only ports therefore holds of $\Draw$
+whenever it holds of $\Dver$, for bounded and inductive proofs alike.
+The identities are over two-valued bit-vectors, so the claim covers
+two-state behavior after reset; unknown values in uninitialized
+registers are not modeled. The quantification is over all states,
+reachable or not; this is stronger than needed and is what lets each
+obligation be purely combinational. Locking the register map costs generality (no
+retiming, no re-encoding of state) and buys a proof with no sequential
+reasoning in it.
+
+\subsection{Untrusted planning with a verification cost}
+The planner receives one \emph{bundle} expression whose children are all
+the roots $\delta_r$ and $\lambda_o$, with operators tagged by result
+width (\code{mul:64}, \code{se:33}). It does not see the property or any
+signal name. For each subterm it instantiates the templates of
+Table~\ref{tab:rules} that match structurally, including on terms exposed
+by earlier proposals (at most 128 instances), and runs \code{egg} with
+explanations enabled (12 iterations, 20,000 nodes, 2\,s).
+
+Extraction minimizes a cost that models solver effort, not area:
+\begin{equation}
+c(\code{mul}_w)=16+w^2,\qquad c(\code{op}_w)=1+w \ \ (\code{op}\neq\code{mul}),
+\label{eq:cost}
+\end{equation}
+summed once per distinct node across all roots, so a subterm shared
+between a next-state function and an output is charged once. The
+quadratic term mirrors the partial-product array. An area-style cost
+would keep the three-multiplier complex product of Table~\ref{tab:screen};
+this one prefers any form that drops a product from a comparison.
+Extraction is a greedy bottom-up approximation of the optimal shared DAG,
+which is NP-hard in general~\cite{yin2025eboost,cai2025smoothe}; it is
+adequate at our sizes (23--52 DAG nodes).
+
+\begin{table*}[!t]
+\caption{Rewrite templates and their local proof schemas. $W$ is the
+operand width; the last column is the number of local Z3 obligations one
+instance generates, counted from the archived proofs at $W\in\{16,24,32\}$
+(25 generated designs). $\mathrm{se}$ and $\mathrm{ze}$ are sign and zero
+extension; $a\boxplus b$ adds after sign extension to $n{+}1$ bits.
+Templates marked $\dagger$ were exercised by the five evaluated families.}
+\label{tab:rules}
+\centering
+\begin{tabularx}{\textwidth}{@{}P{0.2\textwidth}P{0.275\textwidth}P{0.165\textwidth}Yr@{}}
+\toprule
+\textbf{Template} & \textbf{Rewrite} & \textbf{Side condition (checked)} & \textbf{Local proof schema} & \textbf{Obligations} \\
+\midrule
+\code{factor\_ring} & $xc+yc \;\Rightarrow\; (x+y)\,c$ & same width & ring normalization & 1 \\
+\code{factor\_signed\_carry}$^\dagger$ & $\mathrm{se}(a)\,c+\mathrm{se}(b)\,c \;\Rightarrow\; \mathrm{se}(a\boxplus b)\,c$ & $a,b$ are $n$-bit and $n{+}1<w$ & (A) carry-preserving lift, then ring identity & 4 \\
+\code{cancel\_common\_add} & $(k+p=k+q)\;\Rightarrow\;(p=q)$ & same width & ring normalization & 1 \\
+\code{cancel\_odd\_affine}$^\dagger$ & $(k+xg=k+yg)\;\Rightarrow\;(x=y)$ & $g$ odd, equal widths & (B) least-set-bit lemmas & $W+8$ \\
+\code{cancel\_odd\_product} & $(xg=yg)\;\Rightarrow\;(x=y)$ & $g$ odd, equal widths & (B) least-set-bit lemmas & $W+8$ \\
+\code{cancel\_positive\_scale}$^\dagger$ & $(ga>_u gb)\;\Rightarrow\;(a>_u b)$ & $g$ odd, product cannot wrap & (C) bit-prefix induction & $11W+6$ \\
+\code{cancel\_square\_order}$^\dagger$ & $(\mathrm{ze}(a)^2-\mathrm{ze}(b)^2>_s 0)\;\Rightarrow\;(a>_u b)$ & result wider than $2n$ bits & (C) two prefix inductions, chained & $22W+9$ \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Local exact-width certification}
+The coordinator trusts nothing from the planner. It parses the
+explanation as a sequence of expressions, checks that the first is the
+original bundle, that each step applies exactly one registered rule
+instance at one position, in either direction, and that the last is the
+extracted result. Only rule instances that appear on this path are
+proved. This \emph{demand-driven} discipline comes from our earlier
+monitor-maintenance engine (Section~\ref{sec:engine}), where proving
+every fact the saturation discovered dominated cost.
+
+A rule instance is proved as an identity between its two sides over free
+variables of the design's widths, so it holds in any context. Simple
+instances are one query. The three interesting schemas avoid ever asking
+the solver for a wide multiplier equivalence.
+
+\textbf{(A) Carry-preserving lift.} Pre-adding two $n$-bit signed taps
+before a $w$-bit multiply is sound only if the sum is formed at $n+1$
+bits. The certifier proves $\mathrm{se}_w(a\boxplus b)=\mathrm{se}_w(a)+\mathrm{se}_w(b)$
+as an addition-only query, then closes the
+factoring step as a ring identity that sum-of-monomials normalization
+settles without bit-blasting the product.
+
+\textbf{(B) Odd-unit cancellation.} For odd $g$, $g\,\Delta=0 \pmod{2^W}$
+iff $\Delta=0$. Rather than ask this of a bit-blasted multiplier, the
+certifier proves $W$ lemmas, one per bit position $k$: if the lowest set
+bit of $\Delta$ is bit $k$ and $g$ is odd, then bit $k$ of $g\,\Delta$ is
+set. Each lemma touches only the low $k{+}1$ bits. A final query combines
+them with ``a nonzero word has a lowest set bit'' while $\Delta$ and
+$g\,\Delta$ are abstracted to fresh variables.
+
+\textbf{(C) Bit-prefix order induction.} For $g\neq 0$ and products wide
+enough not to wrap, $ga>_u gb$ iff $a>_u b$. The certifier builds $g$
+one bit at a time. With $g_k$ the low $k$ bits of $g$, it maintains the
+invariant that $g_k a$ and $g_k b$ fit in $W{+}k$ bits and are ordered as
+$a$ and $b$ whenever $g_k\neq 0$, and proves each step
+$g_{k+1}x=g_kx+(g[k]\,?\,x\ll k:0)$ with shifts and additions only.
+Squares chain two such inductions through the cross term $ab$.
+
+\textbf{Checked abstraction.} Whenever a step composes earlier lemmas,
+large subterms are replaced by fresh variables. The coordinator
+substitutes them back and requires syntactic identity with the original
+claim before accepting the abstract query, so abstraction cannot change
+what was proved. Every query is written as unsimplified SMT-LIB and
+solved by the Z3 command line; a script containing a literal
+\code{(assert false)} is rejected, which closes the shortcut where a
+front end simplifies the goal to \emph{false} before the solver sees it.
+
+\subsection{Emission and independent replay}
+The emitter prints $\Dver$ as explicit wires for each shared DAG node
+followed by one clocked block. The replay checker runs in a new process
+with only the original RTL and the certificate directory. It verifies
+file hashes; re-elaborates $\Draw$ and $\Dver$ with Yosys; rejects any
+difference in ports, clock or register map; rebuilds the local script
+and requires byte-identical SHA-256 with the stored one; re-solves it;
+and finally proves that each root of the re-elaborated $\Dver$ equals the
+certified expression. That last step covers the Verilog printer, which
+is otherwise unverified code. The trusted base is therefore Yosys
+elaboration, the Z3 command line, and about 1,000 lines of Python that
+build and compare formulas. The 336-line Rust planner is outside it.
+
+\subsection{Engine heritage: demand-driven proofs and a persistent
+worker}
+\label{sec:engine}
+Two mechanisms were built and ablated on control-plane monitors before
+the rewriter existed. \emph{Demand-driven certification} separates
+speculative planning from the certified store: a planner may use any
+candidate fact, but only facts on the returned proof path are sent to
+the solver, and a spurious candidate is refuted by counterexample and
+pruned. A \emph{persistent worker} keeps one Rust process alive over a
+JSON-lines pipe and builds a fresh e-graph per request. Profiling showed
+that the roughly 200\,ms we had attributed to process start-up is spent
+inside the first saturation call of each process (OS spawn is about
+3\,ms), so amortizing it needs a long-lived process, not a faster
+launcher.
+
+\subsection{Implementation}
+The frontend (269 lines of Python) accepts flat, single-clock,
+positive-edge RTLIL without memories and maps 25 word-level operators to
+Z3 terms. The planner is 336 lines of Rust on \code{egg} 0.11.0. The
+coordinator and order-proof generator are 418 lines; they share a
+304-line proof-chain library with the manual screens. Local obligations use a
+4\,s per-query timeout and either plain \code{check-sat} or Z3's
+\code{simplify} with sum-of-monomials followed by \code{qfbv}. The
+rewriting loop makes no API calls.
+
+\section{Experimental Methodology}
+\textbf{Workloads.} Table~\ref{tab:workloads} lists the five datapath
+families, each instantiated at 16, 24 and 32 bits. Four were admitted by
+a registered gate (below). \code{fir6}, a six-tap filter, is
+\emph{held out}: its source and property were hash-frozen before any
+timing or rule tuning, it could not contribute to the gate, and the
+planner sees neither its name nor its property. For the engine ablations
+we use four monitor-maintenance suites: \code{portfolio-09} (6 requests),
+\code{ladder} (10), \code{matrix} (224), and a 16-entry, 16-bit FIFO
+stall-monitor suite (16) that was reserved as a holdout before the rules
+were locked.
+
+\begin{table}[!t]
+\caption{Datapath workloads (16/24/32 bits). Properties are
+protocol-level monitors over ports; none evaluates a product.
+\code{\$mul} counts are Yosys cells before and after rewriting.}
+\label{tab:workloads}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{@{}P{0.21\columnwidth}YP{0.3\columnwidth}c@{}}
+\toprule
+\textbf{Family} & \textbf{Raw arithmetic} & \textbf{Property} & \textbf{\code{\$mul}} \\
+\midrule
+\code{alias} & $b{+}sg=b{+}dg$, $g$ odd, mod $2^W$; sticky fault & no collision if $s\neq d$ or idle; clear, hold & $2\to0$ \\
+\code{fir} & 4-tap symmetric signed FIR, 2 stages & valid timing; antisymmetric input gives 0 & $4\to2$ \\
+\code{fir6} & 6-tap symmetric signed FIR (held out) & as \code{fir} & $6\to3$ \\
+\code{scale\_cmp} & $ga>_u gb$ on $2W$-bit products, $g$ odd & no alarm if $a\le b$ or idle; clear, hold & $2\to0$ \\
+\code{energy\_elim} & $a^2-b^2>_s0$ at $2W{+}2$ bits & as \code{scale\_cmp} & $2\to0$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Admission gate.} A family enters the main experiment only if, at
+32 bits, all four baselines stay above 10\,s on 8-state BMC, a manual
+rewrite passes in under a second with a passing induction step, and
+normalization alone does not close the equivalence. The gate needed three
+families and admitted four. This selects for cases where the baselines
+fail, so the 0-of-15 baseline result below is partly by construction; the
+held-out design and the 16/24-bit runs are the tests the gate did not
+choose. The gate itself changed once: the earlier screen also required a
+5-state prefix, under which \code{fir} was excluded because the raw
+design finished that prefix in 9.7\,s.
+
+\textbf{Baselines.} (1)~\emph{Raw}: the elaborated design with only \code{proc} and
+\code{opt\_clean}. (2)~\emph{Yosys-Word}: word-level optimization
+(\code{opt -full}, \code{wreduce}, and \code{share -aggressive} on
+multipliers, adders and subtractors). (3)~\emph{Yosys-ABC}: Word followed
+by \code{alumacc}, \code{maccmap}, \code{techmap} and \code{abc -g AND},
+a classical gate-level recipe. (4)~\emph{Global-EC}: a miter asserting that $\Draw$
+and its rewritten counterpart agree on all outputs every cycle after
+reset, which is what a certificate-free flow would have to prove. Each
+runs under two configurations, incremental Z3 on the default export and
+\code{write\_smt2 -stbv} with \code{--logic QF\_BV --noincr}, with a 12\,s
+cap per configuration and mode covering model generation and solving,
+and is credited with its faster passing run. For the engine we compare
+against an eager e-graph arm, a matched propositional
+\emph{ordinary-lazy} arm that certifies an unsat core with the same
+candidate facts and budget, and direct full-width SMT.
+
+\textbf{Metrics.} Proof status (pass, fail, timeout) for 8-state BMC and
+for the induction step; a proof is \emph{closed unbounded} only if both
+pass in the same configuration. Wall-clock seconds end to end; for our
+pipeline this includes frontend, worker start, \code{egg}, certification,
+emission, replay, Yosys model generation and solving, with the default
+configuration tried first. Speedups against a timed-out baseline are
+lower bounds at the cap. For the engine: typed solver queries, proof
+coverage, and agreement with an independent oracle.
+
+\textbf{Platform.} One Apple-silicon host, macOS 26.6.2 arm64, CPU only.
+Yosys 0.70+post (\code{0c11ea098}), Z3 5.1.0, Rust 1.99.0 with
+\code{egg} 0.11.0, Python 3.15.2, Verilator 5.050, Icarus Verilog 12.0.
+The live comparison used \code{gpt-6.1-sol} at low reasoning effort.
+
+\textbf{Runs and statistics.} 32-bit cases have three repeats and 16- and
+24-bit cases one, in a single serial process that rotates arm and
+configuration order; we report medians and interquartile ranges (IQR).
+Engine ablations have five interleaved repeats. With three repeats the
+IQR describes spread, not a confidence interval. Table~\ref{tab:budget}
+gives the budgets.
+
+\begin{table}[!t]
+\caption{Resource budgets used for the reported results. Run counts and
+solver times are sums over the archived per-trial receipts.}
+\label{tab:budget}
+\centering
+\begin{tabularx}{\columnwidth}{@{}P{0.27\columnwidth}Y@{}}
+\toprule
+\textbf{Resource} & \textbf{Budget and usage} \\
+\midrule
+Compute (GPU or CPU hours) & One arm64 laptop-class CPU, no GPU. About 2.7 CPU-hours of timed formal runs, single-threaded. \\
+API calls and tokens & \code{gpt-6.1-sol}, low effort. Controller retest: 6 calls, 257,578 tokens. Scoped-maintenance pilot: 9 calls, 18,087 tokens. Concise-feedback comparison: 18 calls, 17,666 tokens, at most \$0.13 against a \$5.00 cap. Datapath rewriting: 0 calls. \\
+Simulation or EDA runs & Yosys/SMTBMC trials: 75 (first screen), 210 (second screen), 250 (main, 500 mode receipts). 25 standalone replays covering 4,974 Z3 obligations. Verilator lint and 3,960 Icarus cycles on the generated designs. \\
+Wall-clock time & Timed runs: 11\,min, 70\,min and 81\,min for the three datapath phases. Engine ablations: about 2.5\,min for five repeats. Live comparison: 67\,s of model latency. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Evaluation}
+\subsection{Main result: 32-bit bounded and unbounded proofs}
+\label{sec:main}
+
+\begin{table*}[!t]
+\caption{32-bit end-to-end results. Workload: five datapath families
+(Table~\ref{tab:workloads}). Baselines: Raw, Yosys-Word, Yosys-ABC,
+Global-EC, each the faster of two solver configurations, 12\,s cap
+(\TO{} means both configurations timed out in all repeats). Ours: full
+pipeline, default configuration first. Metrics: median seconds (IQR) over
+3 serial rotated repeats; ``closed'' counts repeats with a passing
+8-state base and induction step. Speedup is a lower bound against the
+cap.}
+\label{tab:main}
+\centering
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Baselines, BMC-8 / induction step (s)}} & \multicolumn{2}{c}{\textbf{Closed unbounded}} & \multicolumn{3}{c}{\textbf{Ours, end to end (s)}} & \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+\textbf{Family} & \textbf{Raw} & \textbf{Word, ABC, Global-EC} & \textbf{Baselines} & \textbf{Ours} & \textbf{BMC-8} & \textbf{Induction step} & \textbf{Base + step} & \textbf{BMC-8 vs.\ cap} \\
+\midrule
+\code{alias}           & \TO{} / \TO  & all \TO{} / \TO & 0/3 & 3/3 & 0.602 (0.106)  & 0.598 (0.107)  & 0.665 (0.106)  & $\ge 19.95\times$ \\
+\code{fir}             & \TO{} / 1.80 & all \TO{} / \TO & 0/3 & 3/3 & 1.151 (0.052)  & 0.528 (0.023)  & 1.326 (0.052)  & $\ge 10.42\times$ \\
+\code{fir6} (held out) & \TO{} / 3.87 & all \TO{} / \TO & 0/3 & 3/3 & 2.100 (0.030)  & 0.750 (0.034)  & 2.461 (0.027)  & $\ge 5.71\times$ \\
+\code{scale\_cmp}      & \TO{} / \TO  & all \TO{} / \TO & 0/3 & 3/3 & 18.702 (0.079) & 18.655 (0.054) & 18.767 (0.080) & slower than cap \\
+\code{energy\_elim}    & \TO{} / \TO  & all \TO{} / \TO & 0/3 & 3/3 & 32.979 (0.045) & 32.919 (0.033) & 33.045 (0.044) & slower than cap \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_phase2.pdf}
+\caption{Datapath results. (a)~32-bit 8-state BMC: best of four
+baselines under two encodings (all right-censored at the 12\,s cap),
+our end-to-end median with IQR bars over 3 repeats, and the model
+checking of $\Dver$ alone. (b)~End-to-end BMC-8 time of our pipeline at
+16, 24 and 32 bits (3 repeats at 32, 1 otherwise); crosses mark the only
+baseline passes, Raw on the two filters at 16 bits. (c)~Share of 32-bit
+end-to-end time per stage (medians of 3). Generated from
+\code{benchmark\_receipts.csv}.}
+\label{fig:phase2}
+\end{figure*}
+
+Table~\ref{tab:main} and Fig.~\ref{fig:phase2}(a) give the central
+result. No baseline passes 8-state BMC on any family under either
+encoding in any repeat (120 of 120 baseline BMC runs time out). Raw does
+pass the induction \emph{step} on the two filters, in 1.80\,s and
+3.87\,s, but a step without its base proves nothing, so the baselines
+close 0 of 15 unbounded proofs. Our pipeline closes all 15.
+
+Against the claim, the result is split. On \code{alias}, \code{fir} and
+\code{fir6} the full pipeline finishes BMC in 0.60\,s, 1.15\,s and
+2.10\,s, which is at least 19.95$\times$, 10.42$\times$ and
+5.71$\times$ faster than a baseline that had not finished at 12\,s; the
+closed unbounded proofs take 0.67\,s, 1.33\,s and 2.46\,s. On
+\code{scale\_cmp} and \code{energy\_elim} the pipeline takes 18.7\,s and
+33.0\,s, longer than the cap. We did not run the baselines without a cap,
+so for these two families we can say that our pipeline produces proofs
+the baselines did not produce in 12\,s, and we cannot say that it is
+faster. The 5$\times$ claim is supported on three families and
+unsupported on two.
+
+Spread is small: the largest IQR is 0.11\,s, on \code{alias}, where the
+first repeat took 0.81\,s and the next two 0.60\,s.
+
+\subsection{What the gain depends on}
+\label{sec:ablation}
+Four controlled comparisons isolate the mechanism.
+
+\textbf{Removing nonlinearity versus reducing it.} The intervention is
+the kind of rewrite, holding design, property, solver and cap fixed
+(Table~\ref{tab:screen}). Rewrites that keep a wide product in the
+property's cone (\code{energy}, \code{complex}, \code{dualgain}) leave
+BMC at the timeout, or at 8.7\,s against 8.1\,s, although they cut
+multiplier count by a quarter to a half. Rewrites that remove the product
+from a predicate (\code{alias}, and in the main experiment
+\code{scale\_cmp} and \code{energy\_elim}, each $2\to0$ multipliers)
+bring model checking of $\Dver$ to 0.07--0.10\,s. The filters are an
+intermediate case. They keep half their multipliers, yet pass. We attribute this to the
+property's antisymmetric input: the pre-adder output is then zero, so
+the surviving product has a zero factor the solver can propagate. Their
+model checking is correspondingly the slowest, at 0.80\,s and 1.71\,s.
+Multiplier count is the wrong proxy. What matters is whether a
+nonlinear term remains live in the cone.
+
+\textbf{Local certificates versus a global miter.} Replacing stages 3--5
+by the Global-EC miter times out on all five families under both
+encodings (Table~\ref{tab:main}). The local route proves the same
+equivalence with 40, 8, 12, 358 and 713 obligations.
+
+\textbf{Schemas versus normalization alone.} Giving Z3 only
+sum-of-monomials normalization at the same register cuts closes 2 of 4,
+5 of 7, 5 of 8, 2 of 4 and 2 of 4 endpoint obligations for the five
+families, each in under 10\,ms. It is incomplete on all five, which is
+the role of schemas A--C.
+
+\textbf{Engine mechanisms, and what is not specific to e-graphs.}
+Figure~\ref{fig:m4} reports the two engine ablations on the
+monitor-maintenance suites. Certifying only used facts cuts typed solver
+queries from 410 to 13, 139 to 21, 516 to 66 and 735 to 39, a reduction
+of 85--97\%, with unchanged proof coverage (5/5, 7/7, 29/31 and 9/10
+non-identity equivalences proof-backed) and agreement with the oracle on
+all 256 requests. The persistent worker then cuts wall time on
+\code{matrix} from 7.38\,s to 0.83\,s (8.9$\times$, 33 planner calls) and
+on the FIFO suite from 1.84\,s to 0.40\,s (4.6$\times$), with
+byte-identical proof stores; with a single call it gains nothing
+(0.44\,s to 0.43\,s).
+
+The matched baselines temper both. The ordinary-lazy arm, which applies
+the same on-demand discipline to propositional unsat cores, reaches the
+same or lower query counts (13, 21, 53, 36) and is faster than the
+e-graph worker on every suite (0.37\,s against 0.83\,s on
+\code{matrix}). Direct SMT beats the e-graph worker on three of four suites
+but returns no replayable proof. The saving therefore belongs to
+demand-driven certification, not to equality saturation; on these
+Boolean-structured tasks the e-graph contributes named, step-by-step
+derivations and nothing else we could measure. The same pattern held for
+a third mechanism, choosing proofs with the least specific premises so
+that they survive later guard changes: it removed 4 of 5 avoidable
+re-proofs for the e-graph arm, and the ordinary arm with a minimal-core
+variant removed 2 of 2.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_m4.pdf}
+\caption{Engine ablations on four monitor-maintenance suites (the FIFO
+suite is held out). (a)~Typed SMT queries per suite for eager e-graph
+certification, demand-driven certification, the matched ordinary-lazy
+arm and direct SMT. (b)~Median wall time over 5 interleaved repeats (IQR
+bars) for per-request subprocesses, the persistent worker, and the two
+non-e-graph arms. All arms agree with an independent oracle on all 256
+requests. Generated from the worker-ablation \code{summary.json}.}
+\label{fig:m4}
+\end{figure}
+
+
+\begin{table}[!t]
+\caption{Live proof-feedback comparison. Workload: monitor revisions on
+the frame-length adjuster and the 16$\times$16 FIFO, 3 stages each.
+Arms: no feedback, a concise ordinary-core summary, a concise e-graph
+proof summary. Model: \code{gpt-6.1-sol}, low effort. Metrics:
+revisions qualified on the first attempt by an independent solver
+oracle, tokens, model latency. One run, 18 calls, no retries.}
+\label{tab:live}
+\centering
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\textbf{Feedback arm} & \textbf{Qualified} & \textbf{Calls} & \textbf{Tokens} & \textbf{Latency (s)} \\
+\midrule
+None            & 6/6 & 6 & 5,830 & 25.2 \\
+Ordinary core   & 6/6 & 6 & 5,906 & 21.3 \\
+E-graph proof   & 6/6 & 6 & 5,930 & 20.1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Proof feedback to an LLM.} An earlier pilot that pasted full
+proof records into the prompt tripled token use (9,859 tokens against
+3,292 without feedback). Replacing them with a short localized summary
+removes the bloat: over 18 live calls
+(Table~\ref{tab:live}) the e-graph arm used 1.7\% more tokens than no
+feedback. It bought no quality: all arms qualified 6 of 6 revisions on
+the first attempt, including four stages where the carried-over monitor
+had failed its pre-check. One live run is too small to read
+anything into the remaining token or latency differences. The run also
+exposed a gap in both proof arms: on two stages the model pruned clauses
+using an implication between bit-vector atoms that neither the 23 locked
+rules nor a primitive-equality core can derive, and both fell back to
+the solver's verdict without a proof. In addition, the live runner's
+cold-start proof branch was wired only for the frame schema, leaving live
+FIFO preflight premises empty (historical lookup only); an offline
+zero-API post-check verified that all 3 of 3 archived live FIFO replies
+are proof-backed under both engines.
+
+\subsection{Held-out evaluation}
+\textbf{Unseen design.} \code{fir6} was frozen before the gate ran. With
+no rule or parameter change, the planner selects three
+\code{factor\_signed\_carry} instances, the certificate has 12 local and
+8 endpoint obligations, and the proof closes in 2.46\,s against 0 of 3
+for the baselines (Table~\ref{tab:main}). The transfer is real but
+narrow: \code{fir6} has the same algebraic shape as \code{fir}, with one
+more tap pair. It shows the templates are not tied to a module, not that
+they cover unseen algebra.
+
+\textbf{Unseen widths.} The gate ran at 32 bits only. At 16 and 24 bits
+(Fig.~\ref{fig:phase2}(b)) our pipeline passes all ten cases, and
+Yosys-Word, Yosys-ABC and Global-EC time out on all ten. Raw passes
+8-state BMC on the two filters at 16 bits, in 4.83\,s and 6.98\,s; there
+our end-to-end times of 0.49\,s and 0.75\,s are measured speedups of
+9.8$\times$ and 9.3$\times$, the only uncensored ratios in the study.
+Raw times out on the other eight cases.
+
+\textbf{Unseen monitor suite.} On the reserved FIFO suite the engine
+results hold (735 to 39 queries, 16 of 16 correct), with one disclosed
+gap: one equivalence needs Boolean distribution, which the locked
+23-rule set lacks, so the e-graph arms fall back to a solver-only verdict
+(9 of 10 proof-backed) where the ordinary arm produces a core (10 of
+10).
+
+\subsection{Sensitivity, overhead and soundness checks}
+\textbf{Where the time goes.} Table~\ref{tab:stages} and
+Fig.~\ref{fig:phase2}(c) split the 32-bit runs by stage. Search is
+negligible: \code{egg} takes about 1\,ms and worker start 4\,ms. For the
+three fast families the pipeline overhead is 0.29--0.49\,s, most of it standalone replay, and model checking dominates
+the filters. For \code{scale\_cmp} and \code{energy\_elim}, model
+checking $\Dver$ takes 0.13\,s while certification and replay take
+18.5\,s and 32.8\,s, 99\% of the total, because the prefix-induction
+schema issues 358 and 713 obligations and replay deliberately re-solves
+all of them. Two consequences follow. The certificate is per design, not
+per property, so a second property on the same design should cost on the order of 0.1\,s; we did not measure a multi-property suite. And the obligations
+depend only on operator widths, so a cached lemma keyed by width would
+remove most of this cost; we have not built one.
+
+\begin{table}[!t]
+\caption{32-bit BMC-8 stage breakdown for our pipeline, median seconds
+over 3 repeats. ``Other'' is frontend, worker start, \code{egg} and
+emission; ``Model+BMC'' is Yosys model generation plus
+\code{yosys-smtbmc} on $\Dver$. Columns are separate medians and need not
+sum exactly to the total.}
+\label{tab:stages}
+\centering
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{Family} & \textbf{VCs} & \textbf{Other} & \textbf{Certify} & \textbf{Replay} & \textbf{Model+BMC} & \textbf{Total} \\
+\midrule
+\code{alias}        & 40  & 0.063 & 0.106  & 0.347  & 0.114 & 0.602 \\
+\code{fir}          & 8   & 0.023 & 0.021  & 0.251  & 0.859 & 1.151 \\
+\code{fir6}         & 12  & 0.067 & 0.028  & 0.267  & 1.733 & 2.100 \\
+\code{scale\_cmp}   & 358 & 0.060 & 8.972  & 9.571  & 0.134 & 18.702 \\
+\code{energy\_elim} & 713 & 0.046 & 16.436 & 16.329 & 0.131 & 32.979 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Width scaling.} Obligation counts grow linearly in $W$
+(Table~\ref{tab:rules}) but each prefix step is itself wider, so
+certification grows faster: \code{scale\_cmp} takes 2.7\,s, 7.5\,s and
+18.7\,s end to end at 16, 24 and 32 bits, and \code{energy\_elim} 5.0\,s,
+16.5\,s and 33.0\,s. \code{alias} is nearly flat (0.52--0.60\,s).
+
+\textbf{Solver configuration.} Our headline numbers try the default
+configuration first, which succeeds on every family. This matters for the
+filters, where the alternative encoding times out on BMC for $\Dver$:
+charging both attempts would raise \code{fir} and \code{fir6} to 13.2\,s
+and 14.1\,s. The baselines are not charged for their second attempt
+either, since they are credited with the faster one; no baseline run
+passed BMC in any configuration.
+
+\textbf{Soundness checks.} All 25 generated designs (five families, three
+widths, three repeats at 32 bits) passed standalone replay: 4,839 local
+and 135 endpoint obligations, all unsat. Each of the 15 distinct designs passed
+Verilator lint and a 264-cycle Icarus simulation comparing every
+output of $\Draw$ and $\Dver$ (3,960 cycles in total), every cover point was reachable, and every
+injected output mutation made the property fail, so the properties are
+not vacuous. Ten directed negative controls were all rejected: an
+uncertified explanation edge; a truncated signed pre-add, mixed
+signedness, an even stride, a zero scale, a wrapping scale and a signed
+square operand (each with a SAT counterexample); and a changed clock
+edge, a dropped register and a changed reset (each refused at the
+interface check). These controls test the checker's ability to say no,
+which a results table of passes cannot.
+
+\section{Related Work}
+\textbf{E-graphs for RTL optimization.} ROVER~\cite{coward2024rover}
+rewrites datapath RTL with bit-width-aware rules and extracts for area;
+ASPEN~\cite{zhang2025aspen} lets an LLM guide e-graph rewriting with PPA
+feedback from EDA tools. Extraction quality is studied in
+SmoothE~\cite{cai2025smoothe} and e-boost~\cite{yin2025eboost}. We borrow
+the representation and change the objective: our cost models solver
+effort, and Table~\ref{tab:screen} shows the two objectives disagree,
+since area-style polynomial rewrites did not speed up verification.
+
+\textbf{E-graphs for verification.} Coward et
+al.~\cite{coward2023datapath} use word-level rewriting to bring two
+combinational datapaths together and discharge sub-proofs with a
+commercial equivalence checker; BoolE~\cite{yin2025boole} recovers
+arithmetic structure from gate-level netlists by Boolean equality
+saturation. Conditional equalities are handled by colored
+e-graphs~\cite{singher2023colored}, and \code{egg} can emit
+proofs~\cite{flatt2022small}. Our setting differs in three ways. The
+second design is synthesized, not given; the goal is a faster check of a
+separate sequential property, with the equivalence as a means; and the
+proofs for modular units and ordering are bit-indexed schemas, not ring
+rewrites. We do not claim equivalence checking by rewriting or proof
+extraction as new.
+
+\textbf{Proof-carrying results.} The trust architecture follows
+proof-carrying code~\cite{necula1997pcc}: an untrusted producer, a small
+checker. Our certificates are SMT obligations, not a proof-assistant
+object, so the checker's trusted base includes the solver.
+
+\textbf{LLMs for hardware verification.} CVDP~\cite{pinckney2025cvdp}
+finds verification tasks among the hardest for current models;
+ChipNeMo~\cite{liu2023chipnemo} adapts models to chip-design tasks;
+AssertLLM~\cite{fang2024assertllm} and FVEval~\cite{kang2024fveval}
+generate and evaluate assertions with formal tools. Our control-plane
+experiments are a negative data point for adding e-graph feedback to
+such loops: on small designs with a current model, quality was already
+at ceiling and the feedback only added tokens.
+
+\section{Discussion and Conclusion}
+\textbf{Limitations.} (1)~\emph{Workloads.} The families are small
+authored designs. Four passed a gate that requires baseline failure, and
+the held-out design shares the algebra of a gated one. We have no
+production RTL. (2)~\emph{Rules.} The seven templates were written for
+these algebraic patterns; four were exercised. The e-graph saturates in
+two iterations on these inputs, so the experiment does not show that
+equality saturation, as opposed to direct pattern application, is
+needed; it shows the certification architecture works under an untrusted
+search. (3)~\emph{Semantics.} Guarantees are post-reset, two-state, under
+an identical register map. X-propagation, asynchronous reset, memories,
+multiple clocks and retiming are out of scope, and the frontend rejects
+them. (4)~\emph{Solvers and cap.} One solver (Z3 5.1.0), two encodings, a
+12\,s cap. Bitwuzla, Boolector and commercial formal tools were not
+tried, and a longer cap might let a baseline finish. Speedups against
+timeouts are lower bounds on a ratio whose numerator is unknown.
+(5)~\emph{Statistics.} Three repeats at 32 bits and one at other widths,
+on one machine. (6)~\emph{Trusted base.} A bug in Yosys elaboration that
+affected both designs identically, or in Z3, would not be caught.
+(7)~\emph{Properties.} The monitors are partial specifications; they say
+when an alarm must be silent, not when it must fire.
+
+\textbf{Takeaways.} Rewriting for verification is a different objective
+from rewriting for area: the useful rewrites take nonlinear arithmetic
+out of the property's cone or expose a zero factor, and counting
+multipliers predicts neither. Such rewrites can be trusted without a
+global miter by proving a few algebraic facts locally at exact widths
+and replaying them independently. The principle stops applying in three
+places we measured: control logic, where the solver is already fast
+(and where an e-graph added cost without adding capability); constant
+arithmetic, where classical synthesis is enough; and cases where the
+local certificate costs more than the search it saves, which today
+includes any rule that needs the prefix-induction schema.
+
+\textbf{Conclusion.} We set out to add e-graph feedback to LLM
+verification agents, found a ceiling, and followed the evidence to the
+place where formal tools fail. There, an untrusted e-graph planner with
+local exact-width certificates and independent replay closed 15 of 15
+32-bit unbounded proofs that four classical baselines left open at a
+12\,s cap, at 0.6--2.5\,s on three families and 19--33\,s on two. The
+next step is a width-keyed cache of certified lemmas, which would remove
+the cost that sinks the two slow families, followed by rule proposals
+from an LLM gated by the same certifier, and evaluation on RTL we did not
+write.
+
+\section*{Individual Contributions}
+\begin{itemize}
+\item \textbf{Chiyu Chen (cc5583):} \field{to be completed by the team;
+the repository history does not record commits under this name.}
+\item \textbf{Mingyuan Zheng (mz3143):} Control-plane proof engine and
+its evaluation: \code{egg} computation optimizations and the baseline
+benchmark; the indexed guard matcher and exact witness search; the
+controller solver-reuse study and RTL quality gates; checked e-graph
+explanations for coverage-waiver review; the FIFO and AXI frame
+proof-aware pilots; transaction monitors, scoped semantic regression and
+proof-carrying LLM feedback; dependency-driven proof reuse with typed
+triage; the audit of the live-API results and the cross-platform
+re-audit; the Milestone~3 report.
+\item \textbf{Yiwen Chen (yc4653):} Initial repository and the arbiter
+coverage flow; the controller retest and FIFO diagnostic records; the
+demand-driven certifier, persistent worker, explanation selection and
+concise live-LLM comparison; the two datapath screens and the
+proof-carrying RTL rewriter with its end-to-end evaluation; the poster
+and the result consolidation used for this paper.
+\end{itemize}
+
+\section*{AI Use Statement}
+We used AI assistants (Claude, OpenAI Codex/GPT and Gemini) for
+experiment-automation scripts, Rust and Python scaffolding of the proof
+pipeline, figure and poster scripts, and for drafting this manuscript
+from our archived result reports. \code{gpt-6.1-sol} was also an
+experimental subject in the live comparisons. We did not accept
+AI-produced results on trust. Every rewrite is checked by out-of-process
+Yosys re-elaboration and Z3 command-line replay of unsimplified
+obligations (4,974 in the main experiment), with lint, differential
+simulation, hash checks and ten negative controls; live model replies
+were graded only by an independent solver oracle, never by a model. For
+the manuscript, the numbers in Tables~\ref{tab:main} and~\ref{tab:stages}
+and Figs.~\ref{fig:phase2} and~\ref{fig:m4} were recomputed from
+\code{benchmark\_receipts.csv}, the per-run timing files and the
+ablation \code{summary.json}, and citations were checked against the
+publishers' or arXiv records.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+% The Artifact Appendix does not count toward the page limit (at most two pages).
+\clearpage
+\appendices
+\section*{Artifact Appendix}
+\renewcommand{\thesubsection}{\Alph{subsection}}
+\setcounter{subsection}{0}
+
+\subsection{Abstract}
+The artifact contains the rewriter (frontend, Rust \code{egg} planner,
+certifier, emitter, replay checker), the benchmark RTL and properties
+including the hash-frozen \code{fir6} holdout, the monitor-maintenance
+engine with its ablation runners, and the raw per-trial receipts. It
+runs entirely on a CPU with open-source tools and no API key. It
+reproduces Tables~\ref{tab:main} and~\ref{tab:stages} and
+Figs.~\ref{fig:phase2} and~\ref{fig:m4}; the archived receipts also let a
+reader re-check every certificate without re-running the benchmark.
+
+\subsection{Artifact Checklist}
+\begin{center}
+\begin{tabularx}{\columnwidth}{@{}P{0.25\columnwidth}Y@{}}
+\toprule
+\textbf{Item} & \textbf{Details} \\
+\midrule
+Code & \url{https://github.com/Yiwen543/COMS6998-final-project}, branch \code{p4} (rewriter at commit \code{9b40775}); submitted as \code{B5\_code.zip}. \\
+Hardware & One arm64 CPU host (Apple silicon, macOS 26.6.2). No GPU. \\
+Software & Yosys 0.70+post with \code{yosys-smtbmc}, Z3 5.1.0 (CLI and Python bindings), Rust/Cargo 1.99.0 with \code{egg} 0.11.0 (pinned by \code{Cargo.lock}), Python 3.15.2, Verilator 5.050, Icarus Verilog 12.0. \\
+Data and models & Benchmark RTL in \code{verif\_rtl\_rewrite/}; monitor corpora and archived model transcripts in \code{results/milestone3/} and \code{results/milestone4/}. The live comparison used \code{gpt-6.1-sol}; its replies are archived, so no model access is needed. \\
+Metrics & Proof status, closed unbounded proofs, per-stage wall time (median, IQR), obligation counts, typed solver queries. \\
+Time to set up & About 5 minutes with Homebrew and the offline Cargo lock. \\
+Time to run & Smoke test under 1 minute; engine ablations about 2.5 minutes; full datapath benchmark about 80 minutes of solver time. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Installation}
+From a checkout of branch \code{p4} (using Homebrew Python for Z3 bindings
+and a virtual environment or \code{pip} install of \code{matplotlib} for
+figure plotting):
+\begin{verbatim}
+brew install yosys z3 verilator icarus-verilog rust
+export PATH="/opt/homebrew/bin:$PATH"
+Z=/opt/homebrew/opt/z3/lib/python3.14
+export PYTHONPATH=$Z/site-packages
+CARGO_TARGET_DIR=$PWD/build/m4-cargo-target \
+  cargo build --release --locked \
+  --manifest-path egraph/Cargo.toml \
+  --bin egg_regression_forms \
+  --bin egg_demand_planner \
+  --bin egg_persistent_worker
+E=verif_rtl_rewrite/phase2_egraph/engine
+CARGO_TARGET_DIR=$PWD/build/verif-rewrite-cargo-target \
+  cargo build --release --locked \
+  --manifest-path $E/Cargo.toml
+\end{verbatim}
+\noindent Building once with \code{--locked} populates the local Cargo
+cache so subsequent \code{--offline} invocations in the benchmark scripts
+run without network access. Exact tool versions and source hashes are
+recorded in
+\path{verif_rtl_rewrite/phase2_egraph/results/end-to-end-v1/metadata.json}
+and \path{results/milestone4/demand-driven-summary.json}. Homebrew formula
+versions move, so exact timings require the recorded versions; proof
+status does not depend on them in our experience.
+
+\subsection{Experiment Workflow}
+\textbf{Smoke test.} One command line: it runs the 19 engine unit and
+isolation tests, the ten negative controls, and a standalone replay of
+the archived 32-bit \code{fir6} certificate.
+\begin{verbatim}
+P=verif_rtl_rewrite/phase2_egraph; \
+python3 -m unittest \
+  tests/test_egg_dependency_reuse.py \
+  tests/test_egg_demand_proof.py \
+  tests/test_egg_persistent_worker.py \
+  tests/test_egg_explanation_selection.py \
+  tests/test_m4_concise_live.py && \
+python3 $P/negatives.py \
+  $P/results/preflight-v2 /tmp/b5-neg && \
+python3 $P/replay_checker.py $P/holdout.sv \
+  $P/results/preflight-v2/fir6-32/rewrite \
+  /tmp/b5-replay
+\end{verbatim}
+\noindent Expected: the 19 unit tests print \code{OK}; all ten negatives
+are reported as rejected; \path{/tmp/b5-replay/receipt.json} contains
+\code{"status": "PASS"} with 12 local and 8 emitted obligations.
+Runtime is under a minute. Output directories for \code{negatives.py}
+and \code{replay\_checker.py} must not already exist.
+
+\textbf{Central result (Table~\ref{tab:main}).}
+\begin{verbatim}
+bash verif_rtl_rewrite/phase2_egraph/run_phase2.sh \
+  /tmp/b5-phase2
+python3 B5_report_source/figures/make_report_figures.py \
+  . /tmp/b5-figs
+\end{verbatim}
+\noindent The first command re-runs the admission gate, builds the
+planner (\code{rtl-predicate-egraph}), rewrites and replays all five
+families at three widths, runs lint, simulation, cover, mutation and
+negative controls, and executes the rotated two-configuration benchmark.
+The second (run with a Python environment providing \code{matplotlib})
+regenerates Figs.~\ref{fig:phase2} and~\ref{fig:m4} from the repository's
+archived receipts and writes the plotted values to
+\code{figure\_data.json}.
+Engine ablations (Fig.~\ref{fig:m4}):
+\begin{verbatim}
+M=build/m4-cargo-target/release
+bash scripts/run_m4_demand_driven_all.sh \
+  /tmp/b5-m4 5
+python3 scripts/run_m4_worker_ablation.py \
+  --legacy-binary $M/egg_regression_forms \
+  --planner-binary $M/egg_demand_planner \
+  --worker-binary $M/egg_persistent_worker \
+  --output /tmp/b5-worker --repeats 5
+\end{verbatim}
+
+\subsection{Evaluation and Expected Results}
+In the central run every baseline arm should time out on 32-bit 8-state
+BMC for all five families (0 of 15 closed unbounded proofs) and our arm
+should close 15 of 15. Expected medians are those of
+Table~\ref{tab:main}: about 0.6\,s, 1.15\,s and 2.1\,s for
+\code{alias}, \code{fir} and \code{fir6}, and about 18.7\,s and 33.0\,s
+for \code{scale\_cmp} and \code{energy\_elim}. In our three repeats the
+IQR was at most 0.11\,s; the first rewrite in a process can be about
+0.2\,s slower. Absolute times will differ on other hardware; the
+pass/timeout pattern and the obligation counts (40, 8, 12, 358, 713
+local; 4,839 local and 135 endpoint over all 25 designs, all unsat)
+should not. For the engine, query counts are deterministic (410 to 13,
+139 to 21, 516 to 66, 735 to 39) and the \code{matrix} worker speedup
+should be near 8.9$\times$.
+
+\subsection{Experiment Manifest}
+Per-trial receipts for the main experiment are in
+\path{verif_rtl_rewrite/phase2_egraph/benchmark_receipts.csv} (case,
+width, repeat, arm, solver configuration, mode, status, and per-stage
+seconds). Its run directory holds \code{metadata.json} with the serial
+case schedule, the two solver configurations, the 12\,s cap, tool
+version strings and SHA-256 digests of every source file, and each
+generated design has \code{proof.json}, \code{local.smt2} and an
+independent \code{receipt.json}. \code{holdout.sha256} fixes the
+held-out design. Engine manifests are
+\path{results/milestone4/demand-driven-summary.json} and
+\path{results/milestone4/persistent-worker-ablation/summary.json} (per-repeat samples,
+query counts, audit results), and the live comparison records its model,
+reasoning effort, token counts and budget ledger in
+\path{results/milestone4/concise-live-gpt61sol-low/}. The only random seed is the fixed stimulus seed (6998) of the
+differential simulation; solver runs are deterministic and repeats
+differ only in schedule position.
+
+\end{document}

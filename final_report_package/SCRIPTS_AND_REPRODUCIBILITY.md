@@ -72,13 +72,19 @@ Builds the Rust `egg` workers offline, runs Rust + Python unit tests (including 
 export PATH="/opt/homebrew/bin:$PATH"
 export PYTHONPATH="/opt/homebrew/opt/z3/lib/python3.14/site-packages"
 
-# 1. Build Phase 2 persistent Rust egg worker offline
+# 1. Build M4 and Phase 2 persistent Rust egg workers
+CARGO_TARGET_DIR="$PWD/build/m4-cargo-target" \
+  cargo build --release --locked --offline \
+  --manifest-path egraph/Cargo.toml \
+  --bin egg_regression_forms --bin egg_demand_planner --bin egg_persistent_worker
+
 CARGO_TARGET_DIR="$PWD/build/verif-rewrite-cargo-target" \
   cargo build --release --locked --offline \
   --manifest-path verif_rtl_rewrite/phase2_egraph/engine/Cargo.toml
 
 # 2. Run M4 unit & isolation tests (19/19 Python tests)
 /opt/homebrew/bin/python3 -m unittest \
+  tests/test_egg_dependency_reuse.py \
   tests/test_egg_demand_proof.py \
   tests/test_egg_persistent_worker.py \
   tests/test_egg_explanation_selection.py \
@@ -86,7 +92,7 @@ CARGO_TARGET_DIR="$PWD/build/verif-rewrite-cargo-target" \
 
 # 3. Run 10/10 Phase 2 directed negative controls + standalone replay check
 /opt/homebrew/bin/python3 verif_rtl_rewrite/phase2_egraph/negatives.py \
-  "$PWD/build/verif-rewrite-cargo-target/release/phase2_egraph_engine" \
+  verif_rtl_rewrite/phase2_egraph/results/preflight-v2 \
   /tmp/b5-smoke-negatives
 
 /opt/homebrew/bin/python3 verif_rtl_rewrite/phase2_egraph/replay_checker.py \
@@ -110,7 +116,10 @@ bash scripts/run_m4_demand_driven_all.sh /tmp/b5-m4-demand-repro 5
 
 PYTHONPATH=/opt/homebrew/opt/z3/lib/python3.14/site-packages \
 /opt/homebrew/bin/python3 scripts/run_m4_worker_ablation.py \
-  --out-dir /tmp/b5-m4-worker-repro --repeats 5
+  --legacy-binary build/m4-cargo-target/release/egg_regression_forms \
+  --planner-binary build/m4-cargo-target/release/egg_demand_planner \
+  --worker-binary build/m4-cargo-target/release/egg_persistent_worker \
+  --output /tmp/b5-m4-worker-repro --repeats 5
 ```
 
 ### 3.4 Regenerating Paper / Poster Vector Figures (< 5 seconds)
